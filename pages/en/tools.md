@@ -107,7 +107,7 @@ groups:
     soon:
       - title: "agentc00pr — the case workbench"
       - title: "opentrail — what was opened"
-      - title: "exfilter — what left the machine"
+      - title: "leaktrail — what left the machine"
       - title: "webfoot — what happened in the browser"
       - title: "hivedump — the whole registry as a timeline"
       - title: "hostsweep — YARA, IOC and Sigma over the evidence"

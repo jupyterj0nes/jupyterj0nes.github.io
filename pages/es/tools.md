@@ -107,7 +107,7 @@ groups:
     soon:
       - title: "agentc00pr — el banco de trabajo del caso"
       - title: "opentrail — qué se abrió"
-      - title: "exfilter — qué salió de la máquina"
+      - title: "leaktrail — qué salió de la máquina"
       - title: "webfoot — qué hizo en el navegador"
       - title: "hivedump — el registro entero como timeline"
       - title: "hostsweep — YARA, IOC y Sigma sobre la evidencia"
