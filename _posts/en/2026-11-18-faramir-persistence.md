@@ -124,6 +124,18 @@ The honest count is this: out of 6,162 entries it leaves you a hundred-odd to lo
 
 To bring the noise down on a particular network there are two options: `--known-good`, with the CSV of a clean machine from that organisation, and `--baseline`, with the date until which the system was trusted. faramir's documentation gives this example with both: `faramir -f /cases/WS01.E01 -o ws01.csv --baseline "2026-10-01 08:00" --known-good /baselines/ws-gold.csv`.
 
+## The window
+
+Everything above is the command line, and that is still where the work gets done. But a case with twenty hosts is easier to explain with a picture, so faramir also has a window: `faramir --ui`. You drop the evidence on it, it runs the same faramir underneath, and the case can be read four ways: as charts, as a chronicle with one lane per host, as a map of the hosts where each one opens into everything that persists on it, and as the table.
+
+<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir-window.jpg">
+  <source src="/assets/video/faramir-window.mp4" type="video/mp4">
+</video>
+
+The recording is the window showing itself (`faramir --ui --case <case> --ui-tour`) on a made-up case: a small company and one intrusion that starts on a workstation and ends on the domain controllers.
+
+Two things in it are worth pointing out. In the explorer a host is one tile per technique, with its entries written out and the flagged ones first, so a host is read without clicking on anything. And whatever was carved out of the raw bytes of a disk has a colour of its own, a pale blue, wherever it shows up. It is a different kind of evidence, and it should not look like the rest.
+
 ## With the rest of the case
 
 The timeline has masstin's 19 columns, each in its place. And this is where it fits: [allymacb](/en/tools/allymacb-filesystem-timeline/), looking at the file system of that same image, sees `update.bat` being created on 10 November at 08:32:43. In that same second a file with a forged date appears beside it. faramir tells you that `.bat` will run on every boot; allymacb, when it arrived and what came with it.
