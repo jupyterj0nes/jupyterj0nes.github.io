@@ -124,6 +124,18 @@ La cuenta honrada es esta: de 6 162 entradas te deja un centenar largo para mira
 
 Para bajar el ruido en una red concreta hay dos opciones: `--known-good`, con el CSV de una máquina limpia de esa organización, y `--baseline`, con la fecha hasta la que el sistema era de fiar. La documentación de faramir pone este ejemplo con las dos: `faramir -f /cases/WS01.E01 -o ws01.csv --baseline "2026-10-01 08:00" --known-good /baselines/ws-gold.csv`.
 
+## La ventana
+
+Todo lo anterior es la línea de comandos, y ahí es donde se sigue haciendo el trabajo. Pero un caso con veinte máquinas se explica mejor con un dibujo, así que faramir también tiene una ventana: `faramir --ui`. Se sueltan las evidencias encima, por debajo corre el mismo faramir, y el caso se puede leer de cuatro maneras: en gráficos, como una crónica con un carril por máquina, como un mapa de las máquinas en el que cada una se abre con todo lo que persiste en ella, y como la tabla.
+
+<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir-window.jpg">
+  <source src="/assets/video/faramir-window.mp4" type="video/mp4">
+</video>
+
+La grabación es la ventana enseñándose sola (`faramir --ui --case <caso> --ui-tour`) sobre un caso inventado: una empresa pequeña y una intrusión que empieza en un puesto de trabajo y acaba en los controladores de dominio.
+
+Dos cosas merecen comentario. En el explorador una máquina es una tarjeta por técnica, con sus entradas escritas y las marcadas primero, de modo que se lee sin hacer clic en nada. Y lo que se ha recuperado por carving de los bytes en bruto de un disco tiene un color propio, un azul pálido, allí donde aparezca. Es una evidencia de otra clase y no debe parecerse al resto.
+
 ## Con el resto del caso
 
 La timeline tiene las 19 columnas de masstin, cada una en su sitio. Y aquí es donde encaja: [allymacb](/es/tools/allymacb-filesystem-timeline/), mirando el sistema de ficheros de esa misma imagen, ve crearse `update.bat` el 10 de noviembre a las 08:32:43. En ese mismo segundo aparece al lado un fichero con la fecha falseada. faramir te dice que ese `.bat` se va a ejecutar en cada arranque; allymacb, cuándo llegó y qué vino con él.
