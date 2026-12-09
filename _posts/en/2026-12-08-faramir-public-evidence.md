@@ -50,6 +50,12 @@ On the domain controller, six rows out of 797:
 - `coreupdater.exe`, now a `candidate`: in a system folder under a name Windows does not ship.
 - The sixth is not the attacker's: it is the driver of the imaging tool, a service that runs from `Temp`. True, and harmless, and I would rather see it.
 
+This is that domain controller in the window, with the six evidences in one case. With several hosts the statistical test is on and the scores move a little (the Run value has 99 here, and more rows are candidates), but the top of each tile is the same list:
+
+[![The domain controller of The Stolen Szechuan Sauce in faramir's explorer: the three named-pipe services and coreupdater.exe at the top of the services tile, the hidden PowerShell at the top of the Run keys](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
+
+How to get to that screen from the evidence is in [the window, step by step](/en/tools/faramir-window/).
+
 From the two machines' registry hives alone, without the disk, everything flagged is the intrusion's: four rows on the controller, two on the desktop.
 
 On the WannaCry triage the Run value of `tasksche.exe`, in a folder on the desktop, is the first row by score. On the HDFS master the unit `cluster.service`, which keeps a PHP web shell running with `/usr/bin/env php`, is a candidate, and so is the swap file the editor left when the unit was written: deleted, and still in the ext4 journal with its date.

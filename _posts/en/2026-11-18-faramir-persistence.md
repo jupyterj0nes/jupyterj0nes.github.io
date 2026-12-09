@@ -24,6 +24,14 @@ faramir -d /evidence/case -o persistence.csv
 
 It is the Rust successor of [Boromir](/en/tools/persistence-boromir/), Alejandro Gamboa's Python persistence hunter.
 
+It also has a window. This is evidence dropped on it: every technique lights up as it is read, the hunt says what it found, and a host opens with what the attacker left written first.
+
+<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir/hook.jpg">
+  <source src="/assets/video/faramir-hook.mp4" type="video/mp4">
+</video>
+
+The rest of this article is the command line. The window has [its own walkthrough](/en/tools/faramir-window/), step by step.
+
 <figure class="diagram"><img src="/assets/images/diagrams/persistence-en.svg" alt="Three ways for the machine to run something by itself. It is what the lab planted, and what faramir finds." loading="lazy"><figcaption>Three ways for the machine to run something by itself. It is what the lab planted, and what faramir finds.</figcaption></figure>
 
 ## What it reads
@@ -128,13 +136,13 @@ To bring the noise down on a particular network there are two options: `--known-
 
 Everything above is the command line, and that is still where the work gets done. But a case with twenty hosts is easier to explain with a picture, so faramir also has a window: `faramir --ui`. You drop the evidence on it, it runs the same faramir underneath, and the case can be read four ways: as charts, as a chronicle with one lane per host, as a map of the hosts where each one opens into everything that persists on it, and as the table.
 
-<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir-window.jpg">
-  <source src="/assets/video/faramir-window.mp4" type="video/mp4">
+<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir/explorer.jpg">
+  <source src="/assets/video/faramir-explorer.mp4" type="video/mp4">
 </video>
 
-The recording is the window showing itself (`faramir --ui --case <case> --ui-tour`) on a made-up case: a small company and one intrusion that starts on a workstation and ends on the domain controllers.
+The recording is the explorer on six public images of compromised machines: the map, the domain controller of the Szechuan Sauce case opened into its tiles, a technique as a list. The whole walkthrough, from dropping the evidence to writing down a verdict, is in [faramir's window, step by step](/en/tools/faramir-window/).
 
-Two things in it are worth pointing out. In the explorer a host is one tile per technique, with its entries written out and the flagged ones first, so a host is read without clicking on anything. And whatever was carved out of the raw bytes of a disk has a colour of its own, a pale blue, wherever it shows up. It is a different kind of evidence, and it should not look like the rest.
+Two things are worth pointing out. In the explorer a host is one tile per technique, with its entries written out and the flagged ones first, so a host is read without clicking on anything. And whatever was carved out of the raw bytes of a disk has a colour of its own, a pale blue, wherever it shows up. It is a different kind of evidence, and it should not look like the rest.
 
 ## With the rest of the case
 

@@ -24,6 +24,14 @@ faramir -d /evidencia/caso -o persistencia.csv
 
 Es el sucesor en Rust de [Boromir](/es/tools/persistence-boromir/), el cazador de persistencia en Python de Alejandro Gamboa.
 
+También tiene una ventana. Esto es evidencia soltada encima: cada técnica se enciende cuando se lee, el hunt dice lo que ha encontrado y una máquina se abre con lo que dejó el atacante escrito lo primero.
+
+<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir/hook.jpg">
+  <source src="/assets/video/faramir-hook.mp4" type="video/mp4">
+</video>
+
+El resto de este artículo es la línea de comandos. La ventana tiene [su propio recorrido](/es/tools/faramir-window/), paso a paso.
+
 <figure class="diagram"><img src="/assets/images/diagrams/persistence-es.svg" alt="Tres formas de que la máquina ejecute algo sola. Es lo que plantó el laboratorio, y lo que faramir encuentra." loading="lazy"><figcaption>Tres formas de que la máquina ejecute algo sola. Es lo que plantó el laboratorio, y lo que faramir encuentra.</figcaption></figure>
 
 ## Lo que lee
@@ -128,11 +136,11 @@ Para bajar el ruido en una red concreta hay dos opciones: `--known-good`, con el
 
 Todo lo anterior es la línea de comandos, y ahí es donde se sigue haciendo el trabajo. Pero un caso con veinte máquinas se explica mejor con un dibujo, así que faramir también tiene una ventana: `faramir --ui`. Se sueltan las evidencias encima, por debajo corre el mismo faramir, y el caso se puede leer de cuatro maneras: en gráficos, como una crónica con un carril por máquina, como un mapa de las máquinas en el que cada una se abre con todo lo que persiste en ella, y como la tabla.
 
-<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir-window.jpg">
-  <source src="/assets/video/faramir-window.mp4" type="video/mp4">
+<video autoplay loop muted playsinline controls style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir/explorer.jpg">
+  <source src="/assets/video/faramir-explorer.mp4" type="video/mp4">
 </video>
 
-La grabación es la ventana enseñándose sola (`faramir --ui --case <caso> --ui-tour`) sobre un caso inventado: una empresa pequeña y una intrusión que empieza en un puesto de trabajo y acaba en los controladores de dominio.
+La grabación es el explorador sobre seis imágenes públicas de máquinas comprometidas: el mapa, el controlador de dominio del caso Szechuan Sauce abierto en sus teselas y una técnica como lista. El recorrido entero, desde soltar la evidencia hasta dejar escrito un veredicto, está en [La ventana de faramir, paso a paso](/es/tools/faramir-window/).
 
 Dos cosas merecen comentario. En el explorador una máquina es una tarjeta por técnica, con sus entradas escritas y las marcadas primero, de modo que se lee sin hacer clic en nada. Y lo que se ha recuperado por carving de los bytes en bruto de un disco tiene un color propio, un azul pálido, allí donde aparezca. Es una evidencia de otra clase y no debe parecerse al resto.
 
