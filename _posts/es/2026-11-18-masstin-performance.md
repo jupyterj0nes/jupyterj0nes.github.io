@@ -11,6 +11,7 @@ ref: tool-masstin-performance
 tags: [masstin, rendimiento, evtx, hilos, dfir]
 description: "Cómo reparte masstin el trabajo entre los núcleos que están libres, por qué no lee tres cuartas partes de un triage, cómo aguanta un log de cuatro gigas y por qué el resultado es idéntico con uno o con treinta y dos hilos."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Hay una parte de masstin que no se ve y que tiene más trabajo detrás del que parece: que vaya rápido sin dejar el equipo inservible, y que no se caiga cuando la evidencia viene rota. Ninguna de las dos cosas tiene opción que activar. Este artículo cuenta qué pasa por debajo, por si un día el comportamiento te sorprende.
 

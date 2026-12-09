@@ -10,6 +10,7 @@ ref: tool-masstin-csv-format
 tags: [masstin, csv, event-type, lateral-movement, dfir, herramientas]
 description: "Referencia completa del formato CSV de masstin: 14 columnas, clasificacion event_type, mapeo de Event IDs, logon_id para correlacion de sesiones y columna detail."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 [![Las columnas del CSV tal como las enseña el visor de masstin: las catorce del evento y, a la derecha, las del análisis (hunt, hunt_score, hunt_why). Los datos de esta captura son de un escenario inventado.](/assets/images/artifacts/tl-csv.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/artifacts/tl-csv.webp)

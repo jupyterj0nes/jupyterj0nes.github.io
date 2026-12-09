@@ -11,6 +11,7 @@ ref: tool-masstin-live-volumes
 tags: [masstin, triage, vss, bloqueador-escritura, respuesta-incidentes, dfir]
 description: "masstin lee el volumen en bruto de una unidad montada o de un sistema en vivo, con sus copias de sombra, sin crear antes una imagen forense."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Hacer la imagen de un disco de un terabyte lleva horas. Hay casos en los que esas horas no las tienes: el cliente quiere saber *ahora* si el atacante pasó de ese servidor a los demás, y la respuesta está en unos logs que ocupan unos cientos de megas.
 

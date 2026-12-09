@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-timeline
 tags: [masstin, visor, timeline, csv, dfir]
 description: "El modo Timeline del visor de masstin: la tabla con las 19 columnas del CSV, filtros que se suman, el salto de fila a grafo y de grafo a fila, y cómo abrir las filas en otro programa."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Un grafo es un resumen. Y en forense, antes o después, alguien te pide la fila: el evento exacto, con su hora y su log de origen, que es lo que va al informe.
 

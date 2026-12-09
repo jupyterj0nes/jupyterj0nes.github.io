@@ -11,6 +11,7 @@ ref: tool-masstin-hunt-viewer
 tags: [masstin, hunt, visor, movimiento-lateral, deteccion, dfir]
 description: "Lanzar graph-hunt desde la ventana de masstin: el asistente de cuatro pasos, el resumen, la vista Findings y el porqué de cada hallazgo, sobre un escenario de 200 000 filas."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 El [hunt de masstin](/es/tools/masstin-graph-hunt/) contesta una pregunta: de todas las conexiones del periodo que investigas, ¿cuáles no se parecen a lo que esta red hacía antes? Se puede lanzar desde la terminal, pero desde el [visor](/es/tools/masstin-viewer/) se ve el resultado según sale, y eso cambia bastante la experiencia.
 

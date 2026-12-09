@@ -11,6 +11,7 @@ ref: tool-family-case
 tags: [masstin, caarea, faramir, allymacb, timeline, dfir]
 description: "One morning of a lab server seen by masstin, caarea, faramir and allymacb at once: what each tool knows, what it does not, and why they all write the same kind of timeline."
 comments: true
+image: /assets/images/social/tools.png
 ---
 Each tool on this page answers one question. That has a price: none of them tells the whole case. This article shows what happens when all four are put on the same evidence and you look at the same minute.
 

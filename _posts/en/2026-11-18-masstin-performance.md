@@ -11,6 +11,7 @@ ref: tool-masstin-performance
 tags: [masstin, performance, evtx, threads, dfir]
 description: "How masstin shares the work among the cores that are idle, why it leaves three quarters of a triage unread, how it copes with a four-gigabyte log, and why the result is identical with one thread or thirty-two."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 There is a part of masstin you do not see and that has more work behind it than it seems: going fast without leaving the machine unusable, and not falling over when the evidence comes broken. Neither has an option to switch on. This article says what happens underneath, in case the behaviour surprises you one day.
 

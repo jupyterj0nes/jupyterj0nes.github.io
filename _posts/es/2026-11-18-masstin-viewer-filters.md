@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-filters
 tags: [masstin, visor, filtros, movimiento-lateral, dfir]
 description: "El panel de filtros del visor de masstin: las tres vistas, la sintaxis de búsqueda por máquina y cuenta, el agrupado de conexiones y los filtros guardados."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Una timeline de verdad no cabe en una pantalla. Catorce máquinas de laboratorio ya hacen un ovillo; un dominio de cliente con dos mil no se puede ni mirar. Así que lo primero que se hace en el [visor](/es/tools/masstin-viewer/) es recortar.
 

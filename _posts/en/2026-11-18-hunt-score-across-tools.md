@@ -11,6 +11,7 @@ ref: tool-family-hunt-scale
 tags: [hunt, hunt_score, masstin, caarea, faramir, allymacb, etcdump, statistics, dfir]
 description: "The three hunt columns mean the same in masstin, caarea, faramir, allymacb and etcdump: the same states, a 0 to 100 scale that measures rarity and not confidence, and rules whose weight is measured on clean machines."
 comments: true
+image: /assets/images/social/tools.png
 ---
 Every tool on this page ends its timelines with the same columns: `hunt`, `hunt_score` and `hunt_why`. And they mean the same in all of them. This article explains what, because without knowing it a `significant 78` says little, and knowing it you can compare a login row with a persistence row.
 

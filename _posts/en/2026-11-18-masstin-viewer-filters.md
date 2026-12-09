@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-filters
 tags: [masstin, viewer, filters, lateral-movement, dfir]
 description: "The filter pane of masstin's viewer: the three views, the search syntax for hosts and accounts, how connections are grouped, and saved filters."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 A real timeline does not fit on a screen. Fourteen lab machines already make a ball of wool; a client domain with two thousand cannot be looked at at all. So the first thing you do in the [viewer](/en/tools/masstin-viewer/) is cut it down.
 

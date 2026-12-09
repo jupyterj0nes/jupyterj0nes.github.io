@@ -10,6 +10,7 @@ ref: tool-masstin-neo4j
 tags: [masstin, neo4j, cypher, grafos, lateral-movement, visualization, herramientas]
 description: "Guía completa de visualización de movimiento lateral en Neo4j con masstin: queries Cypher para filtrado temporal, cuentas de servicio, usuarios específicos y detección de pivots."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## Por qué visualizar en grafos

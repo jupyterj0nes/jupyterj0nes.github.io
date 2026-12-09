@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-ingest
 tags: [masstin, viewer, ingest, evtx, dfir]
 description: "The ingest wizard in masstin's viewer: drop a folder, an image or a triage, masstin says what it found, parses it and opens the timeline."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 masstin started as a command-line tool and still is one. But not everyone who has to look at evidence lives in a terminal, and even those who do are glad not to have to remember the parameters on a Friday afternoon.
 

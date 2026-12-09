@@ -115,6 +115,7 @@ groups:
   - title: "Earlier and contributed"
     section: legacy
     anchor: legacy
+image: /assets/images/social/tools.png
 ---
 
 Each tool here answers one question of an investigation, and they all write the same kind of timeline: a 19-column CSV in UTC, with the same five closing columns for what the hunt finds and what the analyst notes. That is why they read side by side.

@@ -30,6 +30,7 @@ groups:
   - title: "Reference"
     section: masstin-ref
     anchor: ref
+image: /assets/images/social/masstin.png
 ---
 
 masstin puts every login of a network into one timeline, whatever system it came from, and lets you ask it things: what is new since the day of the incident, how someone could have reached a server, what an account did. If this is your first time, start with the overview.

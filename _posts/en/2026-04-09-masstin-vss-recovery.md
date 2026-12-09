@@ -10,6 +10,7 @@ ref: tool-masstin-vss-recovery
 tags: [masstin, vss, shadow-copy, forensics, dfir, evtx, tools]
 description: "Masstin's parse auto-detects OS per partition (NTFS/ext4), extracts Windows EVTX+UAL+VSS and Linux logs from forensic images, and merges everything into a single timeline."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## One command, any OS, any image

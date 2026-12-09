@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-find-path
 tags: [masstin, visor, find-path, movimiento-lateral, dfir]
 description: "La búsqueda de caminos del visor de masstin: eliges origen y destino y te da las cadenas de logins que los unen, respetando el orden en el tiempo."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 Hay una pregunta que sale en todos los incidentes, normalmente a media tarde del segundo día: «vale, el atacante estaba en esta máquina y acabó en el servidor de ficheros. ¿Cómo llegó?».

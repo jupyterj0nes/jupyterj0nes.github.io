@@ -11,6 +11,7 @@ ref: tool-masstin-hunt-viewer
 tags: [masstin, hunt, viewer, lateral-movement, detection, dfir]
 description: "Running graph-hunt from masstin's window: the four-step wizard, the summary, the Findings view and the reason behind every finding, on a 200,000-row scenario."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 [masstin's hunt](/en/tools/masstin-graph-hunt/) answers one question: of all the connections in the period you are investigating, which ones do not look like what this network did before? You can run it from the terminal, but from the [viewer](/en/tools/masstin-viewer/) you watch the result come out, and that changes the experience quite a bit.
 

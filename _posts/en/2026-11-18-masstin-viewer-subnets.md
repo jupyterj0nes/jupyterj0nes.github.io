@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-subnets
 tags: [masstin, viewer, subnets, graph, dfir]
 description: "masstin's viewer groups machines by subnet, by the /24 of their address or by the ranges you name, and draws each group as a region."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 The graph places machines by who they talk to, not by where they are. Usually that is what you want. But when the question is "did it leave the user VLAN?" or "what did it touch in the DMZ?", what you need to see is the network plan.
 

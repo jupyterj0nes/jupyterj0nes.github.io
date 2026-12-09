@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-trees
 tags: [masstin, visor, find-path, alcance, movimiento-lateral, dfir]
 description: "En el visor de masstin, «Everything from the origin» dibuja el árbol de todo lo alcanzable desde una máquina, y «Everything into the destination» el de todo lo que pudo llegar a ella."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 [Find path](/es/tools/masstin-viewer-find-path/) responde cuando sabes los dos extremos. Pero muchas veces solo sabes uno.

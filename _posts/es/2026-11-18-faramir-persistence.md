@@ -11,6 +11,7 @@ ref: tool-faramir
 tags: [faramir, persistencia, registro, autoruns, linux, dfir]
 description: "faramir lee una imagen, un triage o un volumen montado y escribe una timeline con cada mecanismo de persistencia de Windows y Linux, vivo o borrado, con los sospechosos marcados."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 Echar a un atacante de una red tiene dos partes. Cortarle el acceso es la fácil. La difícil es estar seguro de que no ha dejado nada que se lo devuelva: una clave Run, una tarea programada, un servicio, una clave SSH en un `authorized_keys`, una línea en un crontab.
 

@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-hosts-addresses
 tags: [masstin, visor, hosts, ip, movimiento-lateral, dfir]
 description: "Una máquina sale a veces por nombre y a veces por IP, y en el grafo son dos nodos. La tabla Hosts and addresses del visor de masstin dice de quién es cada dirección, con la evidencia, y las une cuando tú lo decides."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 Abres la timeline, miras el grafo y ves `DEV-SRV01` por un lado y `10.10.0.38` por otro. Son la misma máquina. El grafo no lo sabe.

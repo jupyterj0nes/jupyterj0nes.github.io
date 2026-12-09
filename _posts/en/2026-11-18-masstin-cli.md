@@ -11,6 +11,7 @@ ref: tool-masstin-cli
 tags: [masstin, cli, reference, dfir]
 description: "Reference for masstin's command line: the actions grouped by what they do and the options grouped by the action that uses them."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 This page is for looking things up, not for reading straight through. masstin's actions and options are grouped by what you want to do. The explanation of each thing is in its own article, linked beside it.
 

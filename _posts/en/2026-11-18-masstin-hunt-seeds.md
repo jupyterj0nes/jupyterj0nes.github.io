@@ -11,6 +11,7 @@ ref: tool-masstin-hunt-seeds
 tags: [masstin, hunt, seeds, lateral-movement, reconstruction, dfir]
 description: "With --seed, masstin's graph-hunt starts from a machine, address or account you already know is compromised and rebuilds every hop, following the open sessions."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Often the case does not start from nothing. It starts with an alert: an address the firewall flagged, an account that turned up where it should not, a server with a webshell. You already have one point. What you want is everything that came out of it.
 

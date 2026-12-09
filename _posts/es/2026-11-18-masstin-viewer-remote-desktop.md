@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-remote-desktop
 tags: [masstin, visor, rdp, rendimiento, dfir]
 description: "El visor de masstin detecta una sesión de escritorio remoto o una máquina sin GPU y dibuja con su propio rasterizador por CPU: 29 imágenes por segundo donde WARP daba 6."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 El análisis forense rara vez se hace en el portátil. Se hace en un servidor de análisis al que entras por escritorio remoto, o en una máquina virtual que te deja el cliente dentro de su red. Y ahí las aplicaciones gráficas modernas se arrastran.
 

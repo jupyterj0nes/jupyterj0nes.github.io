@@ -11,6 +11,7 @@ ref: tool-allymacb-rules
 tags: [allymacb, timestomping, mft, ntfs, ext4, anti-forense, dfir]
 description: "Las doce reglas con las que allymacb busca fechas y nombres manipulados, qué más las produce en un sistema limpio, y por qué la regla más famosa del timestomping no vale nada sola."
 comments: true
+image: /assets/images/social/allymacb.png
 ---
 La regla de timestomping que todo el mundo conoce dice: si la fecha de creación de `$STANDARD_INFORMATION` es anterior a la de `$FILE_NAME`, alguien cambió la fecha. Es correcta. Y aplicada tal cual a un Windows moderno recién instalado salta en **uno de cada cuatro ficheros**.
 

@@ -11,6 +11,7 @@ ref: tool-faramir
 tags: [faramir, persistence, registry, autoruns, linux, dfir]
 description: "faramir reads an image, a triage or a mounted volume and writes a timeline of every Windows and Linux persistence mechanism, live or deleted, with the suspicious ones flagged."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 Getting an attacker out of a network has two parts. Cutting off their access is the easy one. The hard one is being sure they left nothing that gives it back: a Run key, a scheduled task, a service, an SSH key in an `authorized_keys`, a line in a crontab.
 

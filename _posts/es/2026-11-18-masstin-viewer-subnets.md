@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-subnets
 tags: [masstin, visor, subredes, grafo, dfir]
 description: "El visor de masstin agrupa las máquinas por subred, por el /24 de su dirección o por los rangos que tú nombres, y dibuja cada grupo como una región."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 El grafo coloca las máquinas según con quién hablan, no según dónde están. Normalmente es lo que quieres. Pero cuando la pregunta es «¿ha salido de la VLAN de usuarios?» o «¿qué ha tocado en la DMZ?», lo que necesitas ver es el plano de la red.
 

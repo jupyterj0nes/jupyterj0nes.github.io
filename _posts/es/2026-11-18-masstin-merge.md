@@ -11,6 +11,7 @@ ref: tool-masstin-merge
 tags: [masstin, merge, timeline, notas, dfir]
 description: "La acción merge de masstin une varias timelines en una, ordenada y sin duplicados, y con --carry-marks conserva los veredictos y las notas cuando vuelves a analizar la evidencia."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Un caso rara vez llega entero. El lunes tienes los logs de dos servidores. El miércoles llegan tres imágenes de disco. El viernes alguien encuentra los logs de la VPN. Cada entrega es una timeline, y lo que quieres es una sola.
 

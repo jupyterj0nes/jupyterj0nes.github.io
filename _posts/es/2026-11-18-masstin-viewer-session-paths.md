@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-session-paths
 tags: [masstin, visor, find-path, logon-id, 4648, auditd, movimiento-lateral, dfir]
 description: "El modo «by session» de Find path encadena los saltos por logon ID: solo vale el que salió de la sesión que abrió el anterior. En Windows con el 4648, en Linux con auditd."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 Un camino encontrado por tiempo es una hipótesis. Dice que alguien entró en B a las 22:31 y que alguien salió de B hacia C a las 22:32. Que sea el mismo alguien es cosa tuya.

@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-marks-case
 tags: [masstin, viewer, notes, case, dfir]
 description: "How to keep a record in masstin's viewer: verdicts written into the CSV, notes on machines and connections, and the .masstin file that holds the whole case."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Looking at a graph leaves no trace. Three hours later you know "there was something odd about a service account" and cannot remember which or where. The [viewer](/en/tools/masstin-viewer/) has two ways of writing things down, verdicts and notes, and a case file that holds everything else. Each thing is kept in a different place for a reason.
 

@@ -115,6 +115,7 @@ groups:
   - title: "Anteriores y contribuidas"
     section: legacy
     anchor: legacy
+image: /assets/images/social/tools.png
 ---
 
 Cada herramienta de aquí responde a una sola pregunta de una investigación, y todas escriben el mismo tipo de timeline: un CSV de 19 columnas en UTC, con las mismas cinco columnas finales para lo que encuentra el hunt y lo que anota el analista. Por eso se pueden leer juntas.

@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-remote-desktop
 tags: [masstin, viewer, rdp, performance, dfir]
 description: "masstin's viewer detects a remote desktop session or a machine with no GPU and draws with its own CPU rasteriser: 29 frames a second where WARP gave 6."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Forensic analysis is rarely done on the laptop. It is done on an analysis server you reach over remote desktop, or on a virtual machine the client lends you inside their network. And there, modern graphical applications crawl.
 

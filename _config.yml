@@ -36,6 +36,12 @@ collections:
 
 # Defaults
 defaults:
+  # the picture a link to any page is previewed with (Slack, LinkedIn, X);
+  # a page or a post sets its own with `image:`
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/social/site.png
   - scope:
       path: "_posts/es"
       type: "posts"

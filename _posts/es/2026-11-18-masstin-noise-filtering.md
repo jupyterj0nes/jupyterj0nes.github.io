@@ -11,6 +11,7 @@ ref: tool-masstin-noise-filtering
 tags: [masstin, filtros, ruido, timeline, dfir]
 description: "Cuatro opciones de masstin para dejar en la timeline solo lo que es movimiento lateral: --ignore-local, --exclude-users, --exclude-hosts y --exclude-ips, con el resumen de lo filtrado."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Una timeline de masstin recién hecha tiene mucha paja. No es un defecto: masstin recoge todos los eventos de autenticación, y la mayoría no son alguien moviéndose de una máquina a otra. Son servicios arrancando, la propia máquina hablando consigo misma y sesiones de consola.
 

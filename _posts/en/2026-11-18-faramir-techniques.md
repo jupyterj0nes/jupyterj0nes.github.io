@@ -11,6 +11,7 @@ ref: tool-faramir-techniques
 tags: [faramir, persistence, registry, services, com, winlogon, cron, systemd, dfir]
 description: "The catalogue of what faramir checks: autostart keys, services, tasks, DLL hijacks, debuggers, shell extensions, credential providers and Linux persistence, with what each weighs in a real case."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 This page is for looking things up. It lists the places where [faramir](/en/tools/faramir-persistence/) looks for persistence, grouped by the idea behind each, with its ATT&CK technique.
 

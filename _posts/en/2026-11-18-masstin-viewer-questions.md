@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-questions
 tags: [masstin, viewer, graph, centrality, dfir]
 description: "The Questions window in masstin's viewer answers over the current view: which origins reach the most destinations, which accounts are used from several places, where a failure ended in a logon, and which machines are central."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 There is a handful of questions you ask of any lateral movement graph, in any case. For a long time the way to answer them with masstin was a catalogue of Cypher queries. It still works ([it is here](/en/tools/neo4j-cypher-visualization/)), but it needs a database running.
 

@@ -10,6 +10,7 @@ ref: tool-masstin-graph-hunt
 tags: [masstin, graph-hunt, movimiento-lateral, estadistica, hopper, neo4j, memgraph, dfir, deteccion]
 description: "graph-hunt de masstin ya no puntúa logins con pesos elegidos a mano. Cada conexión de la ventana se mide contra la propia línea base de la red, el único número que eliges es la tasa de falsos descubrimientos, y la salida es una lista ordenada con el motivo en palabras, una clase de Hopper, la cadena desde cualquier semilla y un informe para el analista. Esto es lo que se ve en una ejecución, cómo decide, y qué encontró en el conjunto público de LANL."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 <video autoplay loop muted playsinline style="display:block; margin: 0 auto 1rem; max-width: 100%; border-radius: 6px;" poster="/assets/images/masstin-graph-hunt-seed.gif">

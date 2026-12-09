@@ -11,6 +11,7 @@ ref: tool-family-case
 tags: [masstin, caarea, faramir, allymacb, timeline, dfir]
 description: "Una mañana de un servidor de laboratorio vista por masstin, caarea, faramir y allymacb a la vez: qué sabe cada herramienta, qué no, y por qué todas escriben el mismo tipo de timeline."
 comments: true
+image: /assets/images/social/tools.png
 ---
 Cada herramienta de esta página responde a una sola pregunta. Eso tiene un precio: ninguna cuenta el caso entero. Este artículo enseña lo que pasa cuando se ponen las cuatro sobre la misma evidencia y se mira el mismo minuto.
 

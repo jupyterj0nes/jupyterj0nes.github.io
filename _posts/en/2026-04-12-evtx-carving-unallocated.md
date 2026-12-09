@@ -10,6 +10,7 @@ ref: tool-masstin-evtx-carving
 tags: [masstin, carving, evtx, forensics, dfir, unallocated, recovery, tools]
 description: "Masstin's --carve option scans forensic disk images for EVTX chunks in unallocated space, recovering lateral movement events after attackers delete logs. A deep dive into the three tiers of EVTX carving and how masstin hardens itself against upstream parser bugs."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## The last resort: when even VSS is gone

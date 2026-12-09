@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-session-paths
 tags: [masstin, viewer, find-path, logon-id, 4648, auditd, lateral-movement, dfir]
 description: "Find path's \"by session\" mode chains hops by logon ID: only the hop made from the session the previous one opened counts. On Windows with the 4648, on Linux with auditd."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 A path found by time is a hypothesis. It says someone came into B at 22:31 and someone left B for C at 22:32. Whether it is the same someone is up to you.

@@ -11,6 +11,7 @@ ref: tool-masstin-viewer
 tags: [masstin, viewer, graph, lateral-movement, dfir]
 description: "masstin ships its own window: open the CSV and it draws who logged in where, with filters, the table of rows and a path search. No Neo4j, no Memgraph."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 For a long time, looking at a masstin timeline meant bringing up Neo4j or Memgraph, loading it and writing Cypher. That works, and it is still there for whoever wants it. But in the middle of an incident, on the field laptop and in a hurry, setting up a graph database is the step nearly everyone skips. And then nobody looks at the graph.

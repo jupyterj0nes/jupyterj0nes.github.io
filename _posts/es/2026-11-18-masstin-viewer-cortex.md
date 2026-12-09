@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-cortex
 tags: [masstin, visor, cortex-xdr, xql, dfir]
 description: "El asistente del visor de masstin para leer el movimiento lateral de un tenant de Cortex XDR por su API: comprobar la clave sin gastar unidades, elegir qué leer y ver el progreso."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Hay casos en los que no existe evidencia en disco que recoger. El cliente tiene Cortex XDR desplegado, los datos están en el tenant y lo que necesitas es sacar de ahí el movimiento lateral. masstin lo hace por la API de XQL, y lo cuento con detalle en [el artículo de Cortex](/es/artifacts/cortex-xdr-artifacts/).
 

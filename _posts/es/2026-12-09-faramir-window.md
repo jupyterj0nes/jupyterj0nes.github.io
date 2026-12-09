@@ -11,6 +11,7 @@ ref: tool-faramir-window
 tags: [faramir, persistencia, gui, hunt, szechuan-sauce, wannacry, linux, dfir]
 description: "Seis imágenes públicas de máquinas comprometidas soltadas en la ventana de faramir, en 33 pasos cortos: cómo se lee la evidencia, las cuatro maneras de mirar el caso y cómo tu veredicto acaba en el timeline. Cada paso con su clip y su línea de comandos."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 El [primer artículo](/es/tools/faramir-persistence/) es todo línea de comandos. Este es la ventana: `faramir --ui`, o un doble clic en Windows. No hace nada que no haga la línea de comandos, porque cada botón lanza `faramir --case …` por debajo, pero un caso con varias máquinas se lee antes con un dibujo.
 

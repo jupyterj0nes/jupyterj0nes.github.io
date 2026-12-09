@@ -11,6 +11,7 @@ ref: tool-faramir-public-evidence
 tags: [faramir, persistence, hunt, validation, szechuan-sauce, wannacry, linux, dfir]
 description: "faramir run over six public images of compromised machines whose answers are published: what the hunt flagged, where it was wrong, and what those runs changed in its rules."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 A tool that says "look here" has to be tried on evidence whose answer somebody else wrote. So I took six public images and triages of compromised machines, ran faramir on each with no option but the file, and compared what it flagged with the published answers. This is what came out, the misses included.
 

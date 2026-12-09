@@ -11,6 +11,7 @@ ref: tool-faramir-public-evidence
 tags: [faramir, persistencia, hunt, validacion, szechuan-sauce, wannacry, linux, dfir]
 description: "faramir pasado por seis imágenes públicas de máquinas comprometidas cuyas respuestas están publicadas: qué marcó el hunt, dónde se equivocó y qué cambiaron esas pasadas en sus reglas."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 Una herramienta que dice "mira aquí" hay que probarla con evidencia cuya respuesta haya escrito otro. Así que cogí seis imágenes y triages públicos de máquinas comprometidas, pasé faramir por cada una sin más opción que el fichero y comparé lo que marcaba con las respuestas publicadas. Esto es lo que salió, fallos incluidos.
 

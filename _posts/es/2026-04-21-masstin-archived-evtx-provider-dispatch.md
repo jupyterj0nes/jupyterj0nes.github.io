@@ -10,6 +10,7 @@ ref: tool-masstin-archived-evtx
 tags: [masstin, evtx, provider, archivados, dfir, parse, tools]
 description: "Windows rota los Security.evtx llenos en archivos Security-YYYY-MM-DD-HH-MM-SS.evtx. Los EVTX renombrados, extraídos por operador o generados por herramientas de terceros rompían silenciosamente el dispatcher por nombre de fichero de masstin. Aquí se cuenta cómo masstin ahora despacha por Provider.Name leído del XML y acepta cualquier EVTX con un provider conocido — verificado end-to-end contra los propios fixtures de test del crate evtx upstream."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## El fallo silencioso

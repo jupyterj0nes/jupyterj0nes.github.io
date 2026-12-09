@@ -11,6 +11,7 @@ ref: tool-allymacb
 tags: [allymacb, mft, usn, macb, timestomping, ntfs, ext4, dfir]
 description: "allymacb reads the $MFT, the USN journal and Linux file systems and writes a MACB timeline with the tampered timestamps pointed out. A million and a half entries in 35 seconds."
 comments: true
+image: /assets/images/social/allymacb.png
 ---
 Logs can be deleted. The file system is harder to clean, because it writes things down in places hardly anyone remembers to touch: every file has several timestamps kept in two different places, and there is a journal noting every change as well.
 

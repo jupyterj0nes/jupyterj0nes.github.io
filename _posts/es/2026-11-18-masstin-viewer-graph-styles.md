@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-graph-styles
 tags: [masstin, visor, grafo, estilos, dfir]
 description: "Cómo leer el mapa del visor de masstin (formas, colores, grosores, halos) y cómo cambiarlo: cinco estilos de dibujo, color por cuenta, reglas de estilo y movimiento."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 El mapa del [visor de masstin](/es/tools/masstin-viewer/) tiene bastante información metida en poco sitio. Casi todo se entiende a la primera, pero hay un par de detalles que conviene saber antes de enseñarle una captura a alguien.
 

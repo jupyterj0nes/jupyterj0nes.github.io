@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-ingest
 tags: [masstin, visor, ingesta, evtx, dfir]
 description: "El asistente de ingesta del visor de masstin: sueltas una carpeta, una imagen o un triage, masstin dice qué ha encontrado, lo analiza y abre la timeline."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 masstin nació como herramienta de línea de comandos y lo sigue siendo. Pero no todo el mundo que tiene que mirar una evidencia vive en una terminal, y hasta quien sí vive ahí agradece no tener que acordarse de los parámetros un viernes por la tarde.
 

@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-graph-styles
 tags: [masstin, viewer, graph, styles, dfir]
 description: "How to read the map in masstin's viewer (shapes, colours, widths, halos) and how to change it: five drawing styles, colour by account, style rules and motion."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 The map in [masstin's viewer](/en/tools/masstin-viewer/) packs a lot of information into a small space. Most of it reads at first sight, but there are a couple of details worth knowing before you show a screenshot to someone.
 
