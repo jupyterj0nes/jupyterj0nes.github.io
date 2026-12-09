@@ -142,6 +142,18 @@ Everything above is the command line, and that is still where the work gets done
 
 The recording is the explorer on six public images of compromised machines: the map, the domain controller of the Szechuan Sauce case opened into its tiles, a technique as a list. The whole walkthrough, from dropping the evidence to writing down a verdict, is in [faramir's window, step by step](/en/tools/faramir-window/).
 
+The same case, a piece at a time. Evidence being read, each technique lit as it gives its rows:
+
+{% include clip.html tool="faramir" name="s107-reading" %}
+
+The chronicle, one lane per host and a mark for each row the hunt flagged:
+
+{% include clip.html tool="faramir" name="s301-lanes" %}
+
+And a row of the table, with why it was flagged and where it was read from:
+
+{% include clip.html tool="faramir" name="s504-why" %}
+
 Two things are worth pointing out. In the explorer a host is one tile per technique, with its entries written out and the flagged ones first, so a host is read without clicking on anything. And whatever was carved out of the raw bytes of a disk has a colour of its own, a pale blue, wherever it shows up. It is a different kind of evidence, and it should not look like the rest.
 
 ## With the rest of the case

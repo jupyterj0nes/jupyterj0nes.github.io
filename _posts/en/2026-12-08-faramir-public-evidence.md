@@ -54,7 +54,19 @@ This is that domain controller in the window, with the six evidences in one case
 
 [![The domain controller of The Stolen Szechuan Sauce in faramir's explorer: the three named-pipe services and coreupdater.exe at the top of the services tile, the hidden PowerShell at the top of the Run keys](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
 
-How to get to that screen from the evidence is in [the window, step by step](/en/tools/faramir-window/).
+The named-pipe services, with the rules that spoke:
+
+{% include clip.html tool="faramir" name="s404-services" %}
+
+The Run value that starts the hidden PowerShell:
+
+{% include clip.html tool="faramir" name="s405-run-key" %}
+
+And `coreupdater`, searched for in the table: the same service on the two machines, fifteen minutes apart.
+
+{% include clip.html tool="faramir" name="s503-search" %}
+
+How to get to those screens from the evidence is in [the window, step by step](/en/tools/faramir-window/).
 
 From the two machines' registry hives alone, without the disk, everything flagged is the intrusion's: four rows on the controller, two on the desktop.
 

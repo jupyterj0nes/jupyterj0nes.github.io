@@ -54,7 +54,19 @@ Este es ese controlador de dominio en la ventana, con las seis evidencias en un 
 
 [![El controlador de dominio de The Stolen Szechuan Sauce en el explorador de faramir: los tres servicios de tubería con nombre y coreupdater.exe arriba en la tesela de servicios, el PowerShell oculto arriba en las claves Run](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
 
-Cómo se llega a esa pantalla desde la evidencia está en [la ventana, paso a paso](/es/tools/faramir-window/).
+Los servicios de tubería con nombre, con las reglas que han hablado:
+
+{% include clip.html tool="faramir" name="s404-services" %}
+
+El valor Run que arranca el PowerShell oculto:
+
+{% include clip.html tool="faramir" name="s405-run-key" %}
+
+Y `coreupdater`, buscado en la tabla: el mismo servicio en las dos máquinas, con quince minutos de diferencia.
+
+{% include clip.html tool="faramir" name="s503-search" %}
+
+Cómo se llega a esas pantallas desde la evidencia está en [la ventana, paso a paso](/es/tools/faramir-window/).
 
 Solo con los hives del registro de las dos máquinas, sin el disco, todo lo marcado es de la intrusión: cuatro filas en el controlador y dos en el escritorio.
 

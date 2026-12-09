@@ -142,6 +142,18 @@ Todo lo anterior es la línea de comandos, y ahí es donde se sigue haciendo el 
 
 La grabación es el explorador sobre seis imágenes públicas de máquinas comprometidas: el mapa, el controlador de dominio del caso Szechuan Sauce abierto en sus teselas y una técnica como lista. El recorrido entero, desde soltar la evidencia hasta dejar escrito un veredicto, está en [La ventana de faramir, paso a paso](/es/tools/faramir-window/).
 
+El mismo caso, trozo a trozo. La evidencia mientras se lee, cada técnica encendida cuando da sus filas:
+
+{% include clip.html tool="faramir" name="s107-reading" %}
+
+La crónica, un carril por máquina y una marca por cada fila que marcó el hunt:
+
+{% include clip.html tool="faramir" name="s301-lanes" %}
+
+Y una fila de la tabla, con el porqué y de dónde se leyó:
+
+{% include clip.html tool="faramir" name="s504-why" %}
+
 Dos cosas merecen comentario. En el explorador una máquina es una tarjeta por técnica, con sus entradas escritas y las marcadas primero, de modo que se lee sin hacer clic en nada. Y lo que se ha recuperado por carving de los bytes en bruto de un disco tiene un color propio, un azul pálido, allí donde aparezca. Es una evidencia de otra clase y no debe parecerse al resto.
 
 ## Con el resto del caso
