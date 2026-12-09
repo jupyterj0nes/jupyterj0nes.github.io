@@ -36,6 +36,10 @@ Nearly 60 % of the entries are services and their DLLs. Run keys, which is where
 
 <figure class="diagram"><img src="/assets/images/diagrams/persistence-en.svg" alt="Every group on this page is a variant of the middle column: a place to hook something to a moment." loading="lazy"><figcaption>Every group on this page is a variant of the middle column: a place to hook something to a moment.</figcaption></figure>
 
+In the window each of these places is a tile on its host, with its entries written out and what the hunt flagged first. This is the domain controller of a public case, The Stolen Szechuan Sauce; how to get there is in [the window, step by step](/en/tools/faramir-window/).
+
+[![A domain controller in faramir's explorer: one tile per technique, with the services that echo into a named pipe, coreupdater.exe and a Run key that starts a hidden PowerShell at the top of theirs](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
+
 ## Autostart
 
 What runs at power-on or at logon, with no further conditions.

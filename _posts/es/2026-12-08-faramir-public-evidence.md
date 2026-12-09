@@ -50,6 +50,12 @@ En el controlador de dominio, seis filas de 797:
 - `coreupdater.exe`, ahora `candidate`: en una carpeta del sistema con un nombre que Windows no trae.
 - La sexta no es del atacante: es el driver de la herramienta con la que se adquirió la imagen, un servicio que corre desde `Temp`. Es cierto y es inofensivo, y prefiero verlo.
 
+Este es ese controlador de dominio en la ventana, con las seis evidencias en un mismo caso. Con varias máquinas se enciende el test estadístico y las puntuaciones se mueven un poco (el valor Run tiene aquí 99, y hay más filas candidatas), pero lo que encabeza cada tesela es la misma lista:
+
+[![El controlador de dominio de The Stolen Szechuan Sauce en el explorador de faramir: los tres servicios de tubería con nombre y coreupdater.exe arriba en la tesela de servicios, el PowerShell oculto arriba en las claves Run](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
+
+Cómo se llega a esa pantalla desde la evidencia está en [la ventana, paso a paso](/es/tools/faramir-window/).
+
 Solo con los hives del registro de las dos máquinas, sin el disco, todo lo marcado es de la intrusión: cuatro filas en el controlador y dos en el escritorio.
 
 En el triage de WannaCry, el valor Run de `tasksche.exe`, en una carpeta del escritorio, es la primera fila por puntuación. En el maestro del HDFS, la unidad `cluster.service`, que mantiene en marcha una web shell en PHP con `/usr/bin/env php`, es candidata, y también lo es el fichero de intercambio que dejó el editor al escribirla: borrado, y todavía en el journal de ext4 con su fecha.

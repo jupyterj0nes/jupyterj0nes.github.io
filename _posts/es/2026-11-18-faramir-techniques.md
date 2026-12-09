@@ -36,6 +36,10 @@ Casi el 60 % de las entradas son servicios y sus DLL. Las claves Run, que es por
 
 <figure class="diagram"><img src="/assets/images/diagrams/persistence-es.svg" alt="Cada grupo de esta página es una variante de la columna central: un sitio donde enganchar algo a un momento." loading="lazy"><figcaption>Cada grupo de esta página es una variante de la columna central: un sitio donde enganchar algo a un momento.</figcaption></figure>
 
+En la ventana cada uno de estos sitios es una tesela de su máquina, con sus entradas escritas y lo que marcó el hunt lo primero. Este es el controlador de dominio de un caso público, The Stolen Szechuan Sauce; cómo se llega ahí está en [la ventana, paso a paso](/es/tools/faramir-window/).
+
+[![Un controlador de dominio en el explorador de faramir: una tesela por técnica, con los servicios que hacen echo a una tubería con nombre, coreupdater.exe y una clave Run que arranca un PowerShell oculto arriba de las suyas](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
+
 ## Arranque automático
 
 Lo que se ejecuta al encender o al iniciar sesión, sin más condiciones.
