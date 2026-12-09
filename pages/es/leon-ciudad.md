@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "León - La Provincia"
-description: "La provincia de León como hub de ciberseguridad en España — INCIBE, ecosistema empresarial y por qué León importa."
+description: "La provincia de León como hub de ciberseguridad en España: INCIBE, ecosistema empresarial y por qué León importa."
 lang: es
 ref: leon-city
 permalink: /es/leon/ciudad/
@@ -13,10 +13,10 @@ La provincia de León alberga la sede del **Instituto Nacional de Ciberseguridad
 
 ### INCIBE
 
-- **INCIBE-CERT** — equipo de respuesta ante incidentes de referencia para ciudadanos y empresas
-- **Programas de formación y concienciación** en ciberseguridad
-- **Cyberex** y otros ejercicios nacionales
-- **Apoyo al ecosistema emprendedor** en ciberseguridad
+- INCIBE-CERT, equipo de respuesta ante incidentes de referencia para ciudadanos y empresas
+- Programas de formación y concienciación en ciberseguridad
+- Cyberex y otros ejercicios nacionales
+- Apoyo al ecosistema emprendedor en ciberseguridad
 
 ### El ecosistema
 
@@ -30,9 +30,9 @@ León demuestra que no hace falta estar en Madrid o Barcelona para estar en la p
 
 León es mucho más que ciberseguridad. Es una provincia con una historia milenaria, patrimonio único y una naturaleza que quita el aliento:
 
-- **La Catedral** — una de las joyas del gótico europeo
-- **San Isidoro** — la Capilla Sixtina del románico
-- **Las Médulas** — patrimonio de la humanidad, antigua mina romana
-- **Picos de Europa** — alta montaña en estado puro
-- **El Camino de Santiago** — varias etapas atraviesan la provincia
-- **Astorga y Ponferrada** — historia templaria y maragata
+- La Catedral, una de las joyas del gótico europeo
+- San Isidoro, la Capilla Sixtina del románico
+- Las Médulas, patrimonio de la humanidad, antigua mina romana
+- Picos de Europa, alta montaña en estado puro
+- El Camino de Santiago: varias etapas atraviesan la provincia
+- Astorga y Ponferrada, historia templaria y maragata

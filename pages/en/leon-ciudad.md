@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "León - The Province"
-description: "The province of León as a cybersecurity hub in Spain — INCIBE, business ecosystem and why León matters."
+description: "The province of León as a cybersecurity hub in Spain: INCIBE, business ecosystem and why León matters."
 lang: en
 ref: leon-city
 permalink: /en/leon/ciudad/
@@ -13,10 +13,10 @@ The province of León is home to the headquarters of **INCIBE (Instituto Naciona
 
 ### INCIBE
 
-- **INCIBE-CERT** — national incident response team for citizens and businesses
-- **Training and awareness programs** in cybersecurity
-- **Cyberex** and other national exercises
-- **Supporting the entrepreneurial ecosystem** in cybersecurity
+- INCIBE-CERT, national incident response team for citizens and businesses
+- Training and awareness programs in cybersecurity
+- Cyberex and other national exercises
+- Supporting the entrepreneurial ecosystem in cybersecurity
 
 ### The ecosystem
 
@@ -30,9 +30,9 @@ León proves that you don't need to be in Madrid or Barcelona to be at the foref
 
 León is much more than cybersecurity. It's a province with a millenary history, unique heritage and breathtaking nature:
 
-- **The Cathedral** — one of the jewels of European Gothic
-- **San Isidoro** — the Sistine Chapel of Romanesque art
-- **Las Médulas** — UNESCO World Heritage, ancient Roman gold mine
-- **Picos de Europa** — high mountain at its purest
-- **The Camino de Santiago** — several stages cross the province
-- **Astorga and Ponferrada** — Templar and Maragato history
+- The Cathedral, one of the jewels of European Gothic
+- San Isidoro, the Sistine Chapel of Romanesque art
+- Las Médulas, UNESCO World Heritage, ancient Roman gold mine
+- Picos de Europa, high mountain at its purest
+- The Camino de Santiago: several stages cross the province
+- Astorga and Ponferrada, Templar and Maragato history

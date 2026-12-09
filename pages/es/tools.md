@@ -31,7 +31,7 @@ groups:
     section: family
     anchor: start
     text: "Qué pasa cuando se ponen las cuatro herramientas sobre la misma evidencia."
-  - title: "masstin — quién inició sesión dónde"
+  - title: "masstin: quién inició sesión dónde"
     section: masstin
     anchor: masstin
     text: "Todos los logins de una red (Windows, Linux, macOS, EDR) en una sola timeline, un hunt estadístico encima y una ventana propia para verlo. [Todo sobre masstin →](/es/tools/masstin/)"
@@ -59,28 +59,28 @@ groups:
     section: masstin-ref
     anchor: ref
     sub: true
-  - title: "caarea — qué se ejecutó"
+  - title: "caarea: qué se ejecutó"
     section: caarea
     anchor: caarea
     text: "Cada ejecución de programa en Windows y Linux, de más de 60 fuentes, con la genealogía de procesos reconstruida."
     links:
       - title: "El código y la documentación, en GitHub"
         url: "https://github.com/jupyterj0nes/caarea"
-  - title: "faramir — qué persiste"
+  - title: "faramir: qué persiste"
     section: faramir
     anchor: faramir
     text: "Cada mecanismo de arranque, secuestro y puerta trasera, vivo o borrado: 52 técnicas en Windows y las de Linux."
     links:
       - title: "El código y la documentación, en GitHub"
         url: "https://github.com/jupyterj0nes/faramir"
-  - title: "allymacb — qué hizo el sistema de ficheros"
+  - title: "allymacb: qué hizo el sistema de ficheros"
     section: allymacb
     anchor: allymacb
     text: "La timeline MACB de NTFS, ext4 y XFS, con detección de timestomping y recuperación de registros borrados."
     links:
       - title: "El código y la documentación, en GitHub"
         url: "https://github.com/jupyterj0nes/allymacb"
-  - title: "etcdump — cómo estaba configurado un Linux"
+  - title: "etcdump: cómo estaba configurado un Linux"
     section: etcdump
     anchor: etcdump
     text: "La configuración de cada raíz Linux de una imagen o un triage, como texto y como timeline, con 51 reglas."
@@ -105,13 +105,13 @@ groups:
     anchor: soon
     text: "Herramientas terminadas o casi, todavía sin publicar."
     soon:
-      - title: "agentc00pr — el banco de trabajo del caso"
-      - title: "opentrail — qué se abrió"
-      - title: "leaktrail — qué salió de la máquina"
-      - title: "webfoot — qué hizo en el navegador"
-      - title: "hivedump — el registro entero como timeline"
-      - title: "hostsweep — YARA, IOC y Sigma sobre la evidencia"
-      - title: "lunarrust — triage de sistemas Unix por CVE"
+      - title: "agentc00pr: el banco de trabajo del caso"
+      - title: "opentrail: qué se abrió"
+      - title: "leaktrail: qué salió de la máquina"
+      - title: "webfoot: qué hizo en el navegador"
+      - title: "hivedump: el registro entero como timeline"
+      - title: "hostsweep: YARA, IOC y Sigma sobre la evidencia"
+      - title: "lunarrust: triage de sistemas Unix por CVE"
   - title: "Anteriores y contribuidas"
     section: legacy
     anchor: legacy
