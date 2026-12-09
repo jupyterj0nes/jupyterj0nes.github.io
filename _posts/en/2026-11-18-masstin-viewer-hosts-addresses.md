@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-hosts-addresses
 tags: [masstin, viewer, hosts, ip, lateral-movement, dfir]
 description: "A machine shows up sometimes by name and sometimes by IP, and in the graph that is two nodes. The Hosts and addresses table in masstin's viewer says whose each address is, with the evidence, and joins them when you decide."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 You open the timeline, look at the graph and see `DEV-SRV01` on one side and `10.10.0.38` on the other. They are the same machine. The graph does not know that.

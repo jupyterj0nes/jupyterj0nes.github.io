@@ -10,6 +10,7 @@ ref: tool-masstin
 tags: [masstin, lateral-movement, rust, neo4j, memgraph, evtx, tools]
 description: "Masstin is a Rust-based DFIR tool that parses forensic artifacts and generates unified lateral movement timelines, with graph database visualization."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 <script type="application/ld+json">

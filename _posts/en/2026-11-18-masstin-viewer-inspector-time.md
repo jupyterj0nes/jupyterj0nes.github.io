@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-inspector-time
 tags: [masstin, viewer, inspector, timeline, dfir]
 description: "The right-hand pane of masstin's viewer (what is behind a machine or a connection) and the strip at the bottom, which sets the period and replays the timeline in order."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 There are two places in the [viewer](/en/tools/masstin-viewer/) where you spend nearly all your time: the pane on the right, which answers "what is this?", and the strip at the bottom, which answers "when?".
 

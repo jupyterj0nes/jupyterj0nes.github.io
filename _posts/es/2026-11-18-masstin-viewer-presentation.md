@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-presentation
 tags: [masstin, visor, presentacion, video, informe, dfir]
 description: "El visor de masstin reproduce el movimiento lateral como una historia, conexión a conexión, y la graba en MP4 o GIF para el informe o la reunión con el cliente."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Encontrar lo que pasó es la mitad del trabajo. La otra mitad es contárselo a alguien que no ha visto un 4624 en su vida y que tiene que decidir si reconstruye el dominio.
 

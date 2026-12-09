@@ -11,6 +11,7 @@ ref: tool-allymacb
 tags: [allymacb, mft, usn, macb, timestomping, ntfs, ext4, dfir]
 description: "allymacb lee el $MFT, el diario USN y los sistemas de ficheros de Linux y escribe una timeline MACB con las fechas manipuladas señaladas. Un millón y medio de entradas en 35 segundos."
 comments: true
+image: /assets/images/social/allymacb.png
 ---
 Los logs se pueden borrar. El sistema de ficheros es más difícil de limpiar, porque apunta cosas en sitios que casi nadie se acuerda de tocar: cada fichero tiene varias fechas guardadas en dos lugares distintos, y además hay un diario que anota cada cambio.
 

@@ -11,6 +11,7 @@ ref: tool-masstin-parse
 tags: [masstin, parse, evtx, triage, forensic-image, dfir]
 description: "masstin's parse action looks at what you give it (folders, disk images, triages, Linux and macOS logs), says what it found and reads it all in one pass."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 For a long time masstin had one parser per kind of evidence: one for folders of EVTX, one for disk images, one for Linux, one for "everything mixed". It worked, but you had to know beforehand what you were holding, and in a real case that is hardly ever clear. You get a USB disk with a folder called `evidence_final_v2` and there is a bit of everything inside.
 

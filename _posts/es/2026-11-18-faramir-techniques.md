@@ -11,6 +11,7 @@ ref: tool-faramir-techniques
 tags: [faramir, persistencia, registro, servicios, com, winlogon, cron, systemd, dfir]
 description: "El catálogo de lo que faramir revisa: claves de arranque, servicios, tareas, secuestros de DLL, depuradores, extensiones del shell, proveedores de credenciales y la persistencia de Linux, con lo que pesa cada cosa en un caso real."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 Esta página es para consultar. Lista los sitios en los que [faramir](/es/tools/faramir-persistence/) busca persistencia, agrupados por la idea que hay detrás de cada uno, con su técnica de ATT&CK.
 

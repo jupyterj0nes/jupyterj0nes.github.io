@@ -10,6 +10,7 @@ ref: tool-masstin-triage-detection
 tags: [masstin, triage, kape, velociraptor, cortex-xdr, dfir, tools]
 description: "Masstin v0.12 now detects KAPE, Velociraptor and Cortex XDR triage packages during the directory walk and groups every parsed artifact by its real source — forensic image, triage zip with hostname, plain archive, or full folder path. Console output that finally tells the analyst which events came from which evidence."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## The problem with leaf-directory grouping

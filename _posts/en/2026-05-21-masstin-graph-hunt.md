@@ -10,6 +10,7 @@ ref: tool-masstin-graph-hunt
 tags: [masstin, graph-hunt, lateral-movement, statistics, hopper, neo4j, memgraph, dfir, detection]
 description: "masstin's graph-hunt no longer scores logins with hand-picked weights. Every window connection is measured against the network's own baseline, the only number you choose is the false discovery rate, and the output is a ranked list with the reason in words, a Hopper class, a chain from any seed and an analyst report. Here is what a run looks like, how it decides, and what it found on the public LANL set."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 <video autoplay loop muted playsinline style="display:block; margin: 0 auto 1rem; max-width: 100%; border-radius: 6px;" poster="/assets/images/masstin-graph-hunt-seed.gif">

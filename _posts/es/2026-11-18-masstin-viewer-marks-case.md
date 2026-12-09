@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-marks-case
 tags: [masstin, visor, notas, caso, dfir]
 description: "Cómo dejar constancia en el visor de masstin: veredictos que se escriben en el CSV, notas sobre máquinas y conexiones, y el fichero .masstin que guarda el caso entero."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Mirar un grafo no deja rastro. Tres horas después sabes que «había algo raro con una cuenta de servicio» y no recuerdas cuál ni dónde. El [visor](/es/tools/masstin-viewer/) tiene dos formas de apuntar las cosas, los veredictos y las notas, y un fichero de caso que recoge todo lo demás. Cada cosa se guarda en un sitio distinto por un motivo.
 

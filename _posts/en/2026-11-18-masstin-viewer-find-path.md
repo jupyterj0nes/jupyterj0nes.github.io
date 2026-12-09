@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-find-path
 tags: [masstin, viewer, find-path, lateral-movement, dfir]
 description: "The path search in masstin's viewer: pick an origin and a destination and get the chains of logins that join them, in an order that respects time."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 There is a question that comes up in every incident, usually mid-afternoon on day two: "fine, the attacker was on this machine and ended up on the file server. How did they get there?"

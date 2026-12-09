@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-trees
 tags: [masstin, viewer, find-path, reach, lateral-movement, dfir]
 description: "In masstin's viewer, \"Everything from the origin\" draws the tree of everything reachable from a machine, and \"Everything into the destination\" the tree of everything that could have reached it."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 [Find path](/en/tools/masstin-viewer-find-path/) answers when you know both ends. Often you only know one.

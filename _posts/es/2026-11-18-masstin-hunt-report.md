@@ -11,6 +11,7 @@ ref: tool-masstin-hunt-report
 tags: [masstin, hunt, informe, movimiento-lateral, deteccion, dfir]
 description: "Qué escribe graph-hunt de masstin y cómo leerlo: las tres columnas que añade a la timeline, la tabla de hallazgos, las clases de Hopper y el informe por origen."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 El [hunt de masstin](/es/tools/masstin-graph-hunt/) deja su resultado en tres sitios: en la propia timeline, en una tabla de hallazgos y en un informe escrito. Cada uno sirve para un momento distinto del caso.
 

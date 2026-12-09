@@ -10,6 +10,7 @@ ref: tool-masstin-macos
 tags: [masstin, macos, arm64, apple-silicon, release, dfir, tools]
 description: "Masstin ahora distribuye binarios nativos separados para Apple Silicon (arm64) e Intel macOS. Sin Homebrew, sin instalar libewf, sin fallback a Rosetta para M1/M2/M3. Cómo el build se mantiene zero-dep, la nota de Gatekeeper para la primera ejecución, y la verificación end-to-end contra los fixtures de test del crate evtx upstream sobre un runner macOS arm64 real."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## Un binario, un `chmod +x`, listo

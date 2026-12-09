@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-inspector-time
 tags: [masstin, visor, inspector, timeline, dfir]
 description: "El panel derecho del visor de masstin (qué hay detrás de una máquina o de una conexión) y la franja inferior, que acota el periodo y reproduce la timeline en orden."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 En el [visor](/es/tools/masstin-viewer/) hay dos sitios donde se pasa casi todo el tiempo: el panel de la derecha, que contesta «¿qué es esto?», y la franja de abajo, que contesta «¿cuándo?».
 

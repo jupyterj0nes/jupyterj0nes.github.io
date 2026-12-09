@@ -11,6 +11,7 @@ ref: tool-family-hunt-scale
 tags: [hunt, hunt_score, masstin, caarea, faramir, allymacb, etcdump, estadistica, dfir]
 description: "Las tres columnas del hunt significan lo mismo en masstin, caarea, faramir, allymacb y etcdump: los mismos estados, una escala de 0 a 100 que mide rareza y no confianza, y reglas cuyo peso se mide en máquinas limpias."
 comments: true
+image: /assets/images/social/tools.png
 ---
 Todas las herramientas de esta página acaban sus timelines con las mismas columnas: `hunt`, `hunt_score` y `hunt_why`. Y en todas significan lo mismo. Este artículo explica qué, porque sin saberlo un `significant 78` no dice mucho, y sabiéndolo se puede comparar una fila de logins con una de persistencia.
 

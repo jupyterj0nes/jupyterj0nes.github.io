@@ -11,6 +11,7 @@ ref: tool-caarea
 tags: [caarea, execution, prefetch, shimcache, amcache, 4688, linux, dfir]
 description: "caarea reads an image, a triage or a folder of logs and writes one timeline with every program execution on Windows and Linux, from more than sixty sources, with the process tree rebuilt."
 comments: true
+image: /assets/images/social/caarea.png
 ---
 "What ran?" is the most repeated question of an investigation and the one with the most scattered answer. Windows records executions in a dozen places that do not talk to each other: the security log if auditing was on, Prefetch, ShimCache, Amcache, SRUM, UserAssist, scheduled tasks, services, the PowerShell history. Each knows a part. None knows it all.
 

@@ -11,6 +11,7 @@ ref: tool-masstin-rule-studio
 tags: [masstin, visor, reglas, vpn, firewall, yaml, dfir]
 description: "El estudio de reglas del visor de masstin: abres el log de una VPN, un cortafuegos o un proxy, eliges qué líneas importan y qué campo va a cada columna, y sale la regla YAML."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 El movimiento lateral no empieza en el dominio. Empieza en la VPN, en el cortafuegos, en el proxy inverso: sitios cuyos logs no tienen nada que ver con un EVTX y que cada fabricante escribe a su manera.
 

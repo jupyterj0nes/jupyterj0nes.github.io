@@ -11,6 +11,7 @@ ref: tool-masstin-hunt-seeds
 tags: [masstin, hunt, semillas, movimiento-lateral, reconstruccion, dfir]
 description: "Con --seed, graph-hunt de masstin parte de una máquina, dirección o cuenta que ya sabes comprometida y reconstruye cada salto, siguiendo las sesiones abiertas."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Muchas veces el caso no empieza de cero. Empieza con una alerta: una dirección que el cortafuegos marcó, una cuenta que apareció donde no debía, un servidor con una webshell. Ya tienes un punto. Lo que quieres es todo lo que salió de él.
 

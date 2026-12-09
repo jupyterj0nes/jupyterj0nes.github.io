@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-timeline
 tags: [masstin, viewer, timeline, csv, dfir]
 description: "Timeline mode in masstin's viewer: the table with the CSV's 19 columns, filters that add up, the jump from row to graph and from graph to row, and opening the rows in another program."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 A graph is a summary. And in forensics, sooner or later, someone asks for the row: the exact event, with its time and the log it came from, which is what goes in the report.
 

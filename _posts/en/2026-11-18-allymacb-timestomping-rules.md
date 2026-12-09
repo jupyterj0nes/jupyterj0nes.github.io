@@ -11,6 +11,7 @@ ref: tool-allymacb-rules
 tags: [allymacb, timestomping, mft, ntfs, ext4, anti-forensics, dfir]
 description: "The twelve rules allymacb uses to look for tampered dates and names, what else produces them on a clean system, and why the most famous timestomping rule is worth nothing on its own."
 comments: true
+image: /assets/images/social/allymacb.png
 ---
 The timestomping rule everybody knows says: if the creation time in `$STANDARD_INFORMATION` is earlier than the one in `$FILE_NAME`, someone changed the date. It is correct. And applied as is to a freshly installed modern Windows it fires on **one file in four**.
 

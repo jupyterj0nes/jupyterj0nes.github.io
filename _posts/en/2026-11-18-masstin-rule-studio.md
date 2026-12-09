@@ -11,6 +11,7 @@ ref: tool-masstin-rule-studio
 tags: [masstin, viewer, rules, vpn, firewall, yaml, dfir]
 description: "The rule studio in masstin's viewer: open the log of a VPN, a firewall or a proxy, choose which lines matter and which field goes in which column, and the YAML rule comes out."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Lateral movement does not begin in the domain. It begins at the VPN, at the firewall, at the reverse proxy: places whose logs have nothing to do with an EVTX and that every vendor writes its own way.
 

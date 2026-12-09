@@ -10,6 +10,7 @@ ref: tool-masstin-custom-parsers
 tags: [masstin, custom-parsers, yaml, vpn, firewall, proxy, dfir, herramientas]
 description: "Los custom parsers de masstin (`parse --rules`) convierten cualquier log de VPN, firewall o proxy en entradas de la timeline unificada de movimiento lateral — solo hay que escribir un fichero YAML. Recorrido del esquema, la biblioteca de reglas pre-hechas y un parser para Palo Alto GlobalProtect investigado a fondo como primera entrada."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## El problema del parseo por fabricante

@@ -30,6 +30,7 @@ groups:
   - title: "Referencia"
     section: masstin-ref
     anchor: ref
+image: /assets/images/social/masstin.png
 ---
 
 masstin junta en una sola timeline todos los logins de una red, sea cual sea el sistema del que vengan, y te deja preguntarle cosas: qué es nuevo desde el día del incidente, por dónde pudo llegar alguien hasta un servidor, qué hizo una cuenta. Si es tu primera vez, empieza por la visión general.

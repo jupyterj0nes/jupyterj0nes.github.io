@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-questions
 tags: [masstin, visor, grafo, centralidad, dfir]
 description: "La ventana Questions del visor de masstin contesta sobre la vista actual: qué orígenes llegan a más destinos, qué cuentas se usan desde varios sitios, dónde un fallo acabó en logon y qué máquinas son centrales."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Hay un puñado de preguntas que se le hacen a cualquier grafo de movimiento lateral, en cualquier caso. Durante mucho tiempo la forma de contestarlas con masstin fue un catálogo de consultas Cypher. Sigue funcionando ([está aquí](/es/tools/neo4j-cypher-visualization/)), pero necesita una base de datos levantada.
 

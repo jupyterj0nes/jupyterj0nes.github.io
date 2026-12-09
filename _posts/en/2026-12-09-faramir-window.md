@@ -11,6 +11,7 @@ ref: tool-faramir-window
 tags: [faramir, persistence, gui, hunt, szechuan-sauce, wannacry, linux, dfir]
 description: "Six public images of compromised machines dropped on faramir's window, in 33 short steps: how the evidence is read, the four ways to look at the case, and how your verdict ends up in the timeline. Every step with its clip and its command line."
 comments: true
+image: /assets/images/social/faramir.png
 ---
 The [first article](/en/tools/faramir-persistence/) is all command line. This one is the window: `faramir --ui`, or a double click on Windows. It does nothing the command line cannot do, because every button runs `faramir --case …` underneath, but a case with several machines is read faster as a picture.
 

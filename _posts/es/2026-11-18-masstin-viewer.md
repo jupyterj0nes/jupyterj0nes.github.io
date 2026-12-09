@@ -11,6 +11,7 @@ ref: tool-masstin-viewer
 tags: [masstin, visor, grafo, movimiento-lateral, dfir]
 description: "masstin trae su propia ventana: abre el CSV y dibuja quién entró dónde, con filtros, tabla de filas y búsqueda de caminos. Sin Neo4j ni Memgraph."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 Durante mucho tiempo, ver una timeline de masstin significaba levantar Neo4j o Memgraph, cargarla y escribir Cypher. Funciona, y sigue ahí para quien lo quiera. Pero en mitad de un incidente, con el portátil de guerra y prisa, montar una base de datos de grafos es el paso que casi todo el mundo se salta. Y entonces el grafo no se mira.

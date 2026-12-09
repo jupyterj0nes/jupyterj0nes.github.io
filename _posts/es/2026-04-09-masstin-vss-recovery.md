@@ -10,6 +10,7 @@ ref: tool-masstin-vss-recovery
 tags: [masstin, vss, shadow-copy, forensics, dfir, evtx, herramientas]
 description: "El comando parse de masstin auto-detecta el SO por partición (NTFS/ext4), extrae EVTX+UAL+VSS de Windows y logs de Linux desde imágenes forenses, y fusiona todo en una única timeline."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## Un comando, cualquier SO, cualquier imagen

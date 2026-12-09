@@ -10,6 +10,7 @@ ref: tool-masstin-neo4j
 tags: [masstin, neo4j, cypher, graphs, lateral-movement, visualization, tools]
 description: "Complete guide to lateral movement visualization in Neo4j with masstin: Cypher queries for time filtering, service accounts, specific users, and pivot detection."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## Why visualize in graphs

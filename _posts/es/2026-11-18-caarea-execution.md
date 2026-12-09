@@ -11,6 +11,7 @@ ref: tool-caarea
 tags: [caarea, ejecucion, prefetch, shimcache, amcache, 4688, linux, dfir]
 description: "caarea lee una imagen, un triage o una carpeta de logs y escribe una sola timeline con cada ejecución de programa en Windows y Linux, de más de sesenta fuentes, con el árbol de procesos reconstruido."
 comments: true
+image: /assets/images/social/caarea.png
 ---
 «¿Qué se ejecutó?» es la pregunta más repetida de una investigación y la que tiene la respuesta más repartida. Windows apunta las ejecuciones en una docena de sitios que no se hablan entre sí: el log de seguridad si la auditoría estaba activada, Prefetch, ShimCache, Amcache, SRUM, UserAssist, las tareas programadas, los servicios, el historial de PowerShell. Cada uno sabe una parte. Ninguno lo sabe todo.
 

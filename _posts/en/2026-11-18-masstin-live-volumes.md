@@ -11,6 +11,7 @@ ref: tool-masstin-live-volumes
 tags: [masstin, triage, vss, write-blocker, incident-response, dfir]
 description: "masstin reads the raw volume of a mounted drive or a live system, shadow copies included, without making a forensic image first."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Imaging a one-terabyte disk takes hours. There are cases where you do not have those hours: the client wants to know *now* whether the attacker moved from that server to the others, and the answer is in a few logs that take up a few hundred megabytes.
 

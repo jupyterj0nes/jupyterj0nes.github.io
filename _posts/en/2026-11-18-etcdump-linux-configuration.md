@@ -11,6 +11,7 @@ ref: tool-etcdump
 tags: [etcdump, linux, sudoers, ssh, cron, systemd, persistence, dfir]
 description: "etcdump reads /etc, the homes and the spools of every Linux in an image or a triage and writes them as text you can grep and as a timeline, with 51 persistence and hardening rules."
 comments: true
+image: /assets/images/social/etcdump.png
 ---
 On a Linux machine nearly everything that matters in a case is text: who can sudo, which SSH keys get in, what starts with the system, what runs every night. No tool is needed to read it. Time is, because it is spread over hundreds of files in twenty different syntaxes, and in a triage it also comes inside a `.tar.gz`.
 

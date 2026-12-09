@@ -11,6 +11,7 @@ ref: tool-masstin-parse
 tags: [masstin, parse, evtx, triage, imagen-forense, dfir]
 description: "La acción parse de masstin mira lo que le das (carpetas, imágenes de disco, triages, logs de Linux y macOS), dice qué ha encontrado y lo lee todo de una pasada."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 masstin tuvo durante mucho tiempo un analizador por tipo de evidencia: uno para carpetas de EVTX, otro para imágenes de disco, otro para Linux, otro para «todo mezclado». Funcionaba, pero obligaba a saber de antemano qué tenías entre manos, y en un caso de verdad eso casi nunca está claro. Te llega un disco USB con una carpeta que se llama `evidencias_final_v2` y dentro hay de todo.
 

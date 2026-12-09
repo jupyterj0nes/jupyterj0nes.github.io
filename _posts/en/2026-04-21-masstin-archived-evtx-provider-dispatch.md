@@ -10,6 +10,7 @@ ref: tool-masstin-archived-evtx
 tags: [masstin, evtx, provider, archived, dfir, parse, tools]
 description: "Windows rotates full Security.evtx into Security-YYYY-MM-DD-HH-MM-SS.evtx archives. Renamed EVTX, operator-extracted files, and third-party tooling break masstin's old filename-based dispatcher silently. Here's how masstin now dispatches by Provider.Name from the XML and accepts anything with a known provider — verified end-to-end against the upstream evtx crate's own test fixtures."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## The silent failure

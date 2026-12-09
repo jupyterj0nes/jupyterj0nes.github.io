@@ -11,6 +11,7 @@ ref: tool-masstin-hunt-report
 tags: [masstin, hunt, report, lateral-movement, detection, dfir]
 description: "What masstin's graph-hunt writes and how to read it: the three columns it adds to the timeline, the findings table, Hopper's classes and the per-origin report."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 [masstin's hunt](/en/tools/masstin-graph-hunt/) leaves its result in three places: in the timeline itself, in a findings table and in a written report. Each is for a different moment of the case.
 

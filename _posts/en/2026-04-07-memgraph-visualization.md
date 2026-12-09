@@ -10,6 +10,7 @@ ref: tool-masstin-memgraph
 tags: [masstin, memgraph, cypher, grafos, lateral-movement, visualization]
 description: "Guide to visualizing lateral movement with Memgraph and masstin: in-memory graph database, Docker installation, and Cypher queries for incident analysis."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 
 ## What is Memgraph

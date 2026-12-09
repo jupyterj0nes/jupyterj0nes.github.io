@@ -11,6 +11,7 @@ ref: tool-masstin-viewer-presentation
 tags: [masstin, viewer, presentation, video, report, dfir]
 description: "masstin's viewer plays lateral movement back as a story, connection by connection, and records it as MP4 or GIF for the report or the meeting with the client."
 comments: true
+image: /assets/images/social/masstin.png
 ---
 Finding out what happened is half the job. The other half is telling it to someone who has never seen a 4624 and has to decide whether to rebuild the domain.
 
