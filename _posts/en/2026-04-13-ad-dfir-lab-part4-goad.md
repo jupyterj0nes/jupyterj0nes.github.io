@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AD DFIR Lab — Part 4: Crowning the Domain Controllers — Active Directory with GOAD"
+title: "AD DFIR Lab, Part 4. Crowning the Domain Controllers: Active Directory with GOAD"
 date: 2026-04-13 10:00:00 +0100
 category: laboratorio
 redirect_from:
@@ -12,25 +12,25 @@ description: "Deploying the lab's two forests using GOAD's Ansible playbooks. DC
 comments: true
 ---
 
-*This is Part 4 of the [AD DFIR Lab]({% post_url en/2026-04-12-ad-dfir-lab-intro %}) series. We deploy the entire Active Directory structure: two forests, a child domain, and the cross-forest trust.*
+*This is Part 4 of the [AD DFIR Lab]({% post_url en/2026-04-12-ad-dfir-lab-intro %}) series. We deploy the entire Active Directory structure: two forests, a child domain and the cross-forest trust.*
 
 ## Why GOAD
 
-[GOAD (Game of Active Directory)](https://github.com/Orange-Cyberdefense/GOAD) by Orange Cyberdefense is **the** open source project for vulnerable AD environments. It's tested, maintained, and reproduces dozens of real-world vulnerabilities: AS-REP Roasting, Kerberoasting, ADCS ESC1-ESC13, ACL abuse, cross-forest trust attacks, MSSQL trusted links, etc.
+[GOAD (Game of Active Directory)](https://github.com/Orange-Cyberdefense/GOAD) by Orange Cyberdefense is the reference open source project for vulnerable AD environments. It is tested and maintained, and it reproduces dozens of vulnerabilities seen in real environments: AS-REP Roasting, Kerberoasting, ADCS ESC1-ESC13, ACL abuse, cross-forest trust attacks, MSSQL trusted links, etc.
 
-Why not write it ourselves from scratch? Because it's already done and battle-tested by a company that lives off pentesting AD. Reinventing the wheel would be silly.
+Writing it ourselves from scratch made no sense. It is already done, and thoroughly tested by a company that lives off pentesting AD.
 
-## The plan: use the playbooks, ignore the launcher
+## The plan: use the playbooks and ignore the launcher
 
-GOAD has a Python launcher (`goad.py`) that orchestrates everything: it provisions VMs with Terraform/Vagrant for whichever provider you choose (AWS, Azure, Proxmox, VMware...) and then runs the Ansible playbooks.
+GOAD has a Python launcher (`goad.py`) that orchestrates everything: it provisions the VMs with Terraform/Vagrant for whichever provider you choose (AWS, Azure, Proxmox, VMware...) and then runs the Ansible playbooks.
 
-**We already have the VMs**, so we **skip the launcher** and use the playbooks directly with a custom inventory pointing at our IPs. Faster and with more control.
+We already have the VMs, so we skip the launcher and use the playbooks directly, with our own inventory pointing at our IPs. It is faster and gives more control.
 
-Two words of vocabulary first. A **forest** is the top-level container of an Active Directory install; a **domain** lives inside it, and a forest can hold several in a parent/child tree (here `north` is a child of `sevenkingdoms`). A **trust** is a link that lets accounts in one domain or forest authenticate against another — our lab has a bidirectional trust between the two forests, which is exactly what makes the cross-forest attacks possible. Throughout this part, VM IDs `101`-`108` refer to the hosts in Part 2's VM table.
+Some vocabulary first. A **forest** is the top-level container of an Active Directory install. A **domain** lives inside it, and a forest can hold several in a parent/child tree (here `north` is a child of `sevenkingdoms`). A **trust** is a link that lets accounts in one domain or forest authenticate against another. Our lab has a bidirectional trust between the two forests, which is what makes the cross-forest attacks possible. Throughout this part, VM IDs `101`-`108` refer to the hosts in Part 2's VM table.
 
-And two more about the tool: **Ansible** configures machines remotely from YAML files called **playbooks**, and the **inventory** is the file that tells it which machines to act on and how to connect to them.
+And about the tool: **Ansible** configures machines remotely from YAML files called **playbooks**, and the **inventory** is the file that tells it which machines to act on and how to connect to them.
 
-Skipping the launcher means we install its two dependencies by hand: clone GOAD and put Ansible on the Proxmox host.
+With the launcher skipped, its two dependencies have to be installed by hand: clone GOAD and put Ansible on the Proxmox host.
 
 ```bash
 git clone https://github.com/Orange-Cyberdefense/GOAD /root/GOAD
@@ -40,7 +40,7 @@ pip3 install --break-system-packages pywinrm
 
 ## Adapting IPs
 
-GOAD upstream uses specific IPs:
+GOAD upstream expects specific IPs, and not all of ours matched:
 
 | Host | GOAD IP | Our IP (before) |
 |------|---------|-----------------|
@@ -52,7 +52,7 @@ GOAD upstream uses specific IPs:
 | ws01 (highgarden) | 192.168.10.31 | 192.168.10.20 ✗ |
 | lx01 (oldtown) | 192.168.10.32 | DHCP ✗ |
 
-We had three wrong and two were extras from GOAD extensions we didn't know about. Solution: **renumber our VMs to match GOAD upstream**. That way we don't touch a single GOAD file.
+We had three wrong and two were extras from GOAD extensions we didn't know about. We fixed it by renumbering our VMs to match GOAD upstream, so that no GOAD file has to be touched.
 
 ```bash
 # Reconfigure IPs via guest agent (example)
@@ -64,13 +64,13 @@ qm guest exec 103 -- powershell -Command '
 '
 ```
 
-**Gotcha**: if the new IP uses the same gateway as the old one, `New-NetIPAddress` fails with "Instance DefaultGateway already exists". You need to delete the route first with `Remove-NetRoute`.
+**Watch out**: if the new IP uses the same gateway as the old one, `New-NetIPAddress` fails with "Instance DefaultGateway already exists". You have to delete the route first with `Remove-NetRoute`.
 
 ## Adapted inventory
 
-GOAD's playbooks assume many specific groups in the inventory: `parent_dc`, `child_dc`, `dc`, `iis`, `mssql`, `adcs`, `trust`, `defender_on/off`, `update`, `no_update`, `laps_*`, etc. If you're missing one, the playbooks silently "skip" without doing what they should.
+GOAD's playbooks assume many specific groups in the inventory: `parent_dc`, `child_dc`, `dc`, `iis`, `mssql`, `adcs`, `trust`, `defender_on/off`, `update`, `no_update`, `laps_*`, etc. If one is missing, the playbooks skip it without a warning and don't do what they should.
 
-Clean fix: copy the full group set from `/root/GOAD/ad/GOAD/data/inventory` and only override the connection vars with ours:
+The cleanest way is to copy the full group set from `/root/GOAD/ad/GOAD/data/inventory` and override only the connection vars with ours:
 
 ```ini
 [default]
@@ -141,9 +141,9 @@ srv03
 
 The block is cut short: the remaining groups are copied as they are from the GOAD file named above. Our inventory is saved at `/root/lab/goad/inventory`, the path we will use when running the playbooks.
 
-## The DNS-before-DNS problem
+## The problem of DNS before there is DNS
 
-`build.yml` —the first playbook— needs to install `NuGet` from the PowerShell Gallery. It fails with:
+`build.yml`, the first playbook, needs to install `NuGet` from the PowerShell Gallery, and it fails with this:
 
 ```
 Install-PackageProvider : No match was found for the specified search criteria
@@ -151,9 +151,9 @@ for the provider 'NuGet'. The package provider requires 'PackageManagement'
 and 'Provider' tags.
 ```
 
-Why? The VMs have `192.168.10.10` (DC01) as DNS, but **DC01 isn't a DNS server yet** — that's configured by `ad-parent_domain.yml`. Without working DNS, the VMs can't resolve `powershellgallery.com` or download anything.
+The reason is that the VMs have `192.168.10.10` (DC01) as DNS, but DC01 isn't a DNS server yet. That is configured by `ad-parent_domain.yml`. Without working DNS, the VMs can't resolve `powershellgallery.com` or download anything.
 
-**Fix**: set 8.8.8.8 as temporary DNS on all Windows VMs. GOAD will change the DNS later when it promotes the DCs:
+The fix is to set 8.8.8.8 as temporary DNS on all the Windows VMs. GOAD will change the DNS later, when it promotes the DCs:
 
 ```bash
 for VMID in 101 102 103 104 105 106; do
@@ -165,11 +165,11 @@ for VMID in 101 102 103 104 105 106; do
 done
 ```
 
-And in the inventory: `force_dns_server=no` so GOAD doesn't reset it.
+The inventory also needs `force_dns_server=no`, so that GOAD doesn't reset it.
 
 ## The playbook chain
 
-For the "GOAD" lab (the full one with two forests + child + trust), the order is:
+For the "GOAD" lab (the full one, with two forests, child and trust) the order is this:
 
 ```
 1.  build.yml          — common settings, keyboard, DNS
@@ -197,7 +197,7 @@ ansible-playbook -i /root/lab/goad/inventory build.yml
 
 ## Snapshots during deploy
 
-Before each critical playbook, ZFS snapshot to allow rollback if something breaks:
+Before each delicate playbook we take a ZFS snapshot, to be able to roll back if something breaks:
 
 ```bash
 for VMID in 100 101 102 103 104 105 106 107 108; do
@@ -206,11 +206,11 @@ for VMID in 100 101 102 103 104 105 106 107 108; do
 done
 ```
 
-ZFS snapshots are instant and practically free in disk space (until the content changes a lot). If the next playbook breaks something, `qm rollback` brings you back in seconds. The syntax is `qm rollback <VMID> <snapshot-name>`, once per VM.
+ZFS snapshots are instant and take almost no disk space, until the content changes a lot. If the next playbook breaks something, `qm rollback` takes you back to the previous state in seconds. The syntax is `qm rollback <VMID> <snapshot-name>`, once per VM.
 
 ## Result after the first 7 playbooks
 
-After `build.yml` → `ad-trusts.yml`:
+After running from `build.yml` through `ad-trusts.yml`:
 
 ```powershell
 # On DC01 (kingslanding)
@@ -234,7 +234,7 @@ Target: essos.local
 TrustType: Forest
 ```
 
-**Full AD structure operational**:
+With that, the whole AD structure is in place and working:
 
 ```
 Forest 1: sevenkingdoms.local
@@ -252,10 +252,10 @@ Forest 2: essos.local
          ↕ Cross-forest trust ↕
 ```
 
-Remaining playbooks: `ad-data.yml`, `ad-relations.yml`, `ad-acl.yml` create Jon Snow, Sansa Stark, Daenerys, Brandon Stark and the rest of the cast with their intentional weak passwords and abusable ACLs. Then `adcs.yml`, `servers.yml`, `vulnerabilities.yml` to finish the vulnerable configuration.
+The data playbooks are still to run (`ad-data.yml`, `ad-relations.yml`, `ad-acl.yml`). They create Jon Snow, Sansa Stark, Daenerys, Brandon Stark and the rest of the cast, with their deliberately weak passwords and abusable ACLs. After them come `adcs.yml`, `servers.yml` and `vulnerabilities.yml`, which finish the vulnerable configuration.
 
 ---
 
-*Next: [Part 5 — The Smallfolk: Users, Groups and Vulnerabilities in GOAD](/en/laboratorio/ad-dfir-lab-part5-users-vulns/)*
+*Next: [Part 5: The Smallfolk: Users, Groups and Vulnerabilities in GOAD](/en/laboratorio/ad-dfir-lab-part5-users-vulns/)*
 
-*Previous: [Part 3 — Beyond the Wall: pfSense, VLANs and Network Segmentation]({% post_url en/2026-04-12-ad-dfir-lab-part3-pfsense %})*
+*Previous: [Part 3: Beyond the Wall: pfSense, VLANs and Network Segmentation]({% post_url en/2026-04-12-ad-dfir-lab-part3-pfsense %})*

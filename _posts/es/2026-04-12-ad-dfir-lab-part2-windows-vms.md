@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AD DFIR Lab — Part 2: The Seven Kingdoms — Deploying Windows VMs with Unattended Install"
+title: "AD DFIR Lab, Part 2. The Seven Kingdoms: Deploying Windows VMs with Unattended Install"
 date: 2026-04-12 12:00:00 +0100
 category: laboratorio
 redirect_from:
@@ -12,21 +12,21 @@ description: "Creamos las 9 máquinas virtuales del laboratorio AD sobre Proxmox
 comments: true
 ---
 
-*Esta es la Part 2 de la serie [AD DFIR Lab]({% post_url es/2026-04-12-ad-dfir-lab-intro %}). Creamos todas las VMs del laboratorio con instalación completamente desatendida.*
+*Esta es la Part 2 de la serie [AD DFIR Lab]({% post_url es/2026-04-12-ad-dfir-lab-intro %}). Creamos todas las VMs del laboratorio con instalación desatendida.*
 
-## El reto
+## Qué hay que instalar
 
-Necesitamos instalar 9 máquinas virtuales:
-- **6 Windows** (3x Server 2019, 2x Server 2016, 1x Windows 10)
-- **1 Ubuntu** 22.04
-- **1 Kali** Linux
-- **1 pfSense** (pendiente para Part 3)
+Son 9 máquinas virtuales:
+- 6 Windows (3x Server 2019, 2x Server 2016, 1x Windows 10)
+- 1 Ubuntu 22.04
+- 1 Kali Linux
+- 1 pfSense (queda para la Part 3)
 
-Hacerlo manualmente por VNC significaría horas de clicks. La gracia es automatizarlo todo.
+A mano por VNC serían horas de clicks, así que la idea es que se instalen solas.
 
 ## Creación de VMs con `qm`
 
-Cada VM se crea con `qm create` definiendo el hardware virtual. Para Windows usamos:
+Cada VM se crea con `qm create`, que define su hardware virtual. Para una Windows el comando es este:
 
 ```bash
 qm create 101 \
@@ -46,12 +46,15 @@ qm create 101 \
     --agent enabled=1
 ```
 
-Puntos clave:
-- **`virtio-scsi-single`** con `iothread=1`: máximo rendimiento de disco, un thread de I/O por disco
-- **`discard=on,ssd=1`**: TRIM para que ZFS recupere espacio no usado
-- **3 CD-ROMs**: la ISO de Windows en `ide2`, los drivers VirtIO en `ide0`, y el autounattend en `ide3`
-- **`tag=10`**: VLAN 10 (red corporativa)
-- **`agent enabled=1`**: habilita la comunicación con QEMU guest agent
+Qué hace cada opción:
+
+| Opción | Para qué |
+|--------|----------|
+| `virtio-scsi-single` con `iothread=1` | Máximo rendimiento de disco, un thread de I/O por disco |
+| `discard=on,ssd=1` | TRIM, para que ZFS recupere el espacio no usado |
+| 3 CD-ROMs | La ISO de Windows en `ide2`, los drivers VirtIO en `ide0` y el autounattend en `ide3` |
+| `tag=10` | VLAN 10 (red corporativa) |
+| `agent enabled=1` | Habilita la comunicación con el QEMU guest agent |
 
 ### La tabla completa de VMs
 
@@ -67,15 +70,15 @@ Puntos clave:
 | 107 | LNX01-oldtown | Ubuntu 22.04 | 2 GB | 20 GB | 10 |
 | 108 | KALI-nightking | Kali Linux | 4 GB | 30 GB | 20 |
 
-Total: 35 GB de RAM y ~358 GB de disco en ZFS con thin provisioning.
+En total son 35 GB de RAM y unos 358 GB de disco en ZFS con thin provisioning.
 
 ## Windows: autounattend.xml
 
-Windows Setup busca automáticamente un archivo `autounattend.xml` en las unidades de CD-ROM al arrancar. Si lo encuentra, ejecuta la instalación sin intervención humana.
+Al arrancar, Windows Setup busca un archivo `autounattend.xml` en las unidades de CD-ROM. Si lo encuentra, hace la instalación sin preguntar nada.
 
 ### Los drivers VirtIO
 
-Windows no incluye drivers VirtIO de serie. Sin ellos, el instalador no ve el disco SCSI virtual. El truco: cargar los drivers desde la ISO de VirtIO en la fase `windowsPE`:
+Windows no trae drivers VirtIO de serie, y sin ellos el instalador no ve el disco SCSI virtual. Se cargan desde la ISO de VirtIO en la fase `windowsPE`:
 
 ```xml
 <component name="Microsoft-Windows-PnpCustomizationsWinPE" ...>
@@ -94,11 +97,11 @@ Windows no incluye drivers VirtIO de serie. Sin ellos, el instalador no ve el di
 </component>
 ```
 
-Incluimos paths para `D:`, `E:` y `F:` porque la letra de la unidad de CD depende del orden de montaje y varía entre VMs.
+Los paths van repetidos para `D:`, `E:` y `F:` porque la letra de la unidad de CD depende del orden de montaje y cambia de una VM a otra.
 
 ### Selección de edición por INDEX
 
-Las ISOs de evaluación de Microsoft contienen varias ediciones. Un error común es seleccionar por nombre — pero el nombre varía entre versiones y ediciones. Mucho más fiable: seleccionar por **INDEX**:
+Las ISOs de evaluación de Microsoft traen varias ediciones. Es fácil caer en elegir la edición por nombre, pero el nombre cambia entre versiones y ediciones. Elegirla por INDEX es más fiable:
 
 ```xml
 <InstallFrom>
@@ -109,7 +112,7 @@ Las ISOs de evaluación de Microsoft contienen varias ediciones. Un error común
 </InstallFrom>
 ```
 
-Para saber qué índice corresponde a qué edición, usamos `wiminfo` desde Linux:
+Qué índice corresponde a cada edición lo dice `wiminfo`, desde Linux:
 
 ```bash
 apt-get install -y wimtools
@@ -126,7 +129,7 @@ Index 4: Windows Server 2019 SERVERDATACENTER
 
 ### Sin product key
 
-Las ISOs de evaluación no necesitan clave de producto. Si pones una clave KMS retail, el instalador dice "No images are available". Simplemente omite el bloque `ProductKey`:
+Las ISOs de evaluación no necesitan clave de producto. Si pones una clave KMS retail, el instalador responde "No images are available". Basta con no incluir el bloque `ProductKey`:
 
 ```xml
 <UserData>
@@ -137,7 +140,7 @@ Las ISOs de evaluación no necesitan clave de producto. Si pones una clave KMS r
 
 ### Post-instalación automática
 
-En `FirstLogonCommands` configuramos todo lo que necesitamos después de instalar. Aquí solo se muestran tres de los comandos del fichero; por eso los valores de `Order` (2, 4, 7) no son consecutivos:
+Lo que hay que configurar después de instalar va en `FirstLogonCommands`. Aquí solo aparecen tres de los comandos del fichero, y por eso los valores de `Order` (2, 4, 7) no son consecutivos:
 
 ```xml
 <FirstLogonCommands>
@@ -159,19 +162,19 @@ En `FirstLogonCommands` configuramos todo lo que necesitamos después de instala
 </FirstLogonCommands>
 ```
 
-El guest agent permite a Proxmox comunicarse con la VM: ejecutar comandos, obtener IPs, hacer shutdown limpio.
+El guest agent es lo que deja a Proxmox hablar con la VM: ejecutar comandos, leer sus IPs o apagarla de forma limpia.
 
-Tras unos minutos, el instalador arranca y empieza a copiar archivos sin intervención:
+A los pocos minutos el instalador arranca y empieza a copiar archivos él solo:
 
 ![Windows Server 2019 installing files](/assets/img/posts/ad-dfir-lab/win-installing-files.png){:loading="lazy"}
 
-Y ~15 minutos después, la VM aparece con el escritorio listo, Server Manager abierto, y firewall deshabilitado:
+Unos 15 minutos después la VM está en el escritorio, con Server Manager abierto y el firewall deshabilitado:
 
 ![Windows Server 2019 desktop ready](/assets/img/posts/ad-dfir-lab/win-server-manager.png){:loading="lazy"}
 
-### El ISO truco
+### El autounattend dentro de una ISO
 
-¿Cómo metemos el `autounattend.xml` en un CD-ROM? Creamos una ISO mínima:
+Para que el `autounattend.xml` llegue a la VM como CD-ROM, se mete en una ISO mínima:
 
 ```bash
 apt-get install -y genisoimage
@@ -180,11 +183,11 @@ cp autounattend-2019.xml ${TMPDIR}/autounattend.xml
 genisoimage -o autounattend-2019.iso -J -r ${TMPDIR}/
 ```
 
-Este ISO de pocos KB se monta como `ide3` y Windows Setup lo encuentra automáticamente.
+Esa ISO de pocos KB se monta como `ide3` y Windows Setup la encuentra sin más.
 
-## Ubuntu: Cloud Image + Cloud-Init
+## Ubuntu: cloud image y cloud-init
 
-Para Ubuntu, intentar automatizar la ISO del servidor con autoinstall es frágil — hay prompts de confirmación que rompen la automatización. La solución más limpia: usar la **cloud image** con **cloud-init de Proxmox**. Una cloud image es un disco ya instalado, y cloud-init es el mecanismo que le pone usuario, red y claves SSH en el primer arranque.
+En Ubuntu, automatizar la ISO del servidor con autoinstall es frágil, porque hay prompts de confirmación que rompen la automatización. Sale más limpio usar la **cloud image** con el **cloud-init** de Proxmox. Una cloud image es un disco ya instalado, y cloud-init es el mecanismo que le pone usuario, red y claves SSH en el primer arranque.
 
 Antes de importar el disco, la VM 107 tiene que existir: se crea con `qm create` como las demás, con los valores de la tabla de arriba.
 
@@ -206,15 +209,15 @@ qm set 107 --ipconfig0 ip=dhcp
 qm set 107 --boot order=scsi0
 ```
 
-La VM arranca en ~30 segundos con SSH habilitado. Sin ISO, sin instalador, sin prompts.
+La VM arranca en unos 30 segundos con SSH habilitado, sin ISO ni instalador de por medio.
 
-El servidor ISO de Ubuntu, en cambio, necesita confirmar `autoinstall` con un prompt manual aunque tengas el seed configurado:
+La ISO de servidor de Ubuntu, en cambio, pide confirmar `autoinstall` en un prompt manual aunque tengas el seed configurado:
 
 ![Ubuntu autoinstall prompt blocking install](/assets/img/posts/ad-dfir-lab/ubuntu-autoinstall-prompt.png){:loading="lazy"}
 
-Por eso descartamos la ISO y usamos directamente la cloud image.
+Por eso descartamos la ISO y usamos la cloud image.
 
-**Gotcha**: la cloud image de Ubuntu es minimal y **no incluye `qemu-guest-agent`**. Proxmox cloud-init tampoco instala paquetes — solo configura usuarios, red y SSH. Después del primer boot hay que conectarse por SSH e instalarlo:
+**Ojo**: la cloud image de Ubuntu es mínima y no incluye `qemu-guest-agent`. El cloud-init de Proxmox tampoco instala paquetes, solo configura usuarios, red y SSH. Después del primer arranque hay que entrar por SSH e instalarlo:
 
 ```bash
 ssh ubuntu@VM_IP 'sudo apt install -y qemu-guest-agent && sudo systemctl enable --now qemu-guest-agent'
@@ -222,24 +225,23 @@ ssh ubuntu@VM_IP 'sudo apt install -y qemu-guest-agent && sudo systemctl enable 
 
 ## Kali: Preseed inyectado en el initrd
 
-Kali fue el más complejo de automatizar. Un preseed es un fichero con las respuestas a las preguntas del instalador de Debian (y Kali es un Debian); el initrd es el pequeño sistema que el instalador carga en memoria al arrancar. Tres problemas, y un cuarto de regalo:
+Kali fue la más difícil de automatizar. Un preseed es un fichero con las respuestas a las preguntas del instalador de Debian (y Kali es un Debian), y el initrd es el pequeño sistema que el instalador carga en memoria al arrancar. Hubo cuatro problemas.
 
-1. **La ISO oficial usa `simple-cdd`** con profiles que sobreescriben cualquier preseed externo
-2. **El preseed debe estar disponible antes de que el installer pregunte el idioma** — no basta con montarlo como CD
+El primero es que la ISO oficial usa `simple-cdd`, con profiles que sobreescriben cualquier preseed externo. El segundo, que el preseed tiene que estar disponible antes de que el instalador pregunte el idioma, así que montarlo como CD no basta:
 
 ![Kali language prompt blocking install](/assets/img/posts/ad-dfir-lab/kali-language-prompt.png){:loading="lazy"}
 
-3. **Los paquetes de `kali-linux-default` hacen preguntas de debconf** (macchanger, kismet, wireshark, sslh):
+El tercero es que los paquetes de `kali-linux-default` hacen preguntas de debconf (macchanger, kismet, wireshark, sslh):
 
 ![Kali macchanger debconf prompt](/assets/img/posts/ad-dfir-lab/kali-macchanger-prompt.png){:loading="lazy"}
 
-Y como bonus, sin DHCP en la VLAN 20, el installer falla en la configuración de red:
+Y el cuarto, que sin DHCP en la VLAN 20 el instalador falla en la configuración de red:
 
 ![Kali network autoconfiguration failed](/assets/img/posts/ad-dfir-lab/kali-network-failed.png){:loading="lazy"}
 
-### La solución: inyectar el preseed en el initrd
+### Inyectar el preseed en el initrd
 
-`preseed-kali.cfg` es nuestro fichero de respuestas; sus líneas clave están en la sección siguiente.
+`preseed-kali.cfg` es nuestro fichero de respuestas. Las líneas que importan están en la sección siguiente.
 
 ```bash
 # Extraer la ISO
@@ -265,7 +267,7 @@ xorriso -as mkisofs -r -J -joliet-long -l -cache-inodes \
 
 ### Preseed con IP estática y respuestas de debconf
 
-Sin pfSense/DHCP en la red, necesitamos IP estática. Y los paquetes de Kali hacen preguntas que hay que pre-responder:
+Como todavía no hay pfSense ni DHCP en la red, Kali lleva IP estática. Además, las preguntas que hacen sus paquetes hay que dejarlas respondidas de antemano:
 
 ```
 # Red estática (VLAN 20)
@@ -282,11 +284,11 @@ wireshark-common wireshark-common/install-setuid boolean true
 sslh sslh/inetd_or_standalone select standalone
 ```
 
-### Gotcha: bucle de instalación
+### El bucle de instalación
 
-Después de que Kali termina de instalar y reinicia, vuelve a arrancar desde el CD-ROM y **vuelve a ejecutar el instalador**. Te pregunta si borrar los LVM existentes. El problema es el boot order de la VM — prioriza IDE sobre SCSI.
+Cuando Kali termina de instalar y reinicia, arranca otra vez desde el CD-ROM y vuelve a ejecutar el instalador, que te pregunta si quieres borrar los LVM existentes. La causa es el boot order de la VM, que pone IDE por delante de SCSI.
 
-Solución: tras la primera instalación completa, quitar la ISO y cambiar el boot order:
+Se arregla quitando la ISO y cambiando el boot order después de la primera instalación completa:
 
 ```bash
 qm set 108 --delete ide2
@@ -296,7 +298,7 @@ qm reboot 108
 
 ## NAT temporal
 
-Sin pfSense configurado, las VMs no tienen salida a internet. Para que Kali pueda descargar paquetes durante la instalación, configuramos NAT en el host Proxmox:
+Sin pfSense configurado, las VMs no tienen salida a internet. Para que Kali pueda descargar paquetes durante la instalación, el NAT lo hace de momento el propio host Proxmox:
 
 ```bash
 # Crear interfaces VLAN en Proxmox
@@ -316,44 +318,46 @@ iptables -t nat -A POSTROUTING -s 192.168.20.0/24 -o vmbr0 -j MASQUERADE
 
 Ojo: con esto solo, el host todavía no llega a las VMs. Falta añadir las VLANs al self-port del bridge (`bridge vlan add dev vmbr0 vid 10 self`, y lo mismo con `vid 20`). Está explicado más abajo, en "Cuidado con las VLANs y Hetzner"; hazlo en este mismo momento.
 
-Esto es temporal — en la Part 3 pfSense se encargará del routing y NAT.
+Esto es temporal. En la Part 3 el routing y el NAT pasan a pfSense.
 
-## QEMU Guest Agent: el último obstáculo (y por qué necesita intervención manual)
+## QEMU Guest Agent: el único paso que hay que hacer a mano
 
-El guest agent permite a Proxmox comunicarse con las VMs — obtener IPs, ejecutar comandos, hacer shutdown limpio. Parece simple: instalar un MSI y listo. No lo es. De hecho, esta es **la única parte del laboratorio que NO se puede automatizar** completamente.
+El guest agent deja a Proxmox comunicarse con las VMs: leer sus IPs, ejecutar comandos, apagarlas de forma limpia. Sobre el papel es instalar un MSI. En la práctica es la única parte del laboratorio que no se puede automatizar del todo.
 
 ### El MSI no basta
 
-El MSI `qemu-ga-x86_64.msi` que hay en la ISO VirtIO solo instala el **servicio** del guest agent. No instala el **driver virtio-serial** que es el canal de comunicación con Proxmox. Sin ese driver, el servicio arranca pero no puede hablar con el host. Proxmox dice `QEMU guest agent is not running` aunque dentro de Windows el servicio está `Running`.
+El MSI `qemu-ga-x86_64.msi` que viene en la ISO VirtIO solo instala el servicio del guest agent. No instala el driver virtio-serial, que es el canal de comunicación con Proxmox. Sin ese driver el servicio arranca pero no puede hablar con el host, y Proxmox dice `QEMU guest agent is not running` aunque dentro de Windows el servicio esté `Running`.
 
-La solución aparente: instalar `virtio-win-guest-tools.exe` — el instalador all-in-one que incluye TODOS los drivers VirtIO (vioserial, balloon, etc.) además del guest agent. Pero aquí viene el problema.
+Lo que parece la salida es instalar `virtio-win-guest-tools.exe`, el instalador all-in-one que trae todos los drivers VirtIO (vioserial, balloon, etc.) además del guest agent. Ahí empieza el problema.
 
-### Todas las formas de automatizar que fallaron
+### Lo que probamos para automatizarlo
 
-Intentamos **todas** las maneras de instalar el driver remotamente:
+Probamos todas las formas de instalar el driver en remoto. Ninguna funcionó:
 
-1. **`pnputil /add-driver vioser.inf /install`** — "Invalid INF passed as parameter". Los paths con backslashes se rompen a través de WinRM
-2. **Copiar drivers del CD a disco local** (`robocopy`, `xcopy`) — las sesiones WinRM no pueden leer de unidades CD-ROM correctamente, el copy devuelve 0 files
-3. **Descargar `virtio-win-guest-tools.exe` via HTTP y ejecutarlo via WinRM** — el instalador devuelve exit 0, el servicio queda running, pero el driver vioserial **no se bindea al hardware**
-4. **Tarea programada como SYSTEM** — mismo resultado, instalación "exitosa" pero driver no cargado
-5. **Reinstalar el MSI con `ADDLOCAL=ALL`** — tampoco instala el driver vioserial
+| Intento | Qué pasó |
+|---------|----------|
+| `pnputil /add-driver vioser.inf /install` | "Invalid INF passed as parameter". Los paths con backslashes se rompen al pasar por WinRM |
+| Copiar los drivers del CD a disco local (`robocopy`, `xcopy`) | Las sesiones WinRM no leen bien de unidades CD-ROM y la copia devuelve 0 files |
+| Descargar `virtio-win-guest-tools.exe` por HTTP y ejecutarlo por WinRM | El instalador devuelve exit 0 y el servicio queda running, pero el driver vioserial no se bindea al hardware |
+| Tarea programada como SYSTEM | Mismo resultado: instalación "exitosa" y driver sin cargar |
+| Reinstalar el MSI con `ADDLOCAL=ALL` | Tampoco instala el driver vioserial |
 
-En cada caso, PowerShell reporta:
+En todos los casos PowerShell devuelve lo mismo:
 ```
 Status  FriendlyName
 ------  ------------
 Error   PCI Simple Communications Controller   (VEN_1AF4&DEV_1003)
 ```
 
-El dispositivo VirtIO Serial queda con `Status: Error` — sin driver vinculado.
+El dispositivo VirtIO Serial se queda en `Status: Error`, sin driver vinculado.
 
-### La única solución: instalación manual via VNC
+### Instalación manual por VNC
 
-Después de múltiples intentos, la conclusión: **el instalador VirtIO requiere una sesión interactiva** para bindear kernel-mode drivers al hardware. No hay workaround automático.
+Después de todos esos intentos, la conclusión es que el instalador VirtIO necesita una sesión interactiva para bindear kernel-mode drivers al hardware. No encontramos ningún workaround automático.
 
 ![virtio-win-guest-tools installer running interactively](/assets/img/posts/ad-dfir-lab/win-virtio-installer.png){:loading="lazy"}
 
-El procedimiento manual por VM:
+En cada VM hay que hacer esto:
 1. Abrir la consola VNC en el web UI de Proxmox
 2. Login como `vagrant`/`vagrant`
 3. Abrir PowerShell como administrador
@@ -361,17 +365,15 @@ El procedimiento manual por VM:
 5. Click en el asistente: Next → Install → Finish
 6. `Restart-Computer -Force`
 
-Tras el reboot, el driver vioserial carga y el guest agent conecta con Proxmox.
+Tras el reinicio, el driver vioserial carga y el guest agent conecta con Proxmox.
 
-**Tiempo total**: ~1 minuto por VM × 6 VMs Windows = **6 minutos de trabajo manual**. Es el único paso no automatizable del laboratorio, pero después, todo lo demás se puede hacer via guest agent.
+Es más o menos 1 minuto por VM, y con 6 VMs Windows salen 6 minutos de trabajo manual. Es el único paso no automatizable del laboratorio. A partir de ahí, todo lo demás se puede hacer por el guest agent.
 
 ## Cuidado con las VLANs y Hetzner
 
-Un error que casi nos cuesta el servidor: durante la fase de provisioning, pusimos temporalmente las VMs en el bridge sin VLAN tag para que tuvieran DHCP. Las MAC addresses virtuales de las VMs se filtraron a la red física de Hetzner.
+Este error casi nos cuesta el servidor. Durante el provisioning pusimos temporalmente las VMs en el bridge sin VLAN tag para que tuvieran DHCP, y las MAC addresses virtuales de las VMs se filtraron a la red física de Hetzner. Lo siguiente fue un email de abuse de Hetzner con amenaza de bloquear el servidor.
 
-Resultado: un email de abuse de Hetzner con amenaza de bloqueo del servidor.
-
-**Regla de oro**: nunca quitar el VLAN tag de las VMs en un servidor dedicado Hetzner. En su lugar, usar interfaces VLAN en el host:
+**Nunca quites el VLAN tag de las VMs en un servidor dedicado de Hetzner.** Lo que hay que usar en su lugar son interfaces VLAN en el host:
 
 ```bash
 # Crear interfaces VLAN en Proxmox
@@ -385,9 +387,9 @@ bridge vlan add dev vmbr0 vid 20 self
 
 Sin `bridge vlan add dev vmbr0 vid 10 self`, el host no puede comunicarse con las VMs en VLAN 10 aunque la interfaz `vmbr0.10` exista.
 
-## Resultado
+## Las VMs tras la instalación
 
-Tras ~20 minutos de instalación desatendida:
+Tras unos 20 minutos de instalación desatendida:
 
 ```
 VMID NAME                 STATUS     MEM(MB)    BOOTDISK(GB)
@@ -401,16 +403,16 @@ VMID NAME                 STATUS     MEM(MB)    BOOTDISK(GB)
  108 KALI-nightking       running    4096       30.00
 ```
 
-8 máquinas virtuales instaladas sin tocar un solo prompt del instalador. Lo único manual son los ~6 minutos del guest agent en Windows que acabamos de ver:
-- **Windows**: con guest agent (tras ese paso manual), WinRM, RDP, firewall deshabilitado, usuario `vagrant/vagrant`
-- **Ubuntu**: con SSH, cloud-init, usuario `ubuntu/ubuntu`
-- **Kali**: con `kali-linux-default`, SSH, usuario `kali/kali`
+Son 8 máquinas virtuales instaladas sin responder a un solo prompt del instalador. Lo único manual son los 6 minutos, más o menos, del guest agent en Windows. Cada una queda así:
+- Windows: con guest agent (tras ese paso manual), WinRM, RDP, firewall deshabilitado, usuario `vagrant/vagrant`
+- Ubuntu: con SSH, cloud-init, usuario `ubuntu/ubuntu`
+- Kali: con `kali-linux-default`, SSH, usuario `kali/kali`
 
-Todo el código en: [`04-create-vms.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/04-create-vms.sh) y [`autounattend/`](https://github.com/jupyterj0nes/ad-dfir-lab/tree/master/autounattend)
+El código está en [`04-create-vms.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/04-create-vms.sh) y [`autounattend/`](https://github.com/jupyterj0nes/ad-dfir-lab/tree/master/autounattend).
 
-## Configuración post-instalación via guest agent
+## Configuración post-instalación por guest agent
 
-Una vez que el guest agent está instalado en las 8 VMs (las 6 Windows + Ubuntu + Kali), el resto de la configuración es trivial. Olvida WinRM, olvida SSH manual — `qm guest exec` desde Proxmox es más fiable que cualquier otra alternativa:
+Con el guest agent instalado en las 8 VMs (las 6 Windows, Ubuntu y Kali), el resto de la configuración es trivial. No hace falta WinRM ni SSH a mano: `qm guest exec` desde Proxmox nos resultó más fiable que las otras dos vías.
 
 ```bash
 # Asignar IP estática + hostname a DC01 desde Proxmox
@@ -425,17 +427,17 @@ qm guest exec 101 -- powershell -Command '
 '
 ```
 
-Verificación rápida desde dentro de la VM via VNC:
+Comprobación desde dentro de la VM, por VNC:
 
 ![Windows ipconfig showing the assigned IP](/assets/img/posts/ad-dfir-lab/win-ipconfig.png){:loading="lazy"}
 
-Después de aplicar la configuración a las 6 VMs Windows, un reboot via guest exec:
+Una vez aplicada la configuración a las 6 VMs Windows, se reinician también por guest exec:
 
 ```bash
 qm guest exec 101 -- cmd /c "shutdown /r /t 5 /f"
 ```
 
-Y por último, limpieza: quitar las ISOs de instalación y fijar el boot order:
+Queda limpiar: quitar las ISOs de instalación y fijar el boot order.
 
 ```bash
 for VMID in 101 102 103 104 105 106; do
@@ -461,12 +463,12 @@ Tras la configuración post-instalación, el laboratorio queda así:
 | 107 | oldtown | DHCP | Ubuntu (Linux client) |
 | 108 | nightking | 192.168.20.100 | Kali (atacante) |
 
-8 máquinas configuradas, hostnames coherentes con la temática Game of Thrones, IPs estáticas en VLAN 10 (corporativa) y Kali aislado en VLAN 20.
+Son 8 máquinas configuradas, con hostnames de Game of Thrones, IPs estáticas en la VLAN 10 (corporativa) y Kali aislado en la VLAN 20.
 
-Listas para el siguiente paso: configurar pfSense como router entre las dos VLANs, y luego desplegar Active Directory con GOAD.
+Lo siguiente es configurar pfSense como router entre las dos VLANs y, después, desplegar Active Directory con GOAD.
 
 ---
 
-*Siguiente: [Part 3 — Beyond the Wall: pfSense, VLANs and Network Segmentation]({% post_url es/2026-04-12-ad-dfir-lab-part3-pfsense %})*
+*Siguiente: [Part 3: Beyond the Wall: pfSense, VLANs and Network Segmentation]({% post_url es/2026-04-12-ad-dfir-lab-part3-pfsense %})*
 
-*Anterior: [Part 1 — From Bare Metal to Proxmox]({% post_url es/2026-04-12-ad-dfir-lab-part1-proxmox %})*
+*Anterior: [Part 1: From Bare Metal to Proxmox]({% post_url es/2026-04-12-ad-dfir-lab-part1-proxmox %})*

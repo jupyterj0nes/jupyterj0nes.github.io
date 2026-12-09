@@ -13,18 +13,18 @@ comments: true
 image: /assets/images/social/masstin.png
 ---
 
-## Un binario, un `chmod +x`, listo
+## Instalación: un binario y un `chmod +x`
 
-Hasta ahora el asset `masstin-macos` de cada release era un único binario Intel `x86_64`. En un Mac con Apple Silicon (M1, M2, M3, M4) eso significaba traducción con Rosetta 2 en cada ejecución — funcional, pero un 20-30% más lento que nativo y un pequeño punto de fricción para quien le importara. El pipeline de release ahora produce dos binarios separados:
+Hasta ahora el asset `masstin-macos` de cada release era un único binario Intel `x86_64`. En un Mac con Apple Silicon (M1, M2, M3, M4) eso significaba traducción con Rosetta 2 en cada ejecución: funcionaba, pero un 20-30% más lento que nativo, y era un pequeño punto de fricción para quien le importara. El pipeline de release produce ahora dos binarios separados:
 
 | Plataforma | Binario | Corre nativo en |
 |------------|---------|-----------------|
 | Apple Silicon (M1 / M2 / M3 / M4) | [`masstin-macos-arm64`](https://github.com/jupyterj0nes/masstin/releases/latest) | macOS arm64 |
 | Mac Intel | [`masstin-macos-x86_64`](https://github.com/jupyterj0nes/masstin/releases/latest) | macOS x86_64 |
 
-Los dos son standalone. Descargar, hacer ejecutable, ejecutar. Nada de Homebrew. Nada de `libewf`. Nada de `libesedb`. Nada.
+Los dos son standalone: los descargas, les das permiso de ejecución y los ejecutas. No hace falta Homebrew, ni `libewf`, ni `libesedb`.
 
-¿No sabes qué Mac tienes? Menú Apple › «Acerca de este Mac». Si pone un chip Apple (M1, M2, M3, M4) es Apple Silicon; si pone un procesador Intel, es Intel. Desde la terminal, `uname -m` responde `arm64` o `x86_64`. Los comandos de abajo son para Apple Silicon: en un Mac Intel, cambia `arm64` por `x86_64` en el nombre del fichero.
+Si no sabes qué Mac tienes, míralo en el menú Apple › «Acerca de este Mac». Si pone un chip Apple (M1, M2, M3, M4) es Apple Silicon; si pone un procesador Intel, es Intel. Desde la terminal, `uname -m` responde `arm64` o `x86_64`. Los comandos de abajo son para Apple Silicon: en un Mac Intel, cambia `arm64` por `x86_64` en el nombre del fichero.
 
 ```bash
 # Apple Silicon
@@ -36,7 +36,7 @@ chmod +x masstin-v1.4.4-macos-arm64
 
 ---
 
-## Por qué "cero dependencias" es una garantía real, no un deseo
+## Por qué el binario no tiene dependencias
 
 Esta sección y la siguiente («El cambio en el CI») son para quien compila o mantiene software. Si solo quieres usar masstin en tu Mac, quédate con la conclusión: el binario no necesita que instales nada más. Puedes saltar a «La nota de Gatekeeper».
 
@@ -44,11 +44,13 @@ Masstin lee formatos forenses que tradicionalmente tienen backend C: E01 (EnCase
 
 El árbol de dependencias con el que masstin se distribuye evita eso en cada nodo:
 
-- **`ewf` 0.2** — Rust puro, sin wrapper alrededor de `libewf`. Un lector E01 en Rust escrito desde cero.
-- **`libesedb-sys` 0.2.1** — vendora el source C completo de `libesedb 20230824` dentro del crate y lo compila estáticamente vía `cc::Build` en su `build.rs`. Nunca se lee una `libesedb.dylib` del sistema, en ningún punto.
-- **`ntfs`, `ext4-view`, `vshadow`** — Rust puro.
-- **`vmdk` reader, `polars`, `tokio`, `evtx`** — Rust puro.
-- **`systemd-journal-reader`** — Rust puro, lee el formato binario `.journal` directamente sin `libsystemd`.
+| Dependencia | Cómo entra en el binario |
+|---|---|
+| `ewf` 0.2 | Rust puro, sin wrapper alrededor de `libewf`. Es un lector E01 en Rust escrito desde cero. |
+| `libesedb-sys` 0.2.1 | Vendora el source C completo de `libesedb 20230824` dentro del crate y lo compila estáticamente vía `cc::Build` en su `build.rs`. En ningún punto se lee una `libesedb.dylib` del sistema. |
+| `ntfs`, `ext4-view`, `vshadow` | Rust puro. |
+| `vmdk` reader, `polars`, `tokio`, `evtx` | Rust puro. |
+| `systemd-journal-reader` | Rust puro. Lee el formato binario `.journal` directamente, sin `libsystemd`. |
 
 Las únicas dependencias dinámicas que el linker emite en macOS son tres bibliotecas del propio sistema, que están en cada instalación de macOS. Ejecutar `otool -L masstin-macos-arm64` lo confirma:
 
@@ -59,13 +61,13 @@ masstin-macos-arm64:
   /usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
 ```
 
-Las tres están garantizadas por el OS. Mismo binario en cualquier Mac corriendo macOS 11+.
+Las tres las garantiza el OS, así que el mismo binario vale en cualquier Mac con macOS 11+.
 
 ---
 
 ## El cambio en el CI
 
-La matrix del workflow `release.yml` previamente compilaba solo `x86_64-apple-darwin` sobre el `macos-latest` que tocara. Desde octubre de 2024 `macos-latest` es ya arm64, así que el target Intel estaba siendo cross-compilado — bien para crates Rust puros, pero frágil para `libesedb-sys`, que tiene que invocar `cc::Build` con el target triple correcto y a veces no lo hacía.
+La matrix del workflow `release.yml` previamente compilaba solo `x86_64-apple-darwin` sobre el `macos-latest` que tocara. Desde octubre de 2024 `macos-latest` es ya arm64, así que el target Intel se estaba cross-compilando. Eso va bien para crates de Rust puro, pero es frágil para `libesedb-sys`, que tiene que invocar `cc::Build` con el target triple correcto y a veces no lo hacía.
 
 La nueva matrix separa las dos arquitecturas en runners nativos:
 
@@ -84,7 +86,7 @@ Cada tag push ahora produce cuatro assets de release: `windows.exe`, `linux`, `m
 
 ## La nota de Gatekeeper "cannot verify"
 
-Gatekeeper de macOS etiqueta los ficheros descargados desde un navegador con el atributo extendido `com.apple.quarantine`, y se niega a ejecutar binarios sin firmar en la primera ejecución. Firmar + notarizar una herramienta Rust CLI cuesta $99/año en una cuenta de Apple Developer para una utilidad forense pequeña que no podemos justificar, así que el workaround pragmático está en el README: quitar el atributo una vez y ejecutar normal.
+Gatekeeper de macOS etiqueta los ficheros descargados desde un navegador con el atributo extendido `com.apple.quarantine`, y se niega a ejecutar binarios sin firmar en la primera ejecución. Firmar y notarizar una herramienta CLI en Rust cuesta $99/año de cuenta de Apple Developer, un gasto que no podemos justificar para una utilidad forense pequeña, así que el workaround está en el README: quitar el atributo una vez y ejecutar con normalidad.
 
 ```bash
 chmod +x masstin-v1.4.4-macos-arm64
@@ -92,7 +94,7 @@ xattr -d com.apple.quarantine masstin-v1.4.4-macos-arm64
 ./masstin-v1.4.4-macos-arm64 --version
 ```
 
-Buenas noticias para quien use curl / wget: el atributo de quarantine solo lo aplican Safari, la UI del Finder, y AirDrop. Descargas vía `curl`, `wget`, o `git clone` nunca se etiquetan. Si tu equipo baja el binario desde un script, Gatekeeper no entra en juego.
+A quien use curl / wget esto no le afecta: el atributo de quarantine solo lo aplican Safari, la UI del Finder y AirDrop. Las descargas con `curl`, `wget` o `git clone` nunca se etiquetan, así que si tu equipo baja el binario desde un script, Gatekeeper no entra en juego.
 
 ---
 
@@ -100,7 +102,7 @@ Buenas noticias para quien use curl / wget: el atributo de quarantine solo lo ap
 
 Otra sección para curiosos: cuenta cómo se comprobó el binario. Tres palabras para seguirla: un *runner* es una máquina que GitHub presta para compilar y probar, `tmate` da una terminal remota dentro de ella, y los *fixtures* son ficheros de ejemplo que un proyecto usa en sus pruebas.
 
-La forma habitual de convencerte de que un binario realmente funciona en una plataforma que no tienes es levantar un runner hosted y comprobarlo. Como GitHub Actions da minutos gratuitos de macOS a repositorios públicos, esto sale barato. Monté un pequeño workflow manual-only (`mac-debug.yml`) que compila masstin y abre una shell accesible vía SSH usando `mxschmitt/action-tmate@v3`, luego metí los fixtures de test canónicos de `github.com/omerbenamram/evtx` — el repositorio del parser `evtx` sobre el que masstin está construido — y corrí masstin sobre ellos.
+La forma habitual de convencerte de que un binario funciona en una plataforma que no tienes es levantar un runner hosted y comprobarlo. Como GitHub Actions da minutos gratuitos de macOS a los repositorios públicos, sale barato. Monté un pequeño workflow manual-only (`mac-debug.yml`) que compila masstin y abre una shell accesible vía SSH con `mxschmitt/action-tmate@v3`. Luego metí los fixtures de test canónicos de `github.com/omerbenamram/evtx`, el repositorio del parser `evtx` sobre el que masstin está construido, y corrí masstin sobre ellos.
 
 Input: 27 fixtures EVTX de `omerbenamram/evtx/samples/` (chunks intencionalmente dirty, caché de strings rota, post-security, big security, ficheros Security renombrados, RdpCoreTS, forwarded events).
 
@@ -130,26 +132,26 @@ Output sobre macOS arm64 (build nativo de `main`):
   Completed in: 1.48s
 ```
 
-11.819 eventos extraídos en 1,48 segundos sobre un runner gratuito de GitHub, contra EVTX diseñados deliberadamente para estresar un parser. Mismo esquema de CSV que los builds de Windows y Linux — un `timeline.csv` producido en macOS tiene las mismas columnas, en el mismo orden, que el producido en Windows o Linux.
+Son 11.819 eventos extraídos en 1,48 segundos sobre un runner gratuito de GitHub, contra EVTX diseñados a propósito para estresar un parser. El esquema del CSV es el mismo que en los builds de Windows y Linux: un `timeline.csv` producido en macOS tiene las mismas columnas, en el mismo orden, que el producido en Windows o Linux.
 
 Por simetría, relancé el mismo dataset con el binario de release v0.14.0 (Intel, corriendo bajo Rosetta sobre el mismo runner arm64):
 
 | Binario | Eventos | Notas |
 |---------|--------:|-------|
-| v0.14.0 release (Intel + Rosetta) | 0 | Le pegó el bug del dispatcher por Provider.Name — ver [post separado](/es/tools/masstin-archived-evtx-provider-dispatch/) |
+| v0.14.0 release (Intel + Rosetta) | 0 | Le afectó el bug del dispatcher por Provider.Name (ver [post separado](/es/tools/masstin-archived-evtx-provider-dispatch/)) |
 | main en runner macos-13 (Intel nativo) | 11.819 | Igual en las versiones publicadas desde entonces |
 | main en runner macos-latest (arm64 nativo) | 11.819 | Mismos números, nativo, 20-30% más rápido en wall clock |
 
-El binario de release Intel también corrió fino bajo Rosetta 2 — sin errores de dyld, sin fricción de Gatekeeper (porque vino de `curl`) — simplemente no extrajo ningún evento por un bug de dispatcher no relacionado, ya arreglado en `main`. Compatibilidad Rosetta para quien esté en Intel transicionando a Apple Silicon queda confirmada, pero el nuevo binario arm64 nativo se salta la capa de traducción entera.
+El binario de release Intel también corrió bien bajo Rosetta 2, sin errores de dyld y sin fricción de Gatekeeper (porque vino de `curl`). No extrajo ningún evento, pero fue por un bug de dispatcher no relacionado que ya está arreglado en `main`. La compatibilidad con Rosetta para quien esté pasando de Intel a Apple Silicon queda confirmada, aunque el nuevo binario arm64 nativo se salta entera la capa de traducción.
 
 ---
 
 ## Para flujos MSP / consultoría
 
-- **Drop-in en triage kits**: un binario por arch, sin instalador, sin pasos post-install. Copiar a `/usr/local/bin/` o ejecutar en sitio.
-- **Pipelines CI** sobre runners Apple Silicon (cada vez más el default en las build farms Mac): `curl -LO` el binario arm64, listo. Sin andamiaje de `brew update`, sin toquetear `HOMEBREW_NO_AUTO_UPDATE`.
-- **Labs de análisis air-gapped**: el binario no necesita nada de internet después de la descarga. Todos los parsers forenses están estáticamente enlazados.
-- **Ejecución firmada**: si tu organización requiere binarios notarizados, el camino de rebuild está documentado — forkea el repo, instala las Xcode command line tools, `cargo build --release --target aarch64-apple-darwin`, codesign tú mismo. El único input externo es `rustup`.
+- En triage kits entra como drop-in: un binario por arch, sin instalador y sin pasos post-install. Se copia a `/usr/local/bin/` o se ejecuta en sitio.
+- En pipelines CI sobre runners Apple Silicon (cada vez más el default en las build farms Mac) basta un `curl -LO` del binario arm64. No hace falta andamiaje de `brew update` ni toquetear `HOMEBREW_NO_AUTO_UPDATE`.
+- En labs de análisis air-gapped, el binario no necesita nada de internet después de la descarga, porque todos los parsers forenses están enlazados estáticamente.
+- Si tu organización requiere binarios notarizados (ejecución firmada), el camino de rebuild está documentado: forkea el repo, instala las Xcode command line tools, lanza `cargo build --release --target aarch64-apple-darwin` y haz el codesign tú mismo. El único input externo es `rustup`.
 
 ---
 
@@ -163,7 +165,7 @@ En aquel momento los parsers eran Windows y Linux. macOS como *objetivo de inves
 
 | Tema | Enlace |
 |------|--------|
-| Masstin — página principal | [masstin](/es/tools/masstin-lateral-movement-rust/) |
+| Página principal de masstin | [masstin](/es/tools/masstin-lateral-movement-rust/) |
 | EVTX archivados / dispatch por Provider.Name | [EVTX archivados](/es/tools/masstin-archived-evtx-provider-dispatch/) |
 | EVTX carving desde espacio no asignado | [EVTX carving](/es/tools/evtx-carving-unallocated/) |
 | Formato CSV | [Formato CSV](/es/tools/masstin-csv-format/) |

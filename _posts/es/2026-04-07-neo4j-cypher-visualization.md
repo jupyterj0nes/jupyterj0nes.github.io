@@ -15,9 +15,9 @@ image: /assets/images/social/masstin.png
 
 ## Por qué visualizar en grafos
 
-Cuando tienes 50 máquinas, miles de logons y necesitas encontrar por dónde se movió el atacante, un CSV no es suficiente. Necesitas ver las **relaciones** — qué máquina se conectó a cuál, con qué usuario, y cuándo.
+Con 50 máquinas y miles de logons, un CSV se queda corto para encontrar por dónde se movió el atacante. Lo que hace falta ver son las relaciones: qué máquina se conectó a cuál, con qué usuario y cuándo.
 
-Neo4j convierte la timeline de [masstin](/es/tools/masstin-lateral-movement-rust/) en un grafo interactivo donde cada máquina es un nodo y cada conexión lateral es una arista. Esto te permite ver patrones que en una tabla serían invisibles.
+Neo4j convierte la timeline de [masstin](/es/tools/masstin-lateral-movement-rust/) en un grafo interactivo en el que cada máquina es un nodo y cada conexión lateral es una arista. Así se ven patrones que en una tabla no se distinguen.
 
 ---
 
@@ -25,30 +25,30 @@ Neo4j convierte la timeline de [masstin](/es/tools/masstin-lateral-movement-rust
 
 Esta regla solo importa cuando escribas queries. Si todavía no has cargado nada, puedes ir a la sección «Instalación de Neo4j» y volver aquí después.
 
-Masstin preserva los valores originales de la evidencia en la medida de lo posible. Los nombres de nodos (hostnames, IPs) se guardan tal cual, solo pasados a **mayúsculas** para que `srv-file01` y `SRV-FILE01` sean el mismo nodo. Los puntos y los guiones no se tocan: `10.10.1.50` se mantiene como `10.10.1.50`.
+Masstin conserva los valores originales de la evidencia hasta donde puede. Los nombres de nodos (hostnames, IPs) se guardan tal cual, solo pasados a mayúsculas para que `srv-file01` y `SRV-FILE01` sean el mismo nodo. Los puntos y los guiones no se tocan: `10.10.1.50` se mantiene como `10.10.1.50`.
 
-La única transformación se aplica a los **tipos de relación** (la etiqueta del edge, que representa la cuenta de usuario). Es una restricción del lenguaje Cypher — los tipos de relación deben ser identificadores válidos y no pueden contener puntos, guiones ni empezar por un número:
+La única transformación se aplica a los **tipos de relación** (la etiqueta del edge, que representa la cuenta de usuario). La impone el lenguaje Cypher, donde los tipos de relación tienen que ser identificadores válidos y no pueden contener puntos ni guiones, ni empezar por un número:
 
 | Qué | Transformación | Ejemplo |
 |-----|----------------|---------|
 | Tipo de relación (usuario) | Puntos, guiones, espacios → `_`, MAYÚSCULAS, eliminar `@dominio` | `j.garcia@ACME.LOCAL` → `J_GARCIA` |
 | Nombres de nodo (hostnames, IPs) | Solo a MAYÚSCULAS | `srv-file01` → `SRV-FILE01` |
-| Propiedades (src_ip, etc.) | **Sin transformación** — valor original | `10.10.1.50` se mantiene `10.10.1.50` |
+| Propiedades (src_ip, etc.) | Sin transformación, se guarda el valor original | `10.10.1.50` se mantiene `10.10.1.50` |
 | Usuarios en propiedades | Solo se elimina el sufijo `@dominio` | `j.garcia@ACME.LOCAL` → `j.garcia` |
 
 Al escribir queries, usa los valores originales para nombres de nodos y propiedades, y la forma normalizada solo para los tipos de relación.
 
 ---
 
-## El poder del filtrado temporal
+## Qué consigue el filtrado temporal
 
-Esta es la característica más valiosa de la visualización con masstin y Neo4j.
+De todo lo que da la visualización con masstin y Neo4j, esto es lo que más valor tiene.
 
-Masstin agrupa las conexiones por máquina origen, máquina destino, usuario y tipo de logon, y almacena la **fecha más antigua** de cada grupo. Esto significa que cuando filtras por rango temporal, **automáticamente eliminas todas las conexiones que ya existían antes de ese periodo**.
+Masstin agrupa las conexiones por máquina origen, máquina destino, usuario y tipo de logon, y guarda la fecha más antigua de cada grupo. La consecuencia es que, al filtrar por un rango temporal, quedan fuera todas las conexiones que ya existían antes de ese periodo.
 
-¿Por qué es esto tan importante? En una respuesta ante incidentes, la red está llena de movimiento lateral legítimo: cuentas de servicio, administradores haciendo su trabajo, usuarios accediendo a recursos compartidos. Todo ese ruido ha estado ahí durante meses. Pero las conexiones del atacante son **nuevas**.
+En una respuesta ante incidentes la red está llena de movimiento lateral legítimo: cuentas de servicio, administradores haciendo su trabajo, usuarios que acceden a recursos compartidos. Todo ese ruido lleva meses ahí. Las conexiones del atacante, en cambio, son nuevas.
 
-Al filtrar por el periodo en el que sospechas que comenzó el ataque, todo el ruido histórico desaparece y solo quedan las conexiones que se vieron **por primera vez** en esa ventana temporal. En cuestión de segundos pasas de un grafo ilegible a un mapa claro del movimiento del atacante.
+Si filtras por el periodo en el que sospechas que empezó el ataque, el ruido histórico desaparece y quedan solo las conexiones que se vieron por primera vez en esa ventana. En unos segundos pasas de un grafo ilegible a un mapa claro del movimiento del atacante.
 
 ---
 
@@ -56,10 +56,10 @@ Al filtrar por el periodo en el que sospechas que comenzó el ataque, todo el ru
 
 | Plataforma | Instalación |
 |------------|-------------|
-| **Windows** | Descarga desde [neo4j.com/download](https://neo4j.com/download/). Instala Neo4j Desktop, crea una base de datos e iníciala. Accede al browser en `http://localhost:7474` |
-| **Linux** | `sudo apt install neo4j` o descarga desde [neo4j.com/download](https://neo4j.com/download/). Inicia con `sudo systemctl start neo4j`. Accede en `http://localhost:7474` |
-| **macOS** | `brew install neo4j` o descarga desde [neo4j.com/download](https://neo4j.com/download/). Inicia con `neo4j start`. Accede en `http://localhost:7474` |
-| **Docker** | `docker run -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=neo4j/password neo4j` |
+| Windows | Descarga desde [neo4j.com/download](https://neo4j.com/download/). Instala Neo4j Desktop, crea una base de datos e iníciala. Accede al browser en `http://localhost:7474` |
+| Linux | `sudo apt install neo4j` o descarga desde [neo4j.com/download](https://neo4j.com/download/). Inicia con `sudo systemctl start neo4j`. Accede en `http://localhost:7474` |
+| macOS | `brew install neo4j` o descarga desde [neo4j.com/download](https://neo4j.com/download/). Inicia con `neo4j start`. Accede en `http://localhost:7474` |
+| Docker | `docker run -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=neo4j/password neo4j` |
 
 En Neo4j Desktop, al crear la base de datos se te pide una contraseña para el usuario `neo4j`. Apúntala: es la que masstin te pedirá al cargar. La base de datos tiene que estar arrancada antes de cargar nada.
 
@@ -71,18 +71,18 @@ Carga los datos con:
 masstin -a load-neo4j -f timeline.csv --database localhost:7687 --user neo4j
 ```
 
-Dos cosas sobre este comando:
+Sobre este comando hay que saber dos cosas:
 
-- **La contraseña no va en el comando.** masstin la pide por consola al conectar. Para un script, déjala antes en la variable de entorno `NEO4J_PASSWORD` y no la preguntará.
-- **`--database` acepta las dos formas**: `localhost:7687` o la dirección completa `bolt://localhost:7687`. Si no pones esquema, masstin añade `bolt://`.
+- La contraseña no va en el comando. Masstin la pide por consola al conectar. Para un script, déjala antes en la variable de entorno `NEO4J_PASSWORD` y no la preguntará.
+- `--database` acepta las dos formas: `localhost:7687` o la dirección completa `bolt://localhost:7687`. Si no pones esquema, masstin añade `bolt://`.
 
 ### Dos modos de carga: agrupado vs sin agrupar
 
-El cargador tiene dos modos que responden a preguntas distintas:
+El cargador tiene dos modos, y cada uno sirve para una cosa distinta.
 
-**Agrupado (por defecto)** produce una arista por cada combinación única `(destino, usuario, logon_type)`, con una propiedad `count` que indica cuántos eventos se colapsaron y `time` con la fecha del primer evento. Es la **foto global** — quién habla con quién, con qué frecuencia y mediante qué tipo de logon. Ideal para entender la topología de la red, mapear fronteras de confianza y presentar hallazgos.
+**Agrupado (por defecto)** produce una arista por cada combinación única `(destino, usuario, logon_type)`, con una propiedad `count` que indica cuántos eventos se colapsaron y `time` con la fecha del primer evento. Da la foto global: quién habla con quién, con qué frecuencia y con qué tipo de logon. Es el que conviene para entender la topología de la red, mapear fronteras de confianza y presentar hallazgos.
 
-**Sin agrupar (`--ungrouped`)** produce una arista por cada fila del CSV, preservando el timestamp real de cada evento. Es el modo para **hunting de caminos temporales** — encontrar rutas de atacante cronológicamente coherentes donde cada salto ocurrió después del anterior. Siempre acotarlo con `--start-time` / `--end-time`; cargar un timeline completo de 250k filas sin agrupar generará un grafo inutilizable.
+**Sin agrupar (`--ungrouped`)** produce una arista por cada fila del CSV y conserva el timestamp real de cada evento. Es el modo para el hunting de caminos temporales, que consiste en encontrar rutas de atacante cronológicamente coherentes, en las que cada salto ocurrió después del anterior. Acótalo siempre con `--start-time` / `--end-time`: un timeline completo de 250k filas cargado sin agrupar da un grafo inutilizable.
 
 | Modo | Caso de uso | Aristas |
 |------|-------------|---------|
@@ -108,9 +108,9 @@ masstin -a load-neo4j -f timeline.csv --database localhost:7687 --user neo4j \
 
 ### Unificación de IP y nombre de host
 
-Un mismo equipo físico aparece con frecuencia en distintos eventos, unas veces como IP y otras como hostname. masstin construye internamente un mapa de frecuencias y los resuelve a un único nodo del grafo de forma automática. Los eventos `4778` (Sesión Reconectada) y `4779` (Sesión Desconectada) reciben un **peso x1000** en ese mapa porque Windows siempre rellena de forma fiable tanto el nombre de la estación como la IP en esos eventos — así que un solo 4778/4779 pesa más que cientos de eventos normales que pudieran contradecirlo. Las IPs externas de atacantes que no tienen sesión asociada simplemente se quedan como nodos IP.
+Un mismo equipo físico aparece con frecuencia en distintos eventos unas veces como IP y otras como hostname. Masstin construye por dentro un mapa de frecuencias y resuelve ambos a un único nodo del grafo sin que tengas que pedirlo. Los eventos `4778` (Sesión Reconectada) y `4779` (Sesión Desconectada) reciben en ese mapa un peso x1000, porque en ellos Windows rellena siempre de forma fiable tanto el nombre de la estación como la IP. Un solo 4778/4779 pesa así más que cientos de eventos normales que pudieran contradecirlo. Las IPs externas de atacantes que no tienen sesión asociada se quedan como nodos IP.
 
-Si después de cargar descubres que dos nodos siguen siendo el mismo equipo —por ejemplo porque tu dataset no tenía evidencias 4778/4779— puedes fusionarlos con la acción `merge-neo4j-nodes` que se muestra al final del artículo.
+Si después de cargar descubres que dos nodos siguen siendo el mismo equipo (por ejemplo, porque tu dataset no tenía evidencias 4778/4779), puedes fusionarlos con la acción `merge-neo4j-nodes` que se muestra al final del artículo.
 
 ---
 
@@ -135,7 +135,7 @@ ORDER BY datetime(r.time)
 
 ### Excluir cuentas de máquina y conexiones sin usuario
 
-Las cuentas de máquina (terminadas en `$`) y las conexiones sin usuario resuelto (`NO_USER`) generan mucho ruido. Filtrarlas te deja solo movimiento lateral iniciado por personas:
+Las cuentas de máquina (terminadas en `$`) y las conexiones sin usuario resuelto (`NO_USER`) generan mucho ruido. Al filtrarlas queda solo el movimiento lateral iniciado por personas:
 
 ```cypher
 MATCH (h1:host)-[r]->(h2:host)
@@ -159,7 +159,7 @@ RETURN h1, r, h2
 ORDER BY datetime(r.time)
 ```
 
-### Solo conexiones de red (logon type 3 — SMB, PsExec, WMI)
+### Solo conexiones de red (logon type 3: SMB, PsExec, WMI)
 
 ```cypher
 MATCH (h1:host)-[r]->(h2:host)
@@ -173,7 +173,7 @@ ORDER BY datetime(r.time)
 
 ### Cuentas de servicio por convención de nombres
 
-Si tu organización usa un prefijo para cuentas de servicio (ej: `SVC_`):
+Para cuando tu organización usa un prefijo en las cuentas de servicio (por ejemplo, `SVC_`):
 
 ```cypher
 MATCH (h1:host)-[r]->(h2:host)
@@ -189,7 +189,7 @@ ORDER BY datetime(r.time)
 
 ### Filtrar por usuarios, máquinas e IPs específicas
 
-Cuando ya has identificado cuentas o máquinas sospechosas, esta query traza su actividad completa. Los nombres de máquina y las direcciones se escriben como están en la evidencia, en mayúsculas. Las cuentas, tal como aparecen en el log:
+Cuando ya has identificado cuentas o máquinas sospechosas, esta query saca toda su actividad. Los nombres de máquina y las direcciones se escriben como están en la evidencia, en mayúsculas. Las cuentas, tal como aparecen en el log:
 
 ```cypher
 MATCH (h1:host)-[r]->(h2:host)
@@ -219,7 +219,7 @@ ORDER BY datetime(r.time)
 
 ### Nodos más conectados (objetivos o puntos de pivoting)
 
-Identifica qué máquinas tienen más conexiones entrantes:
+Devuelve las máquinas con más conexiones entrantes:
 
 ```cypher
 MATCH (h1:host)-[r]->(h2:host)
@@ -230,7 +230,7 @@ LIMIT 10
 
 ### Camino temporal entre dos hosts
 
-Esta es una de las queries más potentes para la reconstrucción de incidentes. Encuentra todos los caminos entre dos hosts donde **cada salto es cronológicamente posterior al anterior** — dándote la cadena real del ataque tal como ocurrió en el tiempo.
+Es una de las queries que más sirven para reconstruir un incidente. Encuentra todos los caminos entre dos hosts en los que cada salto es cronológicamente posterior al anterior, y con eso da la cadena del ataque tal como ocurrió en el tiempo.
 
 Necesita una carga con `--ungrouped`. En la carga por defecto (agrupada) cada arista guarda solo la fecha del primer evento, y con eso no se puede ordenar una cadena de saltos:
 
@@ -243,15 +243,15 @@ ORDER BY length(path)
 LIMIT 5
 ```
 
-Reemplaza los nombres de host de inicio y fin con los tuyos. El resultado muestra la progresión del atacante a través de la red, validada temporalmente:
+Cambia los nombres de host de inicio y fin por los tuyos. El resultado es el avance del atacante por la red, con el orden temporal ya validado:
 
 ![Camino temporal mostrando la cadena del ataque](/assets/images/temporal_path.png){:loading="lazy"}
 
 ---
 
-## Post-carga: fusionar dos nodos que son el mismo equipo físico
+## Después de cargar: fusionar dos nodos que son el mismo equipo físico
 
-A veces el cargador no logra atar un nodo en forma de IP con su gemelo en forma de hostname — normalmente porque el dataset no contenía eventos `4778` o `4779` de Security que actúen como evidencia autoritativa. masstin incluye una acción `merge-neo4j-nodes` que fusiona ambos nodos en uno, transfiriendo cada relación del nodo viejo al nuevo, preservando el tipo de relación y sus propiedades, y borrando después el nodo huérfano. **No requiere APOC.**
+A veces el cargador no consigue atar un nodo en forma de IP con su gemelo en forma de hostname. Suele pasar cuando el dataset no traía eventos `4778` o `4779` de Security que sirvan de evidencia autoritativa. Masstin incluye una acción `merge-neo4j-nodes` que fusiona los dos nodos en uno: pasa cada relación del nodo viejo al nuevo, conservando el tipo de relación y sus propiedades, y después borra el nodo huérfano. No requiere APOC.
 
 ```bash
 masstin -a merge-neo4j-nodes \
@@ -259,7 +259,7 @@ masstin -a merge-neo4j-nodes \
         --old-node "10.0.0.10" --new-node "WORKSTATION-A"
 ```
 
-Internamente, masstin descubre los tipos de relación que tocan al nodo viejo y ejecuta una query de transferencia por cada tipo — porque Cypher vanilla **no permite tipos de relación dinámicos** en `CREATE`, y masstin produce un tipo por cada `target_user_name`. Si prefieres ejecutar el Cypher a mano para un tipo concreto `:RELTYPE`, el patrón es:
+Por dentro, masstin averigua qué tipos de relación tocan al nodo viejo y ejecuta una query de transferencia por cada tipo. Lo hace así porque Cypher vanilla no permite tipos de relación dinámicos en `CREATE`, y masstin produce un tipo por cada `target_user_name`. Si prefieres ejecutar el Cypher a mano para un tipo concreto `:RELTYPE`, el patrón es:
 
 ```cypher
 // Aristas SALIENTES de un tipo concreto

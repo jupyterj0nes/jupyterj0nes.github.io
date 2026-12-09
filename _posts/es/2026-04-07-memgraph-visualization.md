@@ -13,23 +13,25 @@ comments: true
 image: /assets/images/social/masstin.png
 ---
 
-## ¿Qué es Memgraph?
+## Qué es Memgraph
 
-Memgraph es una base de datos de grafos **en memoria** y de código abierto. Utiliza openCypher como lenguaje de consultas y es compatible con el protocolo Bolt, lo que significa que cualquier herramienta que funcione con Neo4j puede conectarse a Memgraph sin cambios.
+Memgraph es una base de datos de grafos en memoria y de código abierto. Usa openCypher como lenguaje de consultas y habla el protocolo Bolt, así que cualquier herramienta que funcione con Neo4j puede conectarse a Memgraph sin cambios.
 
-La diferencia principal: Memgraph ejecuta todo en RAM. Esto lo hace significativamente más rápido que Neo4j para consultas sobre grafos, especialmente en escenarios donde necesitas resultados inmediatos — como durante una respuesta ante incidentes.
+La diferencia principal es que Memgraph lo ejecuta todo en RAM. Por eso las consultas sobre grafos le salen bastante más rápidas que a Neo4j, y eso se agradece cuando necesitas el resultado ya, como en una respuesta ante incidentes.
 
 ---
 
 ## Por qué Memgraph para DFIR
 
-- **Velocidad**: al trabajar en memoria, las queries se ejecutan en milisegundos incluso con grafos grandes
-- **Ligero**: no requiere JVM — el consumo de recursos es mínimo comparado con Neo4j
-- **Despliegue inmediato**: un solo comando de Docker y tienes el entorno completo funcionando
-- **Open source**: sin licencias, sin restricciones de nodos, sin sorpresas
-- **Compatible con Bolt**: las mismas bibliotecas y conectores que usas con Neo4j funcionan directamente
+| Motivo | Detalle |
+|---|---|
+| Velocidad | Al trabajar en memoria, las queries se ejecutan en milisegundos incluso con grafos grandes |
+| Ligero | No requiere JVM, y consume pocos recursos comparado con Neo4j |
+| Despliegue inmediato | Con un solo comando de Docker tienes el entorno completo funcionando |
+| Open source | Sin licencias y sin restricciones de nodos |
+| Compatible con Bolt | Las mismas bibliotecas y conectores que usas con Neo4j funcionan directamente |
 
-Cuando estás en medio de un incidente y necesitas levantar un entorno de visualización rápido, Memgraph elimina toda la fricción.
+En medio de un incidente, cuando hay que levantar deprisa un entorno de visualización, esto ahorra casi toda la preparación.
 
 ---
 
@@ -37,9 +39,9 @@ Cuando estás en medio de un incidente y necesitas levantar un entorno de visual
 
 | Plataforma | Instalación |
 |------------|-------------|
-| **Windows** | Vía Docker (ver [Requisitos previos en Windows](#requisitos-previos-en-windows-wsl-2--docker) más abajo) |
-| **Linux** | `sudo apt install memgraph` o descarga el paquete `.deb`/`.rpm` desde [memgraph.com/download](https://memgraph.com/download). Inicia con `sudo systemctl start memgraph` |
-| **macOS** | `docker compose` (mismo enfoque que Windows/Docker) |
+| Windows | Vía Docker (ver [Requisitos previos en Windows](#requisitos-previos-en-windows-wsl-2--docker) más abajo) |
+| Linux | `sudo apt install memgraph` o descarga el paquete `.deb`/`.rpm` desde [memgraph.com/download](https://memgraph.com/download). Inicia con `sudo systemctl start memgraph` |
+| macOS | `docker compose` (mismo enfoque que Windows/Docker) |
 
 **En Windows, no ejecutes todavía el comando de abajo si no tienes Docker.** Haz primero los Pasos 1 y 2 de [Requisitos previos en Windows](#requisitos-previos-en-windows-wsl-2--docker) y vuelve aquí. Sin Docker Desktop corriendo, el comando falla.
 
@@ -49,37 +51,37 @@ Una vez que Docker está corriendo, instala Memgraph con:
 iwr https://windows.memgraph.com | iex
 ```
 
-Esto descarga un `docker-compose.yml` e inicia dos contenedores automáticamente:
+El comando descarga un `docker-compose.yml` y arranca dos contenedores:
 
 | Contenedor | Imagen | Puerto | Función |
 |------------|--------|--------|---------|
 | `memgraph` | `memgraph/memgraph-mage` | 7687 (Bolt), 7444 (logs) | Motor de grafos + algoritmos MAGE |
 | `lab` | `memgraph/lab` | 3000 | Interfaz web (Memgraph Lab) |
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador, haz click en **"Connect now"**, y Memgraph Lab estará listo. No hace falta crear bases de datos ni proyectos — Memgraph no tiene esquema y acepta datos inmediatamente.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador, haz click en "Connect now", y Memgraph Lab estará listo. No hace falta crear bases de datos ni proyectos, porque Memgraph no tiene esquema y acepta datos desde el primer momento.
 
 ---
 
 ## Requisitos previos en Windows: WSL 2 + Docker
 
-En Windows, Memgraph se ejecuta dentro de un contenedor Docker, y Docker Desktop requiere **WSL 2** (Windows Subsystem for Linux). La cadena de dependencias es:
+En Windows, Memgraph se ejecuta dentro de un contenedor Docker, y Docker Desktop requiere WSL 2 (Windows Subsystem for Linux). La cadena de dependencias es:
 
 ```
 WSL 2 → Docker Desktop → Contenedor Memgraph
 ```
 
-### Paso 1: Habilitar WSL 2
+### Paso 1: habilitar WSL 2
 
-Abre **PowerShell como Administrador** y ejecuta:
+Abre PowerShell como Administrador y ejecuta:
 
 ```powershell
 dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
 
-**Reinicia tu PC** después de que ambos comandos se completen.
+Cuando terminen los dos comandos, reinicia el PC.
 
-Tras reiniciar, abre PowerShell como Administrador de nuevo:
+Después del reinicio, abre otra vez PowerShell como Administrador:
 
 ```powershell
 wsl --update
@@ -87,16 +89,16 @@ wsl --set-default-version 2
 wsl --install
 ```
 
-Esto instala Ubuntu por defecto. Se te pedirá crear un nombre de usuario y contraseña Unix.
+Se instala Ubuntu por defecto, y te pedirá crear un nombre de usuario y una contraseña Unix.
 
-### Paso 2: Instalar Docker Desktop
+### Paso 2: instalar Docker Desktop
 
 1. Descarga Docker Desktop desde [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
-2. Ejecuta el instalador — asegúrate de que **"Use WSL 2 instead of Hyper-V"** está seleccionado
-3. Reinicia tu PC si se te solicita
-4. Abre Docker Desktop — confirma que "Engine running" aparece en verde en la parte inferior izquierda
+2. Ejecuta el instalador y comprueba que "Use WSL 2 instead of Hyper-V" está seleccionado
+3. Reinicia el PC si te lo pide
+4. Abre Docker Desktop y confirma que "Engine running" aparece en verde en la parte inferior izquierda
 
-### Paso 3: Instalar y ejecutar Memgraph
+### Paso 3: instalar y ejecutar Memgraph
 
 Con Docker Desktop corriendo, abre PowerShell y ejecuta:
 
@@ -104,14 +106,14 @@ Con Docker Desktop corriendo, abre PowerShell y ejecuta:
 iwr https://windows.memgraph.com | iex
 ```
 
-Esto descarga un `docker-compose.yml` e inicia dos contenedores: la base de datos Memgraph (`memgraph/memgraph-mage`) y la interfaz web (`memgraph/lab`).
+El comando descarga un `docker-compose.yml` y arranca dos contenedores: la base de datos Memgraph (`memgraph/memgraph-mage`) y la interfaz web (`memgraph/lab`).
 
-Abre [http://localhost:3000](http://localhost:3000), haz click en **"Connect now"**, y Memgraph Lab estará listo.
+Abre [http://localhost:3000](http://localhost:3000), haz click en "Connect now", y Memgraph Lab estará listo.
 
 <details>
 <summary><strong>Solución de problemas WSL / Docker</strong></summary>
 
-**Servicio WSL no encontrado** (`ERROR_SERVICE_DOES_NOT_EXIST` al ejecutar `wsl --status`): asegúrate de que las features de Windows del Paso 1 están habilitadas y de que has reiniciado tu PC. Si el error persiste, registra el servicio manualmente:
+Si no se encuentra el servicio WSL (`ERROR_SERVICE_DOES_NOT_EXIST` al ejecutar `wsl --status`), comprueba que las features de Windows del Paso 1 están habilitadas y que has reiniciado el PC. Si el error sigue, registra el servicio a mano:
 
 ```powershell
 sc.exe create WslService binPath= 'C:\Program Files\WSL\wslservice.exe' start= auto
@@ -119,14 +121,14 @@ sc.exe start WslService
 wsl --install
 ```
 
-**wsl --update falla** ("The older version cannot be removed"): una instalación previa de WSL dejó una entrada corrupta. Elimínala primero y luego reinstala:
+Si lo que falla es wsl --update ("The older version cannot be removed"), una instalación previa de WSL dejó una entrada corrupta. Elimínala primero y luego reinstala:
 
 ```powershell
 winget uninstall "Windows Subsystem for Linux"
 wsl --install
 ```
 
-**Verificar que todo funciona:**
+Para verificar que todo funciona:
 
 ```powershell
 wsl --status              # WSL funciona
@@ -147,17 +149,17 @@ El comando para cargar la timeline en Memgraph es `load-memgraph` (no `load-neo4
 masstin -a load-memgraph -f timeline.csv --database localhost:7687
 ```
 
-Por defecto, Memgraph no tiene autenticación habilitada. Si has configurado credenciales en tu instancia, usa los parámetros correspondientes. Pero para un despliegue rápido de análisis, la configuración por defecto es todo lo que necesitas.
+Por defecto, Memgraph no tiene la autenticación habilitada. Si has configurado credenciales en tu instancia, usa los parámetros correspondientes; para un despliegue rápido de análisis vale la configuración por defecto.
 
-Masstin preserva los valores originales de la evidencia. Los nombres de nodos se guardan tal cual, solo pasados a mayúsculas; los puntos y los guiones no se tocan. Solo los tipos de relación (cuentas de usuario) se normalizan a identificadores Cypher válidos (mayúsculas, guiones bajos, eliminar `@dominio`, sustituir cualquier carácter no alfanumérico — incluyendo el `$` final de las cuentas de máquina). Consulta el [artículo de Neo4j](/es/tools/neo4j-cypher-visualization/) para más detalles.
+Masstin conserva los valores originales de la evidencia. Los nombres de nodos se guardan tal cual, solo pasados a mayúsculas; los puntos y los guiones no se tocan. Lo único que se normaliza son los tipos de relación (las cuentas de usuario), que tienen que ser identificadores Cypher válidos: mayúsculas, guiones bajos, se elimina `@dominio` y se sustituye cualquier carácter no alfanumérico, incluido el `$` final de las cuentas de máquina. El [artículo de Neo4j](/es/tools/neo4j-cypher-visualization/) lo explica con más detalle.
 
 ### Dos modos de carga: agrupado vs sin agrupar
 
-El cargador tiene dos modos que responden a preguntas distintas:
+El cargador tiene dos modos, y cada uno sirve para una cosa distinta.
 
-**Agrupado (por defecto)** produce una arista por cada combinación única `(destino, usuario, logon_type)`, con una propiedad `count` que indica cuántos eventos se colapsaron y `time` con la fecha del primer evento. Es la **foto global** — quién habla con quién, con qué frecuencia y mediante qué tipo de logon. Ideal para entender la topología de la red, mapear fronteras de confianza y presentar hallazgos.
+**Agrupado (por defecto)** produce una arista por cada combinación única `(destino, usuario, logon_type)`, con una propiedad `count` que indica cuántos eventos se colapsaron y `time` con la fecha del primer evento. Da la foto global: quién habla con quién, con qué frecuencia y con qué tipo de logon. Es el que conviene para entender la topología de la red, mapear fronteras de confianza y presentar hallazgos.
 
-**Sin agrupar (`--ungrouped`)** produce una arista por cada fila del CSV, preservando el timestamp real de cada evento. Es el modo para **hunting de caminos temporales** — encontrar rutas de atacante cronológicamente coherentes donde cada salto ocurrió después del anterior. Siempre acotarlo con `--start-time` / `--end-time`; cargar un timeline completo de 250k filas sin agrupar generará un grafo inutilizable.
+**Sin agrupar (`--ungrouped`)** produce una arista por cada fila del CSV y conserva el timestamp real de cada evento. Es el modo para el hunting de caminos temporales, que consiste en encontrar rutas de atacante cronológicamente coherentes, en las que cada salto ocurrió después del anterior. Acótalo siempre con `--start-time` / `--end-time`: un timeline completo de 250k filas cargado sin agrupar da un grafo inutilizable.
 
 | Modo | Caso de uso | Aristas |
 |------|-------------|---------|
@@ -183,7 +185,7 @@ masstin -a load-memgraph -f timeline.csv --database localhost:7687 \
 
 ### Unificación de IP y nombre de host
 
-Un mismo equipo físico aparece con frecuencia en distintos eventos, unas veces como IP y otras como hostname. Ambos cargadores construyen internamente un mapa de frecuencias y los resuelven a un único nodo del grafo de forma automática. Los eventos `4778` (Sesión Reconectada) y `4779` (Sesión Desconectada) reciben un **peso x1000** en ese mapa porque Windows siempre rellena de forma fiable tanto el nombre de la estación como la IP en esos eventos — así que un solo 4778/4779 pesa más que cientos de eventos normales que pudieran contradecirlo. Las IPs externas de atacantes que no tienen sesión asociada simplemente se quedan como nodos IP.
+Un mismo equipo físico aparece con frecuencia en distintos eventos unas veces como IP y otras como hostname. Los dos cargadores construyen por dentro un mapa de frecuencias y resuelven ambos a un único nodo del grafo sin que tengas que pedirlo. Los eventos `4778` (Sesión Reconectada) y `4779` (Sesión Desconectada) reciben en ese mapa un peso x1000, porque en ellos Windows rellena siempre de forma fiable tanto el nombre de la estación como la IP. Un solo 4778/4779 pesa así más que cientos de eventos normales que pudieran contradecirlo. Las IPs externas de atacantes que no tienen sesión asociada se quedan como nodos IP.
 
 Si después de cargar todavía ves duplicados, mira la acción `merge-memgraph-nodes` al final de este artículo.
 
@@ -191,7 +193,7 @@ Si después de cargar todavía ves duplicados, mira la acción `merge-memgraph-n
 
 ## Diferencias con Neo4j
 
-Aunque Memgraph es compatible con openCypher, hay algunas diferencias que debes conocer:
+Memgraph es compatible con openCypher, pero hay algunas diferencias que conviene conocer.
 
 ### Timestamps
 
@@ -205,9 +207,9 @@ WHERE datetime(r.time) >= datetime("2026-03-12T00:00:00.000000000Z")
 WHERE localDateTime(r.time) >= localDateTime("2026-03-12T00:00:00")
 ```
 
-### Camino más corto (Shortest Path)
+### Camino más corto (shortest path)
 
-La sintaxis cambia. En lugar de `shortestPath()`, Memgraph usa la notación BFS en la relación:
+Aquí cambia la sintaxis: en lugar de `shortestPath()`, Memgraph usa la notación BFS en la relación.
 
 ```cypher
 // Neo4j
@@ -221,13 +223,13 @@ RETURN path
 
 ### Persistencia
 
-Este es el punto más importante: **Memgraph es en memoria**. Si reinicias el contenedor Docker, los datos se pierden. Para un análisis puntual durante un incidente esto no es problema — cargas, analizas, y listo. Si necesitas persistencia, puedes configurar snapshots en Memgraph, pero para la mayoría de casos en DFIR no es necesario.
+De las tres, esta es la diferencia que más importa. **Memgraph trabaja en memoria: si reinicias el contenedor Docker, los datos se pierden.** Para un análisis puntual durante un incidente no es un problema, porque cargas, analizas y terminas. Si necesitas persistencia puedes configurar snapshots en Memgraph, aunque en la mayoría de casos de DFIR no hace falta.
 
 ---
 
 ## Queries Cypher
 
-Las queries son prácticamente las mismas que en Neo4j, cambiando `datetime()` por `localDateTime()`. Aquí las más útiles:
+Las queries son prácticamente las mismas que en Neo4j, cambiando `datetime()` por `localDateTime()`. Estas son las que más se usan.
 
 ### Ver todo el movimiento lateral
 
@@ -262,7 +264,7 @@ ORDER BY localDateTime(r.time)
 
 ### Camino temporal entre dos hosts
 
-La query de camino temporal funciona igual — la lógica de `ALL()` + `range()` es compatible:
+La query de camino temporal funciona igual, porque la lógica de `ALL()` + `range()` es compatible:
 
 ```cypher
 MATCH path = (start:host {name:'10.99.88.77'})-[*]->(end:host {name:'SRV-BACKUP'})
@@ -281,24 +283,24 @@ Para el catálogo completo de queries (filtrado por tipo de logon, cuentas de se
 
 ## Estilo del grafo
 
-Por defecto, Memgraph Lab muestra todo el texto en el mismo color, lo que dificulta distinguir los nombres de máquinas (nodos) de los nombres de usuario (relaciones). El repositorio de masstin incluye un estilo GSS personalizado en [`memgraph-resources/style.gss`](https://github.com/jupyterj0nes/masstin/blob/main/memgraph-resources/style.gss) que soluciona esto:
+Por defecto, Memgraph Lab muestra todo el texto en el mismo color, y cuesta distinguir los nombres de máquinas (nodos) de los nombres de usuario (relaciones). El repositorio de masstin incluye un estilo GSS propio en [`memgraph-resources/style.gss`](https://github.com/jupyterj0nes/masstin/blob/main/memgraph-resources/style.gss) que lo arregla:
 
-- **Etiquetas de nodos** (nombres de máquinas): negro, fuente más grande
-- **Etiquetas de relaciones** (nombres de usuario): azul, fuente más pequeña
+- Las etiquetas de nodos (nombres de máquinas) van en negro y con fuente más grande
+- Las etiquetas de relaciones (nombres de usuario) van en azul y con fuente más pequeña
 
 Para aplicarlo:
 
-1. Abre la pestaña **Graph Style editor** en Memgraph Lab (junto al Cypher editor)
+1. Abre la pestaña Graph Style editor en Memgraph Lab (junto al Cypher editor)
 2. Selecciona todo el contenido existente (Ctrl+A)
 3. Pega el contenido de [`style.gss`](https://github.com/jupyterj0nes/masstin/blob/main/memgraph-resources/style.gss)
-4. Haz click en **Apply**
+4. Haz click en Apply
 
-Para guardarlo permanentemente y que sea el estilo por defecto en todas las queries futuras:
+Para guardarlo de forma permanente y que sea el estilo por defecto en todas las queries futuras:
 
-1. Haz click en **Save style**
+1. Haz click en Save style
 2. Introduce el nombre `masstin`
-3. Selecciona **Save locally**
-4. Activa **Default Graph Style** — esto aplicará el estilo automáticamente a todos los nuevos resultados de queries
+3. Selecciona Save locally
+4. Activa Default Graph Style, que aplica el estilo a todos los resultados nuevos de queries sin que hagas nada más
 
 ![Guardar estilo como defecto](/assets/images/memgraph_save_style.png){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}
 
@@ -308,19 +310,19 @@ Para guardarlo permanentemente y que sea el estilo por defecto en todas las quer
 
 | | Memgraph | Neo4j |
 |---|----------|-------|
-| **Velocidad** | Más rápido (en memoria) | Más lento (disco) |
-| **Recursos** | Ligero, sin JVM | Requiere JVM, más RAM |
-| **Despliegue** | Un comando Docker | Más configuración |
-| **Persistencia** | Volátil por defecto | Persistente |
-| **Licencia** | Open source | Community / Enterprise |
+| Velocidad | Más rápido (en memoria) | Más lento (disco) |
+| Recursos | Ligero, sin JVM | Requiere JVM, más RAM |
+| Despliegue | Un comando Docker | Más configuración |
+| Persistencia | Volátil por defecto | Persistente |
+| Licencia | Open source | Community / Enterprise |
 
-Para análisis rápido durante un incidente, Memgraph es la opción más práctica. Si necesitas un entorno persistente para investigaciones prolongadas, Neo4j puede ser más adecuado.
+Para un análisis rápido durante un incidente, Memgraph es la opción más práctica. Si necesitas un entorno persistente para investigaciones largas, Neo4j puede encajar mejor.
 
 ---
 
-## Post-carga: fusionar dos nodos que son el mismo equipo físico
+## Después de cargar: fusionar dos nodos que son el mismo equipo físico
 
-A veces el cargador no logra atar un nodo en forma de IP con su gemelo en forma de hostname — normalmente porque el dataset no contenía eventos `4778` o `4779` de Security que actúen como evidencia autoritativa. masstin incluye una acción `merge-memgraph-nodes` que fusiona ambos nodos en uno, transfiriendo cada relación del nodo viejo al nuevo, preservando el tipo de relación y sus propiedades, y borrando después el nodo huérfano. **No requiere el módulo MAGE.**
+A veces el cargador no consigue atar un nodo en forma de IP con su gemelo en forma de hostname. Suele pasar cuando el dataset no traía eventos `4778` o `4779` de Security que sirvan de evidencia autoritativa. Masstin incluye una acción `merge-memgraph-nodes` que fusiona los dos nodos en uno: pasa cada relación del nodo viejo al nuevo, conservando el tipo de relación y sus propiedades, y después borra el nodo huérfano. No requiere el módulo MAGE.
 
 ```bash
 masstin -a merge-memgraph-nodes \
@@ -330,7 +332,7 @@ masstin -a merge-memgraph-nodes \
 
 Con ese comando basta. Lo que sigue explica cómo hacer lo mismo a mano, y solo te hace falta si quieres escribir el Cypher tú: puedes saltártelo.
 
-Internamente, masstin descubre los tipos de relación que tocan al nodo viejo y ejecuta una query de transferencia por cada tipo — porque Cypher vanilla **no permite tipos de relación dinámicos** en `CREATE`, y masstin produce un tipo por cada `target_user_name`. Si prefieres ejecutar el Cypher a mano para un tipo concreto `:RELTYPE`, el patrón es:
+Por dentro, masstin averigua qué tipos de relación tocan al nodo viejo y ejecuta una query de transferencia por cada tipo. Lo hace así porque Cypher vanilla no permite tipos de relación dinámicos en `CREATE`, y masstin produce un tipo por cada `target_user_name`. Si prefieres ejecutar el Cypher a mano para un tipo concreto `:RELTYPE`, el patrón es:
 
 ```cypher
 // Aristas SALIENTES de un tipo concreto
@@ -357,8 +359,8 @@ Si tienes el módulo `merge` de MAGE instalado, `CALL merge.nodes([new, old]) YI
 
 ---
 
-## Referencia
+## Más sobre esto
 
-- [masstin — Movimiento lateral en Rust](/es/tools/masstin-lateral-movement-rust/)
+- [masstin: movimiento lateral en Rust](/es/tools/masstin-lateral-movement-rust/)
 - [Neo4j y Cypher: Visualización con masstin](/es/tools/neo4j-cypher-visualization/)
 - [Memgraph Documentation](https://memgraph.com/docs)

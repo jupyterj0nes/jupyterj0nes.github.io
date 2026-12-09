@@ -8,7 +8,7 @@ order: 60
 lang: es
 ref: tool-masstin-ual
 tags: [masstin, ual, user-access-logging, forensics, dfir, movimiento-lateral, ese, herramientas]
-description: "Como masstin parsea las bases de datos UAL (User Access Logging) de Windows Server para recuperar 3 anos de historial de acceso — incluso cuando los event logs han sido borrados."
+description: "Cómo parsea masstin las bases de datos UAL (User Access Logging) de Windows Server para recuperar 3 años de historial de acceso, incluso cuando los event logs han sido borrados."
 comments: true
 ---
 
@@ -18,21 +18,19 @@ comments: true
 
 <p class="video-cap">Las filas que salen del UAL del servidor del laboratorio: quién accedió al servidor de ficheros, desde qué dirección y cuántas veces. No vienen de ningún log de eventos.</p>
 
-Recoges evidencia forense de un Domain Controller. El log de seguridad ha estado rotando cada pocas horas en este servidor ocupado — o peor, el atacante lo borró. Necesitas saber quién accedió a este servidor, desde qué IP y cuándo. Los event logs no te lo pueden decir.
+Recoges la evidencia forense de un Domain Controller. Es un servidor con mucha carga y el log de seguridad ha estado rotando cada pocas horas, o peor, el atacante lo ha borrado. Necesitas saber quién accedió a ese servidor, desde qué IP y cuándo, y los event logs ya no te lo pueden decir. Esa información sigue estando en **User Access Logging (UAL)**.
 
-**User Access Logging (UAL)** si puede.
+## Qué es UAL
 
-## ¿Qué es UAL?
+User Access Logging es una funcionalidad de Windows Server (2012, 2012 R2, 2016, 2019, 2022) que va registrando en silencio cada acceso de cliente, por rol y por servicio. Guarda:
 
-User Access Logging es una funcionalidad de Windows Server (2012, 2012 R2, 2016, 2019, 2022) que **registra silenciosamente cada acceso de cliente** por rol y servicio. Almacena:
+- El usuario (dominio\usuario)
+- La dirección IP de origen
+- Los timestamps del primer y del último acceso
+- El número de accesos
+- El rol del servidor al que se accedió (File Server/SMB, Remote Access/RDP, DHCP, AD DS, Web Server, etc.)
 
-- **Usuario** (dominio\usuario)
-- **Dirección IP origen**
-- **Timestamps** de primer y último acceso
-- **Número de accesos**
-- **Rol del servidor** al que se accedió (File Server/SMB, Remote Access/RDP, DHCP, AD DS, Web Server, etc.)
-
-La ventaja crítica: **UAL retiene datos hasta 3 años** y se almacena en bases de datos ESE separadas de los event logs. Los atacantes que borran event logs raramente conocen UAL.
+Su ventaja frente a los event logs es que retiene los datos hasta 3 años y que se guarda aparte, en bases de datos ESE. Los atacantes que borran los event logs rara vez conocen UAL.
 
 ### Dónde se encuentra
 
@@ -45,19 +43,19 @@ C:\Windows\System32\LogFiles\Sum\
 └── SystemIdentity.mdb       # Metadatos del servidor + mapeo de roles
 ```
 
-El formato es **ESE (Extensible Storage Engine)** — el mismo motor de base de datos que usa Active Directory y Exchange.
+El formato es **ESE (Extensible Storage Engine)**, el mismo motor de base de datos que usan Active Directory y Exchange.
 
 ---
 
 ## Cómo parsea masstin UAL
 
-Masstin usa [libesedb](https://github.com/libyal/libesedb) (la biblioteca forense ESE de Joachim Metz, mismo autor que libvshadow) para leer bases de datos UAL directamente — incluyendo **bases de datos dirty** que estaban en uso cuando se capturó la imagen. Sin reparación, sin esentutl.
+Masstin usa [libesedb](https://github.com/libyal/libesedb) (la biblioteca forense ESE de Joachim Metz, el mismo autor de libvshadow) para leer las bases de datos UAL directamente. Eso incluye las bases de datos *dirty*, las que estaban en uso cuando se capturó la imagen: no hay que repararlas ni pasarles esentutl.
 
 ### Qué extrae masstin
 
 Cada registro UAL guarda dos fechas, la del primer acceso y la del más reciente, y masstin escribe una fila para cada una. Por eso `time_created` sale dos veces en la tabla.
 
-De la tabla **CLIENTS** en cada fichero `.mdb`:
+De la tabla CLIENTS de cada fichero `.mdb` saca estos campos:
 
 | Campo UAL | Columna masstin | Descripción |
 |-----------|----------------|-------------|
@@ -69,7 +67,7 @@ De la tabla **CLIENTS** en cada fichero `.mdb`:
 | Hostname servidor | `dst_computer` | De `SystemIdentity.mdb` → tabla `SYSTEM_IDENTITY` |
 | `TotalAccesses` | `detail` | Incluido como número de accesos |
 
-Cada registro UAL produce **dos entradas en la timeline**: una para el primer acceso (`InsertDate`) y otra para el más reciente (`LastAccess`). Esto da dos puntos de anclaje en la línea temporal.
+Esas dos entradas por registro, la del primer acceso (`InsertDate`) y la del más reciente (`LastAccess`), te dan dos puntos de anclaje en la línea temporal.
 
 ### Mapeo de rol a protocolo
 
@@ -79,7 +77,7 @@ Cada registro UAL produce **dos entradas en la timeline**: una para el primer ac
 | Remote Access | `RDP` | Conexiones Remote Desktop |
 | Web Server | `HTTP` | Acceso al servidor web IIS |
 | FTP Server | `HTTP` | Conexiones FTP. masstin las agrupa con las web bajo `HTTP`; el rol exacto queda en la columna `detail` |
-| Active Directory Domain Services | `LDAP` | Autenticacion y consultas AD |
+| Active Directory Domain Services | `LDAP` | Autenticación y consultas AD |
 | Active Directory Certificate Services | `CERT` | Solicitud de certificados |
 | DHCP Server | `DHCP` | Solicitudes de lease DHCP |
 | DNS Server | `DNS` | Consultas DNS |
@@ -92,7 +90,7 @@ Cada registro UAL produce **dos entradas en la timeline**: una para el primer ac
 
 ### Detección automática
 
-Cuando masstin escanea un árbol de directorios (con `-d`), busca automáticamente bases de datos UAL en `Windows\System32\LogFiles\Sum\` y en cualquier subdirectorio que contenga ficheros `.mdb`:
+Cuando masstin recorre un árbol de directorios (con `-d`), busca por su cuenta las bases de datos UAL en `Windows\System32\LogFiles\Sum\` y en cualquier subdirectorio que contenga ficheros `.mdb`:
 
 ```bash
 # Apunta a la raiz de la evidencia — masstin encuentra EVTX + UAL automaticamente
@@ -110,17 +108,17 @@ También puedes pasar ficheros `.mdb` individuales con `-f`:
 masstin -a parse -f Current.mdb -f SystemIdentity.mdb -o timeline.csv
 ```
 
-> **Consejo:** Incluye siempre `SystemIdentity.mdb` cuando uses `-f` — contiene los mapeos de nombres de rol y el hostname del servidor.
+> Cuando uses `-f`, incluye siempre `SystemIdentity.mdb`: contiene los mapeos de nombres de rol y el hostname del servidor.
 
-### Desde imagenes forenses
+### Desde imágenes forenses
 
-Cuando `parse` lee una imagen de disco, las bases de datos UAL se extraen del filesystem NTFS automáticamente junto con los ficheros EVTX:
+Cuando `parse` lee una imagen de disco, saca las bases de datos UAL del filesystem NTFS junto con los ficheros EVTX, sin que tengas que pedírselo:
 
 ```bash
 masstin -a parse -f DC01.e01 -o timeline.csv
 ```
 
-Esto extrae EVTX + UAL del volumen live y de todos los snapshots VSS.
+Ese comando extrae los EVTX y el UAL del volumen live y de todos los snapshots VSS.
 
 ### Desde volúmenes montados
 
@@ -134,21 +132,21 @@ masstin -a parse -d D: -o timeline.csv
 
 ### Cuando los event logs no están
 
-UAL es tu respaldo cuando Security.evtx ha rotado o ha sido borrado. Si el atacante usó PsExec, montó shares de ficheros o accedió a servicios vía SMB, el rol **File Server** lo habrá registrado — con la IP origen, usuario y timestamps de los últimos años.
+UAL es el respaldo cuando Security.evtx ha rotado o lo han borrado. Si el atacante usó PsExec, montó shares de ficheros o accedió a servicios por SMB, el rol File Server lo habrá registrado, con la IP de origen, el usuario y timestamps de los últimos años.
 
 ### Análisis de frecuencia
 
-UAL registra el **número total de accesos** para cada combinación usuario/IP/rol por año. Un usuario con `TotalAccesses: 2` en un Domain Controller donde los administradores típicamente muestran miles de accesos es sospechoso. Combinado con timestamps alrededor del marco temporal del incidente, es evidencia sólida de movimiento lateral.
+UAL registra el número total de accesos de cada combinación de usuario, IP y rol, por año. Un usuario con `TotalAccesses: 2` en un Domain Controller donde los administradores suelen tener miles de accesos es sospechoso. Si además los timestamps caen en torno a las fechas del incidente, es evidencia sólida de movimiento lateral.
 
 En el CSV ese número va en la columna `detail`, junto al rol. Dos accesos al rol File Server se leen así: `UAL: File Server (2x)`.
 
 ### Correlación con otros artefactos
 
-Las entradas UAL en la timeline de masstin se sitúan junto a eventos EVTX, logs Linux y datos EDR. Cuando ves una entrada UAL `SMB` desde una IP que también aparece en Security.evtx 4624 Type 3, tienes corroboración. Cuando el EVTX no está pero el registro UAL permanece, sigues teniendo la evidencia del acceso.
+En la timeline de masstin las entradas UAL quedan junto a los eventos EVTX, los logs de Linux y los datos de EDR. Si ves una entrada UAL `SMB` desde una IP que también aparece en un 4624 Type 3 de Security.evtx, tienes corroboración. Y si el EVTX ya no está pero el registro UAL sigue ahí, conservas la evidencia del acceso.
 
-### Rastreando hacia atras hasta el paciente cero
+### Rastrear hacia atrás hasta el paciente cero
 
-Si conoces un usuario comprometido, busca la timeline UAL en todos los servidores. Las direcciones IP origen revelan qué máquinas usó el atacante como trampolines. Sigue las IPs hacia atrás en la timeline para encontrar el host inicial.
+Si conoces un usuario comprometido, búscalo en la timeline UAL de todos los servidores. Las direcciones IP de origen dicen qué máquinas usó el atacante como trampolín, y siguiéndolas hacia atrás en la timeline llegas al host inicial.
 
 ---
 
@@ -158,34 +156,34 @@ Esta sección explica cómo trabaja masstin por dentro. Para usar UAL en una inv
 
 ### Manejo de bases de datos ESE
 
-Masstin usa `libesedb` (vía bindings FFI en Rust) para leer bases de datos ESE. Es la misma biblioteca C usada por herramientas forenses como `esedbexport` y mantenida por Joachim Metz (autor de libvshadow, libewf y muchas otras bibliotecas forenses).
+Masstin usa `libesedb` (a través de bindings FFI en Rust) para leer las bases de datos ESE. Es la misma biblioteca en C que usan herramientas forenses como `esedbexport`, y la mantiene Joachim Metz (autor de libvshadow, libewf y muchas otras bibliotecas forenses).
 
-**Bases de datos dirty**: Las bases de datos ESE capturadas de sistemas en ejecución típicamente están en estado "dirty shutdown". A diferencia de herramientas que requieren `esentutl.exe /p` para repararlas primero, libesedb lee bases de datos dirty nativamente como biblioteca forense. Sin paso de reparación.
+Las bases de datos ESE capturadas de un sistema en ejecución suelen estar en estado "dirty shutdown". A diferencia de las herramientas que exigen repararlas antes con `esentutl.exe /p`, libesedb es una biblioteca forense y lee las bases de datos dirty tal cual, sin paso de reparación.
 
 ### Deduplicación
 
-Cuando múltiples ficheros `.mdb` contienen el mismo registro (ej. `Current.mdb` y el snapshot anual `{GUID}.mdb`), la deduplicación de Polars en masstin elimina los duplicados automáticamente — igual que hace con eventos EVTX del volumen live y snapshots VSS.
+Cuando varios ficheros `.mdb` contienen el mismo registro (por ejemplo `Current.mdb` y el snapshot anual `{GUID}.mdb`), la deduplicación que masstin hace con Polars elimina los duplicados, igual que con los eventos EVTX del volumen live y de los snapshots VSS.
 
 ### Formato de timestamps
 
-UAL almacena timestamps como valores Windows FILETIME (64 bits, intervalos de 100 nanosegundos desde 1601-01-01). Masstin los convierte a formato `YYYY-MM-DD HH:MM:SS` UTC, consistente con todas las demás entradas de la timeline.
+UAL guarda los timestamps como valores FILETIME de Windows (64 bits, intervalos de 100 nanosegundos desde 1601-01-01). Masstin los convierte al formato `YYYY-MM-DD HH:MM:SS` en UTC, el mismo que llevan las demás entradas de la timeline.
 
 ---
 
 ## Comparación con otras herramientas UAL
 
-| Funcionalidad | SumECmd | KStrike | **masstin** |
+| Funcionalidad | SumECmd | KStrike | masstin |
 |---------------|:---:|:---:|:---:|
-| Parsear tabla CLIENTS | Sí | Sí | **Sí** |
-| Parsear SystemIdentity | Sí | Sí | **Sí** |
-| Mapear RoleGuid a nombres | Sí | Sí | **Sí** |
-| Manejar bases de datos dirty | No (necesita esentutl) | No (necesita esentutl) | **Sí (nativo)** |
-| Fusionar con timeline EVTX | No | No | **Sí** |
-| Extraer de imágenes E01 | No | No | **Sí** |
-| Extraer de snapshots VSS | No | No | **Sí** |
-| Extraer de volúmenes montados | No | No | **Sí** |
-| Visualización en grafo | No | No | **Sí** |
-| Multiplataforma | Solo Windows (.NET) | Python | **Windows/Linux/macOS** |
+| Parsear tabla CLIENTS | Sí | Sí | Sí |
+| Parsear SystemIdentity | Sí | Sí | Sí |
+| Mapear RoleGuid a nombres | Sí | Sí | Sí |
+| Manejar bases de datos dirty | No (necesita esentutl) | No (necesita esentutl) | Sí (nativo) |
+| Fusionar con timeline EVTX | No | No | Sí |
+| Extraer de imágenes E01 | No | No | Sí |
+| Extraer de snapshots VSS | No | No | Sí |
+| Extraer de volúmenes montados | No | No | Sí |
+| Visualización en grafo | No | No | Sí |
+| Multiplataforma | Solo Windows (.NET) | Python | Windows/Linux/macOS |
 
 ---
 
