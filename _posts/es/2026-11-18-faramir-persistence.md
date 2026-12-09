@@ -33,7 +33,7 @@ También tiene una ventana. Esto es evidencia soltada encima: cada técnica se e
 
 El resto de este artículo es la línea de comandos. La ventana tiene [su propio recorrido](/es/tools/faramir-window/), paso a paso.
 
-<figure class="diagram"><img src="/assets/images/diagrams/persistence-es.svg" alt="Tres formas de que la máquina ejecute algo sola. Es lo que plantó el laboratorio, y lo que faramir encuentra." loading="lazy"><figcaption>Tres formas de que la máquina ejecute algo sola. Es lo que plantó el laboratorio, y lo que faramir encuentra.</figcaption></figure>
+{% include faramir-atlas.html %}
 
 ## Lo que lee
 
