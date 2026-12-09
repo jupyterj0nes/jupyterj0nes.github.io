@@ -8,20 +8,18 @@ order: 10
 lang: en
 ref: tool-masstin-evtx-carving
 tags: [masstin, carving, evtx, forensics, dfir, unallocated, recovery, tools]
-description: "Masstin's --carve option scans forensic disk images for EVTX chunks in unallocated space, recovering lateral movement events after attackers delete logs. A deep dive into the three tiers of EVTX carving and how masstin hardens itself against upstream parser bugs."
+description: "Masstin's --carve option scans forensic disk images for EVTX chunks in unallocated space, and recovers lateral movement events after attackers delete logs. It explains the three tiers of EVTX carving and how masstin hardens itself against upstream parser bugs."
 comments: true
 image: /assets/images/social/masstin.png
 ---
 
-## The last resort: when even VSS is gone
+## When neither the logs nor VSS are left
 
-The attacker was thorough. They cleared every event log. They deleted the Volume Shadow Copies with `vssadmin delete shadows /all`. They even wiped the UAL databases. Your `Security.evtx` is empty, your VSS stores are gone, and there's nothing left to parse.
+The attacker was thorough. They cleared every event log, deleted the Volume Shadow Copies with `vssadmin delete shadows /all` and even wiped the UAL databases. `Security.evtx` is empty, the VSS stores are gone and there is nothing left in the filesystem to parse.
 
-Or is there?
+There can still be something on the disk. When Windows deletes a file, the data does not disappear: the filesystem only marks that space as "available". The bytes, complete EVTX chunks included, stay on disk until new data overwrites them. Masstin's `--carve` scans the raw disk for those remnants, recovers them, feeds them through the normal parsing pipeline and returns a timeline you cannot tell apart from one built from live logs.
 
-When Windows deletes a file, the data doesn't disappear from disk — the space is simply marked as "available" in the filesystem. The actual bytes — including complete EVTX chunks — remain on disk until they're overwritten by new data. **Masstin's `--carve` scans the raw disk for these remnants and recovers them, feeds them through the normal parsing pipeline, and hands you a timeline indistinguishable from one built from live logs.**
-
-This article is a deep dive into how that works: how EVTX files are laid out, the three theoretical tiers of EVTX carving, what masstin implements today, what we're leaving as future work, and the surprisingly painful real-world hurdles we hit along the way — including three new bugs we found and reported upstream in the `evtx` crate.
+This article explains in detail how that works: how EVTX files are laid out, the three theoretical tiers of EVTX carving, what masstin implements today, what we are leaving as future work and the hurdles we hit along the way, which were more painful than we expected. Among them are three new bugs we found in the `evtx` crate and reported upstream.
 
 If you only want to use it, you do not need to read it all: go straight to [Usage](#usage). And the last table of the article, "When to carve", tells you whether you need it or a plain `parse` is enough.
 
@@ -35,7 +33,7 @@ An EVTX file has a simple, regular layout:
 [File Header - 4 KB] [Chunk 0 - 64 KB] [Chunk 1 - 64 KB] [Chunk 2 - 64 KB] ...
 ```
 
-The **file header** identifies the file (`ElfFile\x00` magic), tracks the chunk count, and stores global metadata. The header is useful for reading an intact file, but crucially it is **not required to parse individual chunks**.
+The **file header** identifies the file (`ElfFile\x00` magic), tracks the chunk count and stores global metadata. It is useful for reading an intact file, but it is not required to parse individual chunks.
 
 Each 64 KB chunk is self-contained and starts with the magic signature `ElfChnk\x00`. A chunk carries:
 
@@ -45,7 +43,7 @@ Each 64 KB chunk is self-contained and starts with the magic signature `ElfChnk\
 
 Two words that come up all through the article. **BinXML** is the binary format EVTX stores each event's XML in. A **template** is the mould of one kind of event: the fixed text, with gaps. Each record stores only the values that go in those gaps, so without its template those values cannot be read as an event.
 
-This self-containment is what makes EVTX carving feasible. **A single chunk recovered from unallocated space can be parsed on its own**, even without the original file header, even without the other chunks, even if the sectors around it have been reused.
+This self-containment is what makes EVTX carving feasible. A single chunk recovered from unallocated space can be parsed on its own, whether or not the original file header and the other chunks survive, and even if the sectors around it have been reused.
 
 Each event record inside a chunk starts with the magic `\x2a\x2a\x00\x00` and follows this layout:
 
@@ -58,49 +56,49 @@ Each event record inside a chunk starts with the magic `\x2a\x2a\x00\x00` and fo
 | 24 | var | BinXML event data |
 | size-4 | 4 | Size copy (validation) |
 
-This matters because three different strategies exist for recovering events, each operating at a different granularity.
+This matters because there are three different strategies for recovering events, and each one works at a different granularity.
 
 ---
 
 ## The three tiers of EVTX carving
 
-Before looking at what masstin does, it's worth understanding the theoretical landscape. EVTX carving is usually described in three tiers, in increasing order of power and complexity.
+EVTX carving is usually described in three tiers, in increasing order of power and complexity. It helps to have them clear before looking at what masstin does.
 
-### Tier 1 — Chunk carving
+### Tier 1: chunk carving
 
-**What it recovers:** complete 64 KB EVTX chunks that survived intact on disk.
+It recovers complete 64 KB EVTX chunks that survived intact on disk.
 
-**How it works:** scan the disk (sequentially or only the unallocated extents) looking for the 8-byte `ElfChnk\x00` magic on a known alignment boundary. When a hit is found, read the full 64 KB, validate it as a parseable chunk, and hand it to a standard EVTX parser.
+To do that the disk is scanned (sequentially, or only the unallocated extents) for the 8-byte `ElfChnk\x00` magic on a known alignment boundary. When a hit is found, the full 64 KB is read, validated as a parseable chunk and handed to a standard EVTX parser.
 
-**Fidelity:** perfect. The recovered chunk contains its own string and template tables, so every record inside parses to full XML with all its substituted values. The events you get are identical to what `wevtutil` would have shown on a live system.
+Fidelity is perfect. The recovered chunk contains its own string and template tables, so every record inside parses to full XML with all its substituted values. The events you get are identical to what `wevtutil` would have shown on a live system.
 
-**What it misses:** any chunk that has been partially overwritten. Even a single damaged byte inside the 64 KB breaks validation, and Tier 1 discards it entirely.
+It misses any chunk that has been partially overwritten. A single damaged byte inside the 64 KB is enough to break validation, and then Tier 1 discards the chunk entirely.
 
-**Cost:** very cheap. A single linear scan of the disk.
+The cost is very low: a single linear scan of the disk.
 
-### Tier 2 — Orphan record scanning
+### Tier 2: orphan record scanning
 
-**What it recovers:** individual event records that survived even when their parent chunk did not.
+It recovers individual event records that survived even when their parent chunk did not.
 
-**How it works:** scan the disk looking for the `\x2a\x2a\x00\x00` record magic. For each hit, validate the header (size field sane, trailing size matches, BinXML preamble byte, timestamp plausible) to filter out coincidental matches. The records that pass validation are "orphans" — real EVTX records floating outside any recoverable chunk.
+The disk is scanned for the `\x2a\x2a\x00\x00` record magic. For each hit the header is validated (size field sane, trailing size matches, BinXML preamble byte, timestamp plausible) to filter out coincidental matches. The records that pass validation are "orphans": real EVTX records floating outside any recoverable chunk.
 
-**Fidelity:** partial. The record header parses and gives you record ID, size, and timestamp. The **body** is BinXML — a compact binary encoding that substitutes values into templates stored in the chunk's template table. Without the parent chunk's template table, you can recover the record header and you can see that an event *existed*, but turning the BinXML body into a readable event (with its Event ID, provider, substituted fields, etc.) requires more work.
+Fidelity is partial. The record header parses and gives you the record ID, the size and the timestamp. The body is BinXML, a compact binary encoding that substitutes values into templates stored in the chunk's template table. Without the parent chunk's template table you can recover the record header and see that an event *existed*, but turning the BinXML body into a readable event (with its Event ID, provider, substituted fields, etc.) requires more work.
 
-**What it provides today:** a count and the metadata you can extract from the header alone. This is enough to say "there were N extra events in unallocated space at these timestamps", which is itself useful evidence for timeline reconstruction.
+What it provides today is a count and the metadata you can extract from the header alone. That is enough to say "there were N extra events in unallocated space at these timestamps", which is useful evidence in its own right for timeline reconstruction.
 
-**Cost:** cheap. Same single linear scan as Tier 1, with one extra magic pattern to match.
+The cost is low: the same linear scan as Tier 1, with one more magic pattern to match.
 
-### Tier 3 — Template matching (the holy grail)
+### Tier 3: template matching
 
-**What it recovers:** full XML from orphan records whose parent chunks are gone forever.
+It recovers full XML from orphan records whose parent chunks are gone forever.
 
-**How it works:** build a corpus of known BinXML templates — either from the chunks that did survive in the same image, from a library of common Windows templates collected from other systems, or from both. For each orphan record, walk its BinXML body, and for every template reference try to match it against templates in the corpus. When a match works, substitute the record's inline values into the template and render the XML just like the normal parser would.
+You have to build a corpus of known BinXML templates, from the chunks that did survive in the same image, from a library of common Windows templates collected from other systems, or from both. Then, for each orphan record, you walk its BinXML body and look up every template reference in the corpus. When there is a match, the record's inline values are substituted into the template and the XML is rendered the way the normal parser would.
 
-**Fidelity:** variable. An orphan record for a Security 4624 logon on a Windows Server 2019 system is very likely to find a matching template in the corpus — those templates are stable across installs. A record for a niche provider or an unusual OS build may not find a match, leaving it partially decoded.
+Fidelity is variable. An orphan record for a Security 4624 logon on a Windows Server 2019 system is very likely to find a matching template in the corpus, because those templates are stable across installs. A record for a niche provider or an unusual OS build may not find a match and stays partially decoded.
 
-**Why it's hard:** BinXML is designed to be parsed *with its template table at hand*, not backwards from a partial record. You have to reimplement enough of the BinXML state machine to walk a record without blowing up on the first unknown token, you have to decide how to handle template hash collisions, and you have to build and maintain the template corpus.
+It is hard because BinXML is designed to be parsed *with its template table at hand*, not backwards from a partial record. You have to reimplement enough of the BinXML state machine to walk a record without blowing up on the first unknown token, you have to decide how to handle template hash collisions, and you have to build and maintain the template corpus.
 
-**Cost:** not in the scan — one extra pass — but in the code and the template database.
+The cost is not in the scan, which is one extra pass, but in the code and the template database.
 
 ---
 
@@ -108,85 +106,85 @@ Before looking at what masstin does, it's worth understanding the theoretical la
 
 | Tier | Status in masstin |
 |------|-------------------|
-| **Tier 1** — chunk carving | **Implemented.** Full 64 KB chunks recovered, grouped by provider, parsed through the normal masstin pipeline into the unified CSV timeline. |
-| **Tier 2** — orphan record detection | **Implemented (detection only).** Orphan records are found, validated, and counted. Header metadata is reported. Full XML reconstruction from the BinXML body is not done. |
-| **Tier 3** — template matching | **Future work.** The design is clear and the corpus could be bootstrapped from Tier 1's output on the same image (use the recovered chunks' template tables to decode the orphan records), but this is not in the current release. |
+| Tier 1, chunk carving | Implemented. Full 64 KB chunks recovered, grouped by provider and parsed through the normal masstin pipeline into the unified CSV timeline. |
+| Tier 2, orphan record detection | Implemented (detection only). Orphan records are found, validated and counted, and their header metadata is reported. Full XML reconstruction from the BinXML body is not done. |
+| Tier 3, template matching | Future work. The design is clear and the corpus could be bootstrapped from Tier 1's output on the same image (use the recovered chunks' template tables to decode the orphan records), but this is not in the current release. |
 
-The rationale for this ordering is simple: **Tier 1 gives you the overwhelming majority of the value for a fraction of the engineering cost.** In practice, on the images we tested, Tier 1 alone recovers tens of thousands of complete events. Tier 2's count is useful as corroborating evidence ("there were N more events than what Tier 1 could recover"). Tier 3 is where you go when you need every last byte, and on a real incident it is rarely the difference between catching the attacker and missing them.
-
----
-
-## Tier 1 in masstin — from signature to timeline
-
-The full pipeline is:
-
-1. **Open the image.** For E01, masstin uses the `ewf` crate to read the logical disk view (decompressed bytes). For VMDK it uses its own reader that handles both `monolithicFlat` and `streamOptimized`. For raw `dd`/`001` it just opens the file.
-2. **Scan in 4 MB blocks.** Each block is read sequentially into memory; no seeks, so spinning disks and network shares stay at read-ahead speed.
-3. **Look for `ElfChnk\x00`.** The 8-byte magic is scanned for on 512-byte alignment inside each block.
-4. **Validate the chunk.** When a signature is found, masstin reads the full 64 KB starting at the match and passes it to the `evtx` crate. A chunk that parses is kept; a chunk that fails is silently discarded.
-5. **Extract the provider name.** Masstin parses the first record and reads its `Provider Name="..."` attribute. This determines which "synthetic EVTX file" the chunk will be written into.
-6. **Group by provider.** All chunks with the same provider go into the same in-memory bucket — e.g., all Security-Auditing chunks together, all TerminalServices-LocalSessionManager chunks together, and so on.
-7. **Build synthetic EVTX files.** For each bucket, masstin writes a file header (`ElfFile\x00` magic, chunk count, CRC32) followed by the concatenated 64 KB chunks. The result is a real, parseable `.evtx` file named after the provider it contains.
-8. **Validate synthetic files.** Each synthetic file is opened in an isolated thread and walked end-to-end to detect crashes/hangs/OOMs before it reaches the main pipeline. More on this below — it turned out to be essential.
-9. **Parse through the normal masstin pipeline.** The validated files are handed to `parse_events_ex` exactly as if they had been extracted from an NTFS filesystem. The same 37 Event IDs, the same classification, the same CSV columns, the same graph loading.
-
-The key consequence: **carved events are indistinguishable from live events in masstin's output.** They show up in the same timeline, in the same columns, ready for `load-memgraph` or `load-neo4j` like any other source.
+There is a reason for this order: Tier 1 gives you the overwhelming majority of the value for a fraction of the engineering cost. On the images we tested, Tier 1 alone recovers tens of thousands of complete events. Tier 2's count is useful as corroborating evidence ("there were N more events than what Tier 1 could recover"). Tier 3 is for when you need every last byte, and on a real incident it is rarely the difference between catching the attacker and missing them.
 
 ---
 
-## Tier 2 in masstin — orphan record scanning
+## Tier 1 in masstin: from signature to timeline
 
-During the same 4 MB block sweep, masstin also scans for `\x2a\x2a\x00\x00` record magic in bytes that are *not* inside a recovered Tier 1 chunk. Each candidate is validated:
+The full pipeline has nine steps:
+
+1. It opens the image. For E01, masstin uses the `ewf` crate to read the logical disk view (decompressed bytes). For VMDK it uses its own reader, which handles both `monolithicFlat` and `streamOptimized`. For raw `dd`/`001` it just opens the file.
+2. It scans in 4 MB blocks. Each block is read sequentially into memory, with no seeks, so spinning disks and network shares stay at read-ahead speed.
+3. It looks for `ElfChnk\x00`, the 8-byte magic, on 512-byte alignment inside each block.
+4. It validates the chunk. When a signature is found, masstin reads the full 64 KB starting at the match and passes it to the `evtx` crate. A chunk that parses is kept, and one that fails is silently discarded.
+5. It extracts the provider name. To do so it parses the first record and reads its `Provider Name="..."` attribute, which decides which "synthetic EVTX file" the chunk will be written into.
+6. It groups by provider. All chunks with the same provider go into the same in-memory bucket: the Security-Auditing chunks together, the TerminalServices-LocalSessionManager chunks together, and so on.
+7. It builds the synthetic EVTX files. For each bucket it writes a file header (`ElfFile\x00` magic, chunk count, CRC32) followed by the concatenated 64 KB chunks. The result is a real, parseable `.evtx` file named after the provider it contains.
+8. It validates the synthetic files. Each one is opened in an isolated thread and walked end to end to detect crashes, hangs and OOMs before it reaches the main pipeline. This step turned out to be necessary, and the reason is explained further down.
+9. It parses them through the normal masstin pipeline. The validated files are handed to `parse_events_ex` exactly as if they had been extracted from an NTFS filesystem, with the same 37 Event IDs, the same classification, the same CSV columns and the same graph loading.
+
+As a consequence, carved events cannot be told apart from live events in masstin's output. They show up in the same timeline and in the same columns, ready for `load-memgraph` or `load-neo4j` like any other source.
+
+---
+
+## Tier 2 in masstin: orphan record scanning
+
+During the same 4 MB block sweep, masstin also scans for the `\x2a\x2a\x00\x00` record magic in bytes that are *not* inside a chunk recovered by Tier 1. Each candidate has to pass four checks:
 
 - Size field is between 28 and 65024 bytes
 - The trailing size copy (at `size-4`) matches the header size
 - The BinXML preamble byte at offset 24 is `0x0F`
 - The timestamp at offset 16 is a FILETIME inside the range 2000–2030
 
-Records that pass all four checks are counted and reported in the final summary. Their header metadata (record ID, timestamp) is available for investigation. Their BinXML body is not yet rendered to XML — that's Tier 3.
+Records that pass all four are counted and reported in the final summary. Their header metadata (record ID, timestamp) is available for investigation. Their BinXML body is not yet rendered to XML, because that is Tier 3.
 
-On the images we tested, Tier 2 typically finds several times more orphan records than Tier 1 finds complete chunks. Most of those are records whose parent chunk has been partially overwritten — the first few kilobytes of the chunk are gone, the string/template tables are lost, but individual records later in the chunk are still intact. Tier 3 is exactly the tool for turning those counts into events.
+On the images we tested, Tier 2 typically finds several times more orphan records than Tier 1 finds complete chunks. Most of those are records whose parent chunk has been partially overwritten: the first few kilobytes of the chunk are gone and the string and template tables are lost, but individual records later in the chunk are still intact. Tier 3 is what it takes to turn those counts into events.
 
 ---
 
-## Tier 3 — future work
+## Tier 3: future work
 
-Template matching is the next milestone for masstin's carving. The plan:
+Template matching is the next milestone for masstin's carving. This is the plan:
 
 1. On the same image, Tier 1 recovers complete chunks. Each surviving chunk contributes its template table to a local corpus.
-2. Augment the corpus with a pre-built library of common Windows templates (Security, SMB, TerminalServices, WinRM, etc.) collected from known clean installs — these templates are stable across Windows versions.
+2. Augment the corpus with a pre-built library of common Windows templates (Security, SMB, TerminalServices, WinRM, etc.) collected from known clean installs, given that these templates are stable across Windows versions.
 3. For each Tier 2 orphan record, walk its BinXML body referring to the corpus. When every template referenced by the record has a match, render the full XML.
 4. Feed the rendered XML back into masstin's normal event classification, so Tier 3 events land in the same timeline as Tier 1.
 
-This is design work, not pure coding — the main questions are how aggressively to match against the corpus (strict hash equality vs. structural matching), how to report partially-decoded records, and how to version the template library. It is not in the current release, but the architecture is compatible with it.
+This is more design work than coding. The main questions are how aggressively to match against the corpus (strict hash equality or structural matching), how to report partially decoded records and how to version the template library. It is not in the current release, but the architecture is compatible with it.
 
 ---
 
-## Surviving a hostile ecosystem: hardening against upstream bugs
+## Hardening against upstream parser bugs
 
 This section is for developers. It tells of the faults we found in the library masstin uses to read EVTX (the `evtx` crate; "upstream" is that library's original project) and how masstin protects itself from them. To use carving you can skip to [Usage](#usage).
 
-Here is the part that surprised us. The `evtx` crate (omerbenamram/evtx, the de-facto Rust EVTX parser) is excellent for parsing well-formed logs from a live Windows system. It was never designed to deal with **arbitrary corrupted 64 KB buffers that claim to be chunks**, which is exactly what carving produces.
+This part surprised us. The `evtx` crate (omerbenamram/evtx, the de-facto Rust EVTX parser) is excellent at parsing well-formed logs from a live Windows system. It was never designed to deal with arbitrary corrupted 64 KB buffers that claim to be chunks, which is exactly what carving produces.
 
-During development, we hit three distinct classes of bugs in the upstream parser, and later a fourth (Bug 4, further down):
+During development we hit three distinct classes of bugs in the upstream parser, and later a fourth (Bug 4, further down):
 
-### Bug 1 — Infinite loop on malformed BinXML
+### Bug 1: infinite loop on malformed BinXML
 
-A carved chunk with a valid-looking `ElfChnk\x00` header and a sane record count would hang the parser indefinitely when we iterated its records. Not a crash, not a panic — just a silent infinite loop. Because it was a loop and not a panic, `std::panic::catch_unwind` was useless against it.
+A carved chunk with a valid-looking `ElfChnk\x00` header and a sane record count would hang the parser indefinitely when we iterated its records. There was no crash and no panic, only a silent infinite loop, and against a loop `std::panic::catch_unwind` is useless.
 
-### Bug 2 — Multi-gigabyte allocation (≈14 GB) on corrupted template
+### Bug 2: multi-gigabyte allocation (≈14 GB) on a corrupted template
 
-A second chunk caused the parser to read a size field from a corrupted BinXML template and attempt to allocate a `Vec` of ~14 GB. On a 64 GB RAM machine this still aborted the whole process with `memory allocation of 14136377380 bytes failed`. Because an allocation abort in Rust is an abort, not a panic, again `catch_unwind` could not recover.
+A second chunk caused the parser to read a size field from a corrupted BinXML template and attempt to allocate a `Vec` of ~14 GB. On a 64 GB RAM machine this still aborted the whole process with `memory allocation of 14136377380 bytes failed`. A failed allocation in Rust is an abort and not a panic, so `catch_unwind` could not recover from this one either.
 
-### Bug 3 — Second unbounded allocation (≈2.3 GB)
+### Bug 3: second unbounded allocation (≈2.3 GB)
 
-A different chunk, different provider, same failure mode — a 2.3 GB allocation attempt that aborted the process.
+Another chunk, from another provider, failed the same way: a 2.3 GB allocation attempt that aborted the process.
 
-All three bugs were **reproducible**, **triggered by real data recovered from unallocated space**, and **would have made Tier 1 carving unusable in practice**. We filed them upstream with minimal repros and attached the offending chunks ([issues #290, #291, #292](https://github.com/omerbenamram/evtx/issues/290)). These were closed as presumed-fixed in evtx 0.11.2 and the pathological Desktop image that previously aborted the whole process does now carve cleanly to 35,477 events with zero rejections on a stable build — but the fix did not cover every BinXML allocation path.
+All three bugs were reproducible, were triggered by real data recovered from unallocated space and would have made Tier 1 carving unusable in practice. We filed them upstream with minimal repros and attached the offending chunks ([issues #290, #291, #292](https://github.com/omerbenamram/evtx/issues/290)). They were closed as presumed-fixed in evtx 0.11.2, and the pathological Desktop image that previously aborted the whole process now carves cleanly, with 35,477 events and zero rejections on a stable build. Even so, the fix did not cover every BinXML allocation path.
 
-### Bug 4 — The one 0.11.2 didn't catch: a ~16 GB allocation inside `read_template_values_cursor`
+### Bug 4: a ~16 GB allocation inside `read_template_values_cursor` that 0.11.2 does not cover
 
-While testing masstin against a freshly wiped `ws01-wipe-novss.raw` (50 GB Windows workstation imaged after an attacker's cleanup), the carver produced 108 synthetic EVTX files — and on one of them the whole process died:
+While testing masstin against a freshly wiped `ws01-wipe-novss.raw` (a 50 GB Windows workstation imaged after an attacker's cleanup), the carver produced 108 synthetic EVTX files, and on one of them the whole process died:
 
 ```
 memory allocation of 17179868328 bytes failed
@@ -201,21 +199,21 @@ stack backtrace:
  13: rayon::iter::...
 ```
 
-17,179,868,328 bytes is ~16 GiB, the signature of a `u32` read from the stream used as a capacity without an upper bound. Same family as bugs 2 and 3, different code path: the chunk header and record sizes are valid, but inside a BinXML template the count of values is garbage. evtx 0.11.2 bounds the top-level loops and record sizes, but not this particular `Vec::with_capacity` inside `read_template_values_cursor`.
+17,179,868,328 bytes is ~16 GiB, the signature of a `u32` read from the stream and used as a capacity without an upper bound. It belongs to the same family as bugs 2 and 3 but takes a different code path: the chunk header and record sizes are valid, and what is garbage is the count of values inside a BinXML template. evtx 0.11.2 bounds the top-level loops and record sizes, but not this particular `Vec::with_capacity` inside `read_template_values_cursor`.
 
-The harder problem: this is an **`alloc_error`, not a panic**. The Rust allocator calls `abort()` directly (Windows status `0xC0000409`). `std::panic::catch_unwind` does not intercept it, thread isolation does not help (the abort kills the whole process), and rayon amplifies it because the crate parallelises chunk decoding — the abort can come from a worker pool thread the parent never sees.
+The harder problem is that this is an `alloc_error` and not a panic. The Rust allocator calls `abort()` directly (Windows status `0xC0000409`). `std::panic::catch_unwind` does not intercept it and thread isolation does not help, because the abort kills the whole process. On top of that rayon amplifies it: the crate parallelises chunk decoding, so the abort can come from a worker pool thread the parent never sees.
 
 ### How masstin defends itself
 
-On top of the upstream fix, the defense ladder keeps two layers that handle the `alloc_error` class of failures specifically:
+On top of the upstream fix, the defense ladder keeps two layers meant for the `alloc_error` class of failures:
 
-1. **Subprocess isolation for phase-2 validation.** Every synthetic EVTX is validated in a **dedicated child process**, spawned by masstin itself via `MASSTIN_VALIDATE_EVTX=<path>` on the same binary. The child opens the file, iterates every record, and exits 0 on success. If the child aborts by OOM, the parent observes a non-zero exit code, rejects the file, and carries on with the remaining synthetics. This is the only strategy that survives `abort()` — no amount of in-process guard rails can.
-2. **`catch_unwind` inside the child** for any ordinary panic path in malformed BinXML, plus a 60-second poll deadline on the parent side so hangs are killed cleanly.
-3. **Thread isolation for chunk-scan peeks.** When extracting the provider name during the initial scan, `peek_chunk_provider` runs in a dedicated worker thread with a 3-second `recv_timeout`. If it hangs, masstin prints `[evtx hang] chunk at 0xOFFSET — skipping corrupt BinXML`, abandons the worker with `std::mem::forget`, and continues scanning.
-4. **`--skip-offsets` escape hatch.** For pathological images where even the thread isolation isn't enough (a read inside the E01 decompressor that doesn't return), the analyst can pass `--skip-offsets 0x6478b6000,0x7a0000000` to tell masstin to skip a 32 MB window around each specified offset on the next run. Offsets of stalled reads are printed with a copy-paste-ready hint.
-5. **Rejected-file preservation in debug mode.** When running with `--debug`, masstin copies every rejected synthetic EVTX to `<output_dir>/masstin_rejected_evtx/` with a prefix indicating the failure mode (`panic_oom__`, `hang__`, `open_fail__`). Useful for post-mortem, upstream bug reports, or just to know exactly what you could not use.
+1. Phase-2 validation is isolated in a subprocess. Every synthetic EVTX is validated in a dedicated child process, which masstin spawns on its own binary via `MASSTIN_VALIDATE_EVTX=<path>`. The child opens the file, iterates every record and exits 0 on success. If it aborts by OOM, the parent sees a non-zero exit code, rejects the file and carries on with the remaining synthetics. This is the only strategy that survives `abort()`, which no in-process guard rail can do.
+2. Inside the child there is a `catch_unwind` for any ordinary panic path in malformed BinXML, and on the parent side a 60-second poll deadline so hangs are killed cleanly.
+3. Chunk-scan peeks are isolated by thread. When the provider name is extracted during the initial scan, `peek_chunk_provider` runs in a dedicated worker thread with a 3-second `recv_timeout`. If it hangs, masstin prints `[evtx hang] chunk at 0xOFFSET — skipping corrupt BinXML`, abandons the worker with `std::mem::forget` and continues scanning.
+4. `--skip-offsets` is left as an escape hatch. For pathological images where even the thread isolation is not enough (a read inside the E01 decompressor that does not return), the analyst can pass `--skip-offsets 0x6478b6000,0x7a0000000` to tell masstin to skip a 32 MB window around each specified offset on the next run. Offsets of stalled reads are printed with a hint ready to copy and paste.
+5. In debug mode the rejected files are kept. When running with `--debug`, masstin copies every rejected synthetic EVTX to `<output_dir>/masstin_rejected_evtx/` with a prefix indicating the failure mode (`panic_oom__`, `hang__`, `open_fail__`). That helps with the post-mortem, with upstream bug reports, or just to know exactly what you could not use.
 
-Verified end-to-end on the `ws01-wipe-novss.raw` case above: **one** synthetic EVTX (`Security.evtx` rebuilt from 108 carved chunks) aborted the validator child with `0xC0000409`, got quarantined as `panic_oom__Security.evtx`, and the remaining **107** parsed cleanly — 49 lateral movement events recovered from a disk where the attacker had deleted everything and wiped VSS.
+This is verified end to end on the `ws01-wipe-novss.raw` case above. One synthetic EVTX (`Security.evtx`, rebuilt from 108 carved chunks) aborted the validator child with `0xC0000409` and was quarantined as `panic_oom__Security.evtx`. The remaining 107 parsed cleanly, and out of them came 49 lateral movement events recovered from a disk where the attacker had deleted everything and wiped VSS.
 
 ---
 
@@ -240,7 +238,7 @@ masstin -a parse -f broken.e01 --carve --skip-offsets 0x6478b6000 -o timeline.cs
 masstin -a parse -f image.e01 --carve --debug -o timeline.csv
 ```
 
-The output is the same CSV `parse` writes, with `log_filename` showing the carved origin:
+The output is the same CSV `parse` writes, and the `log_filename` column shows the carved origin:
 
 ```
 HRServer_Disk0.e01:carved:Security.evtx
@@ -252,9 +250,9 @@ HRServer_Disk0.e01:carved:Security.evtx
 
 ---
 
-## Real-world results
+## Results on the DEFCON DFIR CTF 2018 images
 
-Numbers below come from masstin v0.14.0 (evtx 0.11.2, stable build, no feature flags) against the DEFCON DFIR CTF 2018 images.
+The numbers below come from masstin v0.14.0 (evtx 0.11.2, stable build, no feature flags) against the DEFCON DFIR CTF 2018 images.
 
 ### HRServer (12.6 GB E01 / ~50 GB logical)
 
@@ -264,10 +262,10 @@ Numbers below come from masstin v0.14.0 (evtx 0.11.2, stable build, no feature f
 | Orphan records (Tier 2) | 7,895 |
 | Synthetic EVTX files | 93 (grouped by provider) |
 | Synthetic files rejected | 0 |
-| **Lateral movement events recovered** | **37,288** |
+| Lateral movement events recovered | 37,288 |
 | Scan time | 3m 54s |
 
-Event-ID breakdown: Security.evtx dominates with 31,791 events (4625 failed logons, 4624/4634/4648/4776), SMBServer contributes 5,291 (551 auth failures, 1009 server events), TerminalServices-LocalSessionManager 67 (21/22/24/25), and RdpCoreTS 139 (event 131). A complete lateral movement timeline, built entirely from raw disk bytes, with no need for NTFS or VSS.
+By Event ID, Security.evtx dominates with 31,791 events (4625 failed logons, 4624/4634/4648/4776), SMBServer contributes 5,291 (551 auth failures, 1009 server events), TerminalServices-LocalSessionManager 67 (21/22/24/25) and RdpCoreTS 139 (event 131). It is a complete lateral movement timeline built from raw disk bytes alone, with no need for NTFS or VSS.
 
 ### Desktop (29.2 GB E01 / ~50 GB logical)
 
@@ -277,16 +275,16 @@ Event-ID breakdown: Security.evtx dominates with 31,791 events (4625 failed logo
 | Orphan records (Tier 2) | 24,911 |
 | Synthetic EVTX files | 103 |
 | Synthetic files rejected | 0 |
-| **Lateral movement events recovered** | **35,477** |
+| Lateral movement events recovered | 35,477 |
 | Scan time | 5m 39s |
 
-This is the image that surfaced all three upstream bugs during development of masstin's carving path. With evtx 0.8.0 plus the old `alloc_error_hook` workaround, two synthetic files were rejected (the 14 GB and 2.3 GB allocation attempts described above) and ~34,916 events came out. With evtx 0.11.2 the parser handles those chunks cleanly: **zero rejected files**, all 103 synthetic EVTX parsed end-to-end, and 561 extra events recovered from the chunks that the hook-based path was discarding entirely — giving the 35,477 total shown here.
+This is the image that surfaced all three upstream bugs during development of masstin's carving path. With evtx 0.8.0 plus the old `alloc_error_hook` workaround, two synthetic files were rejected (the 14 GB and 2.3 GB allocation attempts described above) and ~34,916 events came out. With evtx 0.11.2 the parser handles those chunks cleanly: no file is rejected, all 103 synthetic EVTX parse end to end and 561 more events are recovered, those of the chunks the hook-based path was discarding entirely. That gives the 35,477 total in the table.
 
 ---
 
 ## Performance
 
-Carving speed is purely I/O bound: one sequential pass, no seeks, almost no CPU.
+Carving speed depends only on I/O: it is a single sequential pass, with no seeks and almost no CPU.
 
 | Storage | Throughput | Time for 100 GB |
 |---------|-----------|-----------------|
@@ -296,7 +294,7 @@ Carving speed is purely I/O bound: one sequential pass, no seeks, almost no CPU.
 | E01 on HDD | ~100-150 MB/s | ~12-17 minutes |
 | Network share | ~50-100 MB/s | ~17-33 minutes |
 
-The validation phase adds a few seconds per synthetic file, dominated by the 15-second timeout when a file has to be rejected.
+The validation phase adds a few seconds per synthetic file. Most of that is the 15-second timeout, which runs out when a file has to be rejected.
 
 ---
 
@@ -304,12 +302,12 @@ The validation phase adds a few seconds per synthetic file, dominated by the 15-
 
 | Tool | Language | Tier 1 | Tier 2 | Tier 3 | Lateral movement parsing |
 |------|----------|--------|--------|--------|--------------------------|
-| **masstin `parse --carve`** | Rust | Yes | Detection | Planned | **Yes — full pipeline** |
-| EVTXtract (Ballenthin) | Python | Yes | Yes | Yes | No — outputs raw XML |
-| bulk_extractor-rec | C++ | Yes | Yes | No | No — outputs raw files |
-| EvtxCarv | Python | Yes | Yes | Fragment reassembly | No — outputs raw files |
+| masstin `parse --carve` | Rust | Yes | Detection | Planned | Yes, full pipeline |
+| EVTXtract (Ballenthin) | Python | Yes | Yes | Yes | No, outputs raw XML |
+| bulk_extractor-rec | C++ | Yes | Yes | No | No, outputs raw files |
+| EvtxCarv | Python | Yes | Yes | Fragment reassembly | No, outputs raw files |
 
-Masstin is the only tool that carves EVTX chunks **and** immediately parses them for lateral movement, producing a ready-to-use timeline and graph database input — and the only one hardened against the upstream parser's own bugs.
+Masstin is the only tool that carves EVTX chunks and then parses them for lateral movement, so what comes out is a timeline ready to use and to load into a graph database. It is also the only one hardened against the upstream parser's own bugs.
 
 ---
 
@@ -317,19 +315,19 @@ Masstin is the only tool that carves EVTX chunks **and** immediately parses them
 
 | Scenario | Use |
 |----------|-----|
-| Normal forensic analysis | `parse` — extracts from NTFS + VSS |
-| Logs deleted, VSS intact | `parse` — VSS recovery handles it |
-| Logs deleted, VSS deleted, UAL intact | `parse` — UAL provides 3-year history |
-| **Everything deleted** | **`parse --carve` — recovers from unallocated space** |
+| Normal forensic analysis | `parse`: extracts from NTFS + VSS |
+| Logs deleted, VSS intact | `parse`: VSS recovery handles it |
+| Logs deleted, VSS deleted, UAL intact | `parse`: UAL provides 3-year history |
+| Everything deleted | `parse --carve`: recovers from unallocated space |
 | Maximum recovery | `parse --carve`: both in one run, and an event found both live and carved shows up once |
 
 ---
 
-## Related documentation
+## Read next
 
 | Topic | Link |
 |-------|------|
-| Masstin — main page | [masstin](/en/tools/masstin-lateral-movement-rust/) |
+| Masstin: main page | [masstin](/en/tools/masstin-lateral-movement-rust/) |
 | Forensic images and VSS recovery | [Disk images and VSS](/en/tools/masstin-vss-recovery/) |
 | MountPoints2 registry | [MountPoints2](/en/artifacts/mountpoints2-lateral-movement/) |
 | CSV format and event classification | [CSV format](/en/tools/masstin-csv-format/) |

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AD DFIR Lab — Part 9: Collecting the Evidence — Forensic Imaging Pipeline"
+title: "AD DFIR Lab, Part 9. Collecting the Evidence: Forensic Imaging Pipeline"
 date: 2026-04-15 02:00:00 +0100
 category: laboratorio
 redirect_from:
@@ -8,29 +8,29 @@ redirect_from:
 lang: en
 ref: case-ad-dfir-lab-part9
 tags: [dfir, lab, forensics, zfs, zstd, masstin, proxmox]
-description: "Forensic imaging of all 7 lab VMs without shutting anything down: ZFS clones of snapshots, dd + zstd streaming over SSH with zero extra disk on the Proxmox host, and a real 52-minute 42 GB benchmark that reveals the true bottleneck (hint: not the CPU)."
+description: "Forensic imaging of all 7 lab VMs without shutting anything down: ZFS clones of snapshots, dd + zstd streamed over SSH with no extra disk on the Proxmox host, and a 52-minute, 42 GB benchmark in which the bottleneck turns out to be the network and not the CPU."
 comments: true
 ---
 
-*This is Part 9 of the [AD DFIR Lab]({% post_url en/2026-04-12-ad-dfir-lab-intro %}) series. Part 8 gave us a `noisy-ad-current` snapshot packed with 2 years of realistic narrative. Part 9 pulls that snapshot out as a forensic image, intact and ready for analysis.*
+*This is Part 9 of the [AD DFIR Lab]({% post_url en/2026-04-12-ad-dfir-lab-intro %}) series. Part 8 left a `noisy-ad-current` snapshot with 2 years of realistic narrative. Part 9 pulls that snapshot out as a forensic image, intact and ready to analyze.*
 
-## The bridge between "lab ready" and "forensic answers"
+## From a snapshot in Proxmox to an image you can analyze
 
-After Part 8 finished, the lab had a ZFS snapshot called `noisy-ad-current` sitting on every VM with ~21k persona-driven activity markers, ~1.3 million EVTX events backdated across 2 years, Prefetch files, NTFS timestamps, the lot. A complete synthetic dataset.
+When Part 8 finished, the lab had on every VM a ZFS snapshot called `noisy-ad-current` with ~21k persona-driven activity markers, ~1.3 million EVTX events backdated across 2 years, Prefetch files and NTFS timestamps: a complete synthetic dataset.
 
-But a snapshot that lives inside Proxmox is not a forensic image. It's a live block device managed by ZFS. To actually analyze it with tools like masstin, chainsaw, Plaso, Volatility, FTK Imager or Autopsy, you need the disk contents as a **file** — a raw image, an E01, a VMDK. Something your forensic laptop can read.
+But a snapshot that lives inside Proxmox is not a forensic image. It's a live block device managed by ZFS. To analyze it with tools like masstin, chainsaw, Plaso, Volatility, FTK Imager or Autopsy you need the disk contents as a file (a raw image, an E01, a VMDK), something your forensic laptop can read.
 
-So Part 9 is the bridge: **how to get each VM's disk state from the Hetzner Proxmox host to your local analysis machine as a forensic image**, with the three usual constraints:
+Part 9 covers how to get each VM's disk state from the Hetzner Proxmox host to your local analysis machine, as a forensic image and under the three usual constraints:
 
-1. **Consistency** — the image must represent a single point-in-time state, not a smeared mix
-2. **No downtime** — the lab should keep running; imaging should not force VM shutdowns
-3. **Tight disk budget** — the Proxmox host has limited space; you can't afford to stage a 320 GB raw dump locally before transferring it
+1. Consistency: the image must represent a single point-in-time state, not a smeared mix.
+2. No downtime: the lab should keep running, and imaging should not force VM shutdowns.
+3. Tight disk budget: the Proxmox host has limited space and you can't afford to stage a 320 GB raw dump locally before transferring it.
 
-The solution that ticks all three boxes turned out to be small and elegant. Let me walk through why, and then show a real benchmark of imaging all 7 lab VMs.
+The solution that meets all three fits in one command. I explain each piece first and then show a benchmark of imaging all 7 lab VMs.
 
-## The naive approach that DFIR tutorials usually show
+## The approach DFIR tutorials usually show
 
-Classic forensic imaging on a running Windows host looks something like this:
+Classic forensic imaging of a running Windows host looks something like this:
 
 ```bash
 # Shut down the VM cleanly
@@ -42,23 +42,21 @@ dd if=/dev/vm-106-disk bs=16M of=/tmp/vm-106.raw
 scp /tmp/vm-106.raw me@laptop:/mnt/cases/
 ```
 
-Three steps, three problems for our lab:
+In this lab, each of the three steps brings a problem.
 
-**Problem 1 — forced downtime.** Shutting down every VM to image it means the lab goes offline. If you're trying to simulate an incident response exercise or capture state while something is running, that defeats the point.
+The first is forced downtime. Shutting down every VM to image it means the lab goes offline. If you're trying to simulate an incident response exercise, or capture state while something is running, it is no longer any use.
 
-**Problem 2 — intermediate staging.** `dd if=... of=/tmp/...` writes the whole raw image to Proxmox's local disk first. For a 50 GB Windows zvol, that's 50 GB of temporary storage. Multiply by 7 VMs and you need 320 GB of scratch space on the host. The Proxmox root partition on our lab has about 13 GB free. This would instantly fill it and brick the box.
+The second is intermediate staging. `dd if=... of=/tmp/...` writes the whole raw image to Proxmox's local disk first. For a 50 GB Windows zvol that's 50 GB of temporary storage, and with 7 VMs you need 320 GB of scratch space on the host. The Proxmox root partition on this lab has about 13 GB free: it would fill instantly and brick the box.
 
-**Problem 3 — slow transfer.** Uncompressed, 320 GB going over the wire at ~13 MB/s (the sustained bandwidth we measured) would take **6.8 hours**. That's unreasonable for a workflow you want to run before every attack session.
+The third is the transfer. Uncompressed, 320 GB going over the wire at ~13 MB/s (the sustained bandwidth I measured) would take 6.8 hours, too long for a workflow you want to run before every attack session.
 
-So, clearly, not this. Let me show the approach that works.
+## The approach the lab uses: ZFS snapshots, clones and streaming compression
 
-## The real approach: ZFS snapshots, clones, streaming compression
+Two ZFS primitives do the heavy lifting. Two terms first. A **zvol** is a ZFS volume presented as a block device, that is, as a disk, and each VM's disk is a zvol. **Copy-on-write** means ZFS does not overwrite blocks: when one changes it writes a new copy, which is why a snapshot or a clone shares everything unchanged with the original.
 
-Two primitives from ZFS do the heavy lifting. Two terms before we look at them: a **zvol** is a ZFS volume presented as a block device, that is, as a disk; each VM's disk is a zvol. **Copy-on-write** means ZFS does not overwrite blocks: when one changes it writes a new copy, which is why a snapshot or a clone shares everything unchanged with the original.
+The first primitive is the snapshot, a read-only, point-in-time view of a zvol. This already exists from Phase 10: `noisy-ad-current` is a snapshot of each VM's disk captured at a specific moment. The VM keeps writing to its live state after the snapshot was taken, but the snapshot is frozen and cannot be changed. That is the "consistency" forensics needs, with no smearing and no partial updates. Taking a filesystem at the moment of a ZFS snapshot is equivalent to the ["pull the plug" image](https://en.wikipedia.org/wiki/Pull_the_plug_procedure) of a running host at that moment, without pulling any plug.
 
-**Primitive 1 — ZFS snapshots are read-only, point-in-time views of a zvol.** We already have this from Phase 10: `noisy-ad-current` is a snapshot of each VM's disk captured at a specific moment. The VM keeps writing to its live state after the snapshot was taken, but the snapshot itself is frozen and cannot be changed. This is exactly the "consistency" property forensics needs — no smearing, no partial updates. Taking a filesystem at the moment of a ZFS snapshot is equivalent to the ["pull the plug" image](https://en.wikipedia.org/wiki/Pull_the_plug_procedure) of a running host at that moment, without actually pulling any plug.
-
-**Primitive 2 — ZFS clones of snapshots are instant and essentially free.** A ZFS clone takes a snapshot and exposes it as a new writable zvol, sharing blocks with the snapshot via copy-on-write. Creating a clone is an O(1) metadata operation — milliseconds, zero extra disk.
+The second is the clone of a snapshot, which is instant and practically free. A ZFS clone takes a snapshot and exposes it as a new writable zvol that shares blocks with the snapshot via copy-on-write. Creating a clone is an O(1) metadata operation: it takes milliseconds and uses no extra disk.
 
 ```bash
 # Clone the snapshot into a new device
@@ -71,9 +69,9 @@ ls -l /dev/zvol/vmstore/images/vm-106-forensic-tmp
 # -> brw-rw---- 1 root disk 230, 8 Apr 15 02:29 /dev/zvol/...
 ```
 
-Putting these together: to get a consistent image of a VM without touching the live disk, we clone the snapshot → read the clone with dd → destroy the clone. The live VM never notices. No downtime.
+With the two together, you get a consistent image of a VM without touching the live disk: clone the snapshot, read the clone with dd and destroy the clone. The live VM never notices and there is no downtime.
 
-And instead of dumping to a scratch file on the Proxmox host, we pipe the dd output through `zstd` (compression) through SSH (network transport) and land it directly on the analyst laptop's disk. The Proxmox host reads blocks from ZFS, compresses them on the fly, sends them through the tunnel, and never writes anything to its own filesystem during the dump. Zero footprint on Hetzner.
+And instead of dumping to a scratch file on the Proxmox host, the dd output goes through `zstd` (compression) and through SSH (network transport), and lands directly on the analyst laptop's disk. The Proxmox host reads blocks from ZFS, compresses them on the fly and sends them through the tunnel, without writing anything to its own filesystem during the dump. Nothing is left behind on Hetzner.
 
 ```bash
 # From the analyst laptop:
@@ -86,11 +84,11 @@ ssh root@hetzner "
 " > /mnt/forensic/vm-106-ws01.raw.zst
 ```
 
-That's the whole technique in one command. (`hetzner` is an SSH alias for the server; further down the same host appears by its IP.) The rest of the post explains why we chose each piece.
+That's the whole technique, in one command. (`hetzner` is an SSH alias for the server. Further down the same host appears by its IP.) The rest of the post explains why each piece was chosen.
 
 ## Why `raw + zstd` and not E01 / qcow2 / VMDK
 
-masstin — the tool I wrote for lateral-movement forensics — handles four image formats natively. I checked with a real 109-image case to make sure:
+masstin, the tool I wrote for lateral-movement forensics, handles four image formats natively. I checked with a real 109-image case to make sure:
 
 ```
 => Image 2/109: SRV-FILE01.dd  (DD, 119.2 GB)        ← raw dd
@@ -99,30 +97,30 @@ masstin — the tool I wrote for lateral-movement forensics — handles four ima
 => Image 46/109: win10-2004.vmdk (VMDK, 60.0 GB)
 ```
 
-So the choice of format is not a masstin constraint — it's about **size, speed, and operational simplicity**. Here's what the alternatives look like for a 50 GB Windows zvol with ~10 GB used:
+So masstin doesn't impose the format. I chose it on size, speed and how simple it is to operate. This is how the alternatives compare for a 50 GB Windows zvol with ~10 GB used:
 
 | Format | Size | Time | masstin | Notes |
 |---|---:|---:|---|---|
-| dd uncompressed | 50 GB | ~50s on disk | ✓ | Unusable over the wire |
-| **raw + zstd -10** | **~5 GB** | **~7 min** | ✓ | **Chosen** |
-| raw + zstd -19 | ~3.5 GB | ~14 min | ✓ | Only worth it on fast links |
-| qcow2 compressed | ~5 GB | ~2 min | ✗ | Needs conversion for some tools |
-| E01 default | ~5.5 GB | ~5 min | ✓ | Slightly larger |
-| E01 max compression | ~5 GB | ~10 min | ✓ | Same size as zstd, 3x slower |
+| dd uncompressed | 50 GB | ~50s on disk | Yes | Unusable over the wire |
+| raw + zstd -10 | ~5 GB | ~7 min | Yes | The one chosen |
+| raw + zstd -19 | ~3.5 GB | ~14 min | Yes | Only worth it on fast links |
+| qcow2 compressed | ~5 GB | ~2 min | No | Needs conversion for some tools |
+| E01 default | ~5.5 GB | ~5 min | Yes | Slightly larger |
+| E01 max compression | ~5 GB | ~10 min | Yes | Same size as zstd, 3x slower |
 
-`zstd -10` wins on every axis except chain-of-custody metadata. The catch is that E01 has SHA1 hashes baked in as part of the file format, with metadata about the acquisition tool, timestamps and operator. If you're imaging a real machine that might end up in court, that matters. For a training lab, it's noise.
+`zstd -10` wins on everything except chain-of-custody metadata. E01 carries SHA1 hashes inside the file format itself, with metadata about the acquisition tool, timestamps and operator. If you're imaging a machine that might end up in court, that matters. A training lab doesn't need it.
 
-I went with raw + zstd for two practical reasons:
+I went with raw + zstd for two practical reasons.
 
-- **zstd's compression algorithm is objectively better than E01's zlib for this workload.** zlib is from 1995. zstd is from 2015. Same input, zstd produces a smaller output, faster, on all common datasets. Our Windows Server zvols compress to ~13% of their `volsize` with zstd -10. zlib in E01 at max compression plateaus at ~10%, but takes 3-5x longer to get there.
+The first is that, for this workload, zstd compresses better than E01's zlib. zlib is from 1995 and zstd from 2015: on the same input, zstd produces a smaller output in less time on all common datasets. This lab's Windows Server zvols compress to ~13% of their `volsize` with zstd -10. zlib in E01 at max compression plateaus at ~10%, but takes 3-5x longer to get there.
 
-- **raw is universal.** Every forensic tool on the planet opens `dd.raw`. You can `losetup` it, `mmls` it, `fls` it, hand it to Autopsy, chainsaw, masstin, X-Ways, FTK Imager. Zero conversion. E01 and VMDK require format-aware tools. `.raw.zst` decompresses with a single `zstd -d` command and then it's just a disk image.
+The second is that any forensic tool opens raw. With a `dd.raw` you can `losetup` it, `mmls` it, `fls` it, or hand it to Autopsy, chainsaw, masstin, X-Ways or FTK Imager, with no conversion. E01 and VMDK require format-aware tools. `.raw.zst` decompresses with a single `zstd -d` command and then it's a disk image.
 
-If a specific case later demands E01 metadata, `libewf-utils` includes `ewfacquire`, which can read from the same ZFS clone device and produce an E01 with proper acquisition metadata. That's a 10-line addition to the script when we need it.
+If a specific case later demands E01 metadata, `libewf-utils` includes `ewfacquire`, which can read from the same ZFS clone device and produce an E01 with its own acquisition metadata. That's 10 more lines in the script when it's needed.
 
 ## The script
 
-`scripts/lab-forensic-dump.sh`. Three subcommands:
+The script is `scripts/lab-forensic-dump.sh` and it has three subcommands:
 
 ```
 lab-forensic-dump.sh estimate [vmid ...]
@@ -135,15 +133,15 @@ lab-forensic-dump.sh local <vmid> <snapshot> <output> [--level N]
     Write to a local file on Proxmox + SHA256 sidecar
 ```
 
-The `dump` subcommand is the interesting one because it's the piece that runs inside the SSH tunnel. It's built to have zero footprint on the Proxmox host side: the clone is ZFS-cheap, the dd pipe never writes to disk on Proxmox, and the clone is destroyed via a bash `trap` regardless of how the function exits (success, error, or signal interrupt).
+The `dump` subcommand is the piece that runs inside the SSH tunnel. It's built to leave no footprint on the Proxmox host: the clone costs nothing in ZFS, the dd pipe never writes to disk on Proxmox, and the clone is destroyed via a bash `trap` however the function exits (success, error, or signal interrupt).
 
-Three pieces of bash and Linux that show up in the code:
+Three pieces of bash and Linux show up in the code:
 
 - `trap`: tells bash which function to run when the script ends or receives a signal.
 - `PIPESTATUS`: a bash array with the exit code of each command in the last pipe. Without it you would only know whether the last one failed.
 - udev: the Linux service that creates the device files in `/dev`. It takes a moment to create the clone's, which is why the script waits.
 
-Here's the core of the script:
+This is the core of the script:
 
 ```bash
 do_dump() {
@@ -188,13 +186,13 @@ do_dump() {
 }
 ```
 
-A couple of details worth mentioning:
+Three details of the code need explaining:
 
-- **Fixed clone name** (`vm-${vmid}-forensic-tmp`) instead of a PID-based name. This means if a previous run died mid-dump and left a clone behind, the next run just destroys it and starts fresh. PID-based names would accumulate forever.
+- The clone name is fixed (`vm-${vmid}-forensic-tmp`) instead of being based on the PID. If a previous run died mid-dump and left a clone behind, the next run destroys it and starts fresh. With PID-based names, clones would accumulate forever.
 
-- **`PIPESTATUS[0]` and `PIPESTATUS[1]` captured in a single statement.** Bash's `PIPESTATUS` array is reset by every command, including `local`. If you write two `local` declarations back to back, the second one finds `PIPESTATUS` empty and under `set -u` bash errors out with "unbound variable". The fix is to capture both values into pre-declared local vars first, or use a single assignment. I had to learn this the hard way on the first test run.
+- `PIPESTATUS[0]` and `PIPESTATUS[1]` are captured in a single statement. Bash's `PIPESTATUS` array is reset by every command, including `local`. If you write two `local` declarations back to back, the second one finds `PIPESTATUS` empty and, under `set -u`, bash errors out with "unbound variable". The fix is to capture both values into pre-declared local vars first, or use a single assignment. I learned this the hard way on the first test run.
 
-- **Trap cleanup** at the script level:
+- The trap cleanup sits at the script level:
 
   ```bash
   CLONE=""
@@ -204,26 +202,26 @@ A couple of details worth mentioning:
   trap cleanup_clone EXIT INT TERM
   ```
 
-  Whatever happens — clean exit, error, Ctrl+C, SIGTERM — the trap runs and destroys any clone we're still tracking. This is the difference between "there's always an orphan clone somewhere" and "there's never an orphan clone".
+  Whatever happens (clean exit, error, Ctrl+C, SIGTERM), the trap runs and destroys the clone the script has registered. That way no orphan clones are left behind.
 
 ## The estimate subcommand
 
-Before you dump, you want to know how much space the output will need on the analyst laptop. ZFS tells us this directly:
+Before dumping, it helps to know how much space the output will take on the analyst laptop. ZFS says so directly:
 
 ```bash
 zfs get -Hp volsize,referenced vmstore/images/vm-101-disk-0
 ```
 
-- `volsize` = what the VM sees as its disk (50 GB for our Windows VMs)
-- `referenced` = actual allocated data (much smaller, because thin-provisioned)
+- `volsize` is what the VM sees as its disk (50 GB for the lab's Windows VMs)
+- `referenced` is the data actually allocated (much less, because it is thin-provisioned)
 
-From these we can predict the compressed size with a simple ratio. Initially I thought `referenced × 0.4` based on folklore about zstd ratios for general data. The real benchmark showed that was wrong — for our Windows Server VMs with 2 years of phase10 activity, the real ratio is closer to **0.7**.
+Those two values give the compressed size through a simple ratio. At first I used `referenced × 0.4`, going by what people usually say about zstd ratios on general data. The benchmark showed that was wrong: for this lab's Windows Server VMs, with 2 years of phase10 activity, the ratio is closer to 0.7.
 
-Why higher than my guess? Because the EVTX files we generated have high entropy. Every event has a unique timestamp (to the microsecond), unique Event Record IDs, unique GUIDs in many fields, user SIDs, machine SIDs. That's information the compressor can't squeeze. The NTFS metadata and Windows system files compress reasonably well (~50-60%), but the generated noise is basically uncompressible.
+It comes out higher than my guess because the generated EVTX files have a lot of entropy. Every event carries a unique timestamp (to the microsecond), unique Event Record IDs, unique GUIDs in many fields, user SIDs and machine SIDs, and the compressor can't reduce that information. The NTFS metadata and Windows system files compress reasonably well (~50-60%), but the generated noise is practically incompressible.
 
-Linux comes out at ~0.6 because ext4 is denser and there's less entropy in the generated activity.
+Linux comes out at ~0.6 because ext4 is denser and the generated activity has less entropy.
 
-The estimate now uses `used × 0.7` universally. It over-predicts Linux slightly (safer than under-predicting) and matches Windows accurately:
+The estimate now uses `used × 0.7` for every VM. It over-predicts Linux slightly (safer than under-predicting) and is accurate for Windows:
 
 ```
 VMID   NAME                       VOLSIZE       USED     EST-ZST
@@ -239,11 +237,11 @@ VMID   NAME                       VOLSIZE       USED     EST-ZST
 TOTAL                               320GB       60GB         ~42GB
 ```
 
-320 GB of `volsize`, 60 GB of `referenced`, ~42 GB compressed. The compression ratio against volsize is **~13%**, which means we shrink the wire traffic from "too slow to be practical" to "finishes in a lunch break".
+That is 320 GB of `volsize`, 60 GB of `referenced` and ~42 GB compressed. The compression ratio against volsize is ~13%, which takes the transfer from too slow to be practical to done within a lunch break.
 
-## The real benchmark — all 7 VMs imaged in one session
+## The benchmark: all 7 VMs imaged in one session
 
-I ran the full pipeline end-to-end on 2026-04-15, streaming each VM through SSH from Hetzner (`203.0.113.229`, Germany) to a forensic disk on my laptop in Spain. The loop (in Git Bash on Windows, `/i/forensic` is drive `I:`; change the path to your own disk's):
+I ran the full pipeline end-to-end on 2026-04-15, streaming each VM through SSH from Hetzner (`203.0.113.229`, Germany) to a forensic disk on my laptop in Spain. This is the loop (in Git Bash on Windows, where `/i/forensic` is drive `I:`; change the path to your own disk's):
 
 ```bash
 OUTDIR="/i/forensic/lab-$(date -u +%Y-%m-%d)"
@@ -267,50 +265,50 @@ Results:
 | 105 | SRV03-braavos | 6.4 GB | 8m 11s | 13 MB/s |
 | 106 | WS01-highgarden | 9.8 GB | 12m 11s | 13 MB/s |
 | 107 | LNX01-oldtown | 840 MB | 1m 33s | 9 MB/s |
-| **Total** | | **42 GB** | **52m 34s** | |
+| Total | | 42 GB | 52m 34s | |
 
-SHA256 of each compressed file captured in `hashes.sha256`, timestamps logged to `benchmark.log`. The whole thing took 52 minutes and 34 seconds, end-to-end, with my laptop doing nothing during the wait.
+The SHA256 of each compressed file went into `hashes.sha256` and the timestamps into `benchmark.log`. The whole run took 52 minutes and 34 seconds, end-to-end, with my laptop doing nothing else during the wait.
 
-The loop above is simplified. The real benchmark script also saves each dump's stderr to `vm-N.stderr` and the timings to `benchmark.log`; that is why those files show up in the listing further down.
+The loop above is simplified. The real benchmark script also saves each dump's stderr to `vm-N.stderr` and the timings to `benchmark.log`, which is why those files show up in the listing further down.
 
-Mind what those hashes prove: they are computed on the files already received. They let you detect any later change, but they do not show the transfer arrived intact. For that you also have to compute the hash at the source and compare the two.
+**Mind what those hashes prove**: they are computed on the files already received. They let you detect any later change, but they do not show the transfer arrived intact. For that you also have to compute the hash at the source and compare the two.
 
-Three observations from the real run.
+Three observations came out of the run.
 
 ### The bottleneck is the network, not the CPU
 
-Every Windows VM rendered at **exactly 13 MB/s** — that's ~100 Mbit/s sustained. The clone is instant, the dd reads ZFS at >1 GB/s (NVMe), and `zstd -T0 -10` multithreaded runs at ~500 MB/s on the Proxmox host's CPU. So the CPU is idle for 95% of the dump. The only thing actually working hard is the SSH tunnel piping the compressed bytes across the Internet to my laptop.
+Every Windows VM went at exactly 13 MB/s, which is ~100 Mbit/s sustained. The clone is instant, the dd reads ZFS at >1 GB/s (NVMe) and `zstd -T0 -10` multithreaded runs at ~500 MB/s on the Proxmox host's CPU, so the CPU is idle for 95% of the dump. The only thing working flat out is the SSH tunnel, which carries the compressed bytes across the Internet to my laptop.
 
-This matters for tuning. **Cranking zstd up to `-19` would not make the dump faster.** It would just make the compressed stream smaller, but since we're already limited by the network speed and not by how fast Proxmox can push bytes, spending extra CPU cycles on better compression doesn't help the wall clock time at all. It would only help on a symmetric 1 Gbit+ link where zstd becomes the bottleneck rather than the pipe.
+This matters for tuning. Raising zstd to `-19` would not make the dump faster. The compressed stream would be smaller, but the limit is already the network speed and not how fast Proxmox can push bytes, so spending more CPU on better compression doesn't reduce the wall clock time. It would only help on a symmetric 1 Gbit+ link, where zstd becomes the bottleneck rather than the pipe.
 
-If you're on a faster link than I was (colo host, fiber to fiber, 200+ Mbit/s), you'd want to reconsider. At my 100 Mbit/s link, `-10` is fine.
+If you're on a faster link than I was (colo host, fiber to fiber, 200+ Mbit/s), it's worth reconsidering. On my 100 Mbit/s link, `-10` is fine.
 
-### Windows Server VMs cluster around 6 GB, WS01 and SRV02 are outliers
+### Windows Server VMs sit around 6 GB, and WS01 and SRV02 are the outliers
 
-The three DCs (101, 102, 104) came out at 5.4-5.8 GB. The ADCS server (105) at 6.4 GB. SRV02 (103) at 8.0 GB, and WS01 (106) at 9.8 GB.
+The three DCs (101, 102, 104) came out at 5.4-5.8 GB, the ADCS server (105) at 6.4 GB, SRV02 (103) at 8.0 GB and WS01 (106) at 9.8 GB.
 
-The ranking reflects how much Phase 10 activity touched each VM:
+The order reflects how much Phase 10 activity touched each VM:
 
-- **WS01** is the heaviest because it's the only Windows 10 workstation, and jon.snow used it every workday for 2 simulated years. Two years of Prefetch, user profile state, Chrome process traces, user hive growth. A workstation accumulates far more distinct content than a DC does.
-- **SRV02** is second because it hosts 4 human personas plus the system.backup job — every day of the narrative generated multiple events per round on this VM from 5 different users. It also runs IIS and MSSQL in the background.
-- The **DCs** get only `system.replication` for their respective domains + a couple of cross-forest auths. Similar volume per DC.
-- **SRV03** (ADCS) gets system.adcs every round but nothing else.
-- **LNX01** is tiny because its volsize is 20 GB (vs 50 on Windows) and Linux packs its files densely with less empty space.
+- WS01 is the heaviest because it's the only Windows 10 workstation, and jon.snow used it every workday for 2 simulated years. That is two years of Prefetch, user profile state, Chrome process traces and user hive growth. A workstation accumulates far more distinct content than a DC does.
+- SRV02 is second because it hosts 4 human personas plus the system.backup job: every day of the narrative generated multiple events per round on this VM, from 5 different users. It also runs IIS and MSSQL in the background.
+- The DCs get only `system.replication` for their respective domains and a couple of cross-forest auths, with a similar volume on each DC.
+- SRV03 (ADCS) gets system.adcs every round and nothing else.
+- LNX01 is small because its volsize is 20 GB (against 50 on Windows) and Linux packs its files densely, with less empty space.
 
-This is a good validation signal that Phase 10 generated the activity distribution I designed into `personas.yaml`. The sizes are proportional to the persona count and per-persona activity load for each VM.
+It also works as validation that Phase 10 generated the activity distribution I designed into `personas.yaml`: the sizes are proportional to each VM's persona count and per-persona activity load.
 
 ### The hashes file got cut off mid-write on the first run
 
-Small operational lesson. My benchmark script's final step was:
+My benchmark script's final step was this:
 
 ```bash
 echo "=== SHA256 ===" >> "$BENCH"
 cd "$OUTDIR" && sha256sum *.raw.zst | tee hashes.sha256
 ```
 
-The `tee` redirection creates `hashes.sha256` but writes are line-buffered in most shells. If I read the file too early, I see only the first few lines. That's what happened on the first check: 4 of 7 hashes in the file even though the `benchmark.log` already had all 7.
+The `tee` redirection creates `hashes.sha256`, but in most shells writes are line-buffered. If I read the file too early, I see only the first few lines. That happened on the first check: there were 4 of 7 hashes in the file even though the `benchmark.log` already had all 7.
 
-Re-running `sha256sum` directly produced the complete file. Not a real bug, just timing. But a useful reminder that "the task completed" notification and "all intermediate files are fully flushed to disk" are not exactly the same moment.
+Re-running `sha256sum` directly produced the complete file. It isn't a bug, it's a matter of timing. Still, it helps to remember that the moment the task reports completion and the moment all intermediate files are flushed to disk are not exactly the same.
 
 ## What's on the laptop now
 
@@ -334,9 +332,9 @@ Re-running `sha256sum` directly produced the complete file. Not a real bug, just
 └── vm-107.stderr          202 B
 ```
 
-42 GB total. The laptop disk has 780 GB still free, so there's plenty of room to decompress, process, and keep both the `.zst` archive and the extracted `.raw` files side by side.
+That is 42 GB in total. The laptop disk still has 780 GB free, so there's plenty of room to decompress, process, and keep the `.zst` archive next to the extracted `.raw` files.
 
-Next step is to decompress and run masstin bulk analysis:
+The next step is to decompress and run masstin in bulk mode:
 
 ```bash
 cd /i/forensic/lab-2026-04-15
@@ -351,24 +349,22 @@ done
 masstin -a parse -d . -o masstin-output.csv --overwrite
 ```
 
-That produces one unified CSV with all the lateral-movement events masstin can extract across the 7 images: logons, SMB sessions, WinRM/WMI/PsExec traces, Kerberos tickets, MountPoints2 registry writes, scheduled task remote triggers, and the rest of the toolkit. In our case: **256,237 events** across 30+ user accounts spanning all 3 domains.
+That produces one unified CSV with all the lateral-movement events masstin can extract from the 7 images: logons, SMB sessions, WinRM/WMI/PsExec traces, Kerberos tickets, MountPoints2 registry writes, scheduled task remote triggers, and the rest of the toolkit. In this lab that is 256,237 events, from 30+ user accounts across all 3 domains.
 
-The output is designed to be loaded into Neo4j or Memgraph for graph-based hunting, with masstin's `load-neo4j` and `load-memgraph` actions. The step by step is in the [Memgraph visualization]({% post_url en/2026-04-07-memgraph-visualization %}) article. Here's the result of loading the full lab timeline into Memgraph — each node is a machine, each edge an authentication or lateral connection:
+The output is meant to be loaded into Neo4j or Memgraph for hunting on the graph, with masstin's `load-neo4j` and `load-memgraph` actions. The step by step is in the [Memgraph visualization]({% post_url en/2026-04-07-memgraph-visualization %}) article. This is the result of loading the full lab timeline into Memgraph, where each node is a machine and each edge an authentication or lateral connection:
 
-![Full lab lateral-movement graph in Memgraph — 256K events, 7 VMs, 3 domains](/assets/img/posts/ad-dfir-lab/masstin-memgraph-full-lab.png){:loading="lazy"}
+![Full lab lateral-movement graph in Memgraph: 256K events, 7 VMs, 3 domains](/assets/img/posts/ad-dfir-lab/masstin-memgraph-full-lab.png){:loading="lazy"}
 
-The dense clusters at the top are the Domain Controllers — thousands of cross-domain Kerberos authentications between the three domains. The nodes with fewer edges below are the member workstations and servers. This is the real topology of two years of simulated corporate activity, ready for an attacker to leave their footprint on top.
+The dense clusters at the top are the Domain Controllers, with thousands of cross-domain Kerberos authentications between the three domains. The nodes with fewer edges, below, are the member workstations and servers. It is the topology of two years of simulated corporate activity, and the attacker will leave their footprint on top of it.
 
-But that's Part 10. Part 9 ends here, with a validated pipeline and a real dataset sitting on my desk.
+That is already Part 10. Part 9 ends here, with the pipeline validated and the dataset on my disk.
 
-## What's next
+## Part 10
 
-Part 10 — "Fire and Blood: Attack Scenarios and Forensic Analysis" — will run attacks from Kali on a fresh `noisy-ad-current` rollback, re-image with this pipeline, and let masstin chew through the before/after pair to see which artifacts actually catch the attacker.
-
-The imaging pipeline is the tool. The attacks are what makes it useful.
+Part 10, "Fire and Blood: Attack Scenarios and Forensic Analysis", will run attacks from Kali on a fresh `noisy-ad-current` rollback. The VMs will then be re-imaged with this pipeline and masstin will process the before/after pair, to see which artifacts give the attacker away.
 
 ---
 
-*Next: Part 10 — Fire and Blood: Attack Scenarios and Forensic Analysis (coming soon)*
+*Next: Part 10: Fire and Blood: Attack Scenarios and Forensic Analysis (coming soon)*
 
-*Previous: [Part 8 — A Day in the Realm: Generating Two Years of Historical Noise]({% post_url en/2026-04-13-ad-dfir-lab-part8-historical-noise %})*
+*Previous: [Part 8: A Day in the Realm: Generating Two Years of Historical Noise]({% post_url en/2026-04-13-ad-dfir-lab-part8-historical-noise %})*

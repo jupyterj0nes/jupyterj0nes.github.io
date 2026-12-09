@@ -12,27 +12,27 @@ description: "Persistence Boromir detecta y cataloga 24 mecanismos de persistenc
 comments: true
 ---
 
-## "One does not simply persist without being detected"
+## De dónde viene el nombre
 
-El nombre no es casualidad. Igual que Boromir no pudo resistir la tentación del Anillo Único, el malware no puede resistir la tentación de establecer **persistencia**. Y igual que Boromir al final reveló sus intenciones, esta herramienta revela *todas* las formas en las que algo persiste en un sistema Windows.
+El nombre juega con la frase de Boromir: "One does not simply persist without being detected". Boromir no pudo resistir la tentación del Anillo Único y el malware tampoco resiste la de dejar persistencia en el equipo. Boromir acabó enseñando sus intenciones, y la herramienta enseña todas las formas en que algo persiste en un sistema Windows.
 
-## ¿Qué es Persistence Boromir?
+## Qué es Persistence Boromir
 
-Persistence Boromir es una herramienta forense en Python creada por **Alejandro Gamboa** ([AI3xGP](https://github.com/AI3xGP/Persistence_Boromir)), con contribuciones de [@skyg4mb](https://github.com/skyg4mb) y [@jupyterj0nes](https://github.com/jupyterj0nes). Su objetivo es detectar y catalogar **24 mecanismos diferentes de persistencia** en sistemas Windows comprometidos, generando una timeline que permite al analista centrarse en la "zona roja" del incidente.
+Persistence Boromir es una herramienta forense en Python creada por Alejandro Gamboa ([AI3xGP](https://github.com/AI3xGP/Persistence_Boromir)), con contribuciones de [@skyg4mb](https://github.com/skyg4mb) y [@jupyterj0nes](https://github.com/jupyterj0nes). Detecta y cataloga 24 mecanismos de persistencia distintos en sistemas Windows comprometidos, y con ellos genera una timeline que le deja al analista centrarse en la "zona roja" del incidente.
 
-- **Repositorio original:** [github.com/AI3xGP/Persistence_Boromir](https://github.com/AI3xGP/Persistence_Boromir)
-- **Mi fork:** [github.com/jupyterj0nes/Persistence_Boromir](https://github.com/jupyterj0nes/Persistence_Boromir)
-- **Lenguaje:** Python
-- **Autor:** Alejandro Gamboa (AI3xGP)
-- **Rol:** Contribuidor
+- Repositorio original: [github.com/AI3xGP/Persistence_Boromir](https://github.com/AI3xGP/Persistence_Boromir)
+- Mi fork: [github.com/jupyterj0nes/Persistence_Boromir](https://github.com/jupyterj0nes/Persistence_Boromir)
+- Lenguaje: Python
+- Autor: Alejandro Gamboa (AI3xGP)
+- Mi papel: contribuidor
 
-## ¿Por qué importa la persistencia?
+## Por qué importa la persistencia
 
-En una respuesta ante incidentes, hay una pregunta que siempre aparece en las primeras fases:
+En una respuesta ante incidentes hay una pregunta que sale siempre en las primeras fases:
 
 > *"¿Cómo se mantiene el atacante en el sistema?"*
 
-Si no identificas todos los mecanismos de persistencia, el atacante volverá después de que "limpies" el sistema. Y no hablamos solo de las claves Run del registro — hay **24 técnicas** documentadas, muchas de ellas poco conocidas incluso por analistas experimentados.
+Si no identificas todos los mecanismos de persistencia, el atacante volverá después de que "limpies" el sistema. Las claves Run del registro son solo una parte: hay 24 técnicas documentadas, y muchas las conocen poco incluso analistas con experiencia.
 
 ## Los 24 mecanismos de persistencia
 
@@ -63,24 +63,24 @@ La columna «Técnica MITRE» usa los códigos de MITRE ATT&CK, un catálogo pú
 |-----------|--------------|-------------|
 | DLL Search Order Hijacking | T1574.001 | Explotación del orden de búsqueda de DLLs |
 | COM Object Hijacking | T1546.015 | Secuestro de objetos COM |
-| WerFaultHangs | — | Abuso del manejador de errores de Windows |
+| WerFaultHangs | Sin código | Abuso del manejador de errores de Windows |
 | Logon Scripts | T1037.001 | Scripts ejecutados al iniciar sesión |
 
-Estas tablas recogen 13 de las **24 técnicas**. La lista completa está en el repositorio de la herramienta.
+Estas tablas recogen 13 de las 24 técnicas. La lista completa está en el repositorio de la herramienta.
 
 ## Cómo funciona
 
-Este artículo es una presentación de la herramienta, no una guía de uso. Para instalarla y ver sus requisitos y opciones, ve al README del repositorio.
+Este artículo presenta la herramienta y se queda ahí. Para instalarla y ver sus requisitos y opciones, ve al README del repositorio.
 
-Boromir escanea el sistema (o una imagen forense) buscando todos los mecanismos de persistencia conocidos. Una imagen forense montada es la copia de un disco abierta como si fuera una unidad más, de modo que sus ficheros se ven como carpetas normales:
+Boromir recorre el sistema (o una imagen forense montada) buscando todos los mecanismos de persistencia que conoce. Una imagen forense montada es la copia de un disco abierta como si fuera una unidad más, de modo que sus ficheros se ven como carpetas normales:
 
 ```bash
 python boromir.py --target /evidence/mounted_image/ --output results.csv --timezone "Europe/Madrid"
 ```
 
-### Output
+### El CSV de salida
 
-El CSV de salida incluye:
+Cada fila del CSV lleva estos campos:
 
 | Campo | Descripción |
 |-------|-------------|
@@ -92,18 +92,16 @@ El CSV de salida incluye:
 
 ### La "zona roja"
 
-Al ordenar los resultados cronológicamente, puedes identificar la **zona roja** — el periodo de tiempo en el que el atacante estableció sus mecanismos de persistencia. Esto te da:
+Con los resultados ordenados por fecha se ve la **zona roja**: el periodo en el que el atacante dejó sus mecanismos de persistencia. De ahí sale cuándo ocurrió la infección y qué se instaló como persistencia, y esas fechas sirven para correlacionar con otros artefactos (logs, prefetch, etc.).
 
-- **Cuándo** ocurrió la infección
-- **Qué** se instaló como persistencia
-- **Correlación** con otros artefactos (logs, prefetch, etc.)
+## Cuándo usar Boromir
 
-## ¿Cuándo usar Boromir?
-
-- **Triage inicial** — ¿Hay persistencia maliciosa en esta máquina?
-- **Post-limpieza** — ¿Hemos eliminado *todos* los mecanismos de persistencia?
-- **Hunting** — Búsqueda proactiva de persistencia en la infraestructura
-- **Formación** — Entender los 24 mecanismos de persistencia de Windows
+| Momento | Para qué |
+|---|---|
+| Triage inicial | Saber si hay persistencia maliciosa en esta máquina |
+| Después de la limpieza | Comprobar que se han eliminado todos los mecanismos de persistencia |
+| Hunting | Buscar persistencia de forma proactiva en la infraestructura |
+| Formación | Entender los 24 mecanismos de persistencia de Windows |
 
 ## Próximos posts
 

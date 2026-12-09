@@ -48,43 +48,43 @@ image: /assets/images/social/masstin.png
 
 ## The problem
 
-An attacker has compromised your network. They've moved laterally across Windows servers, Linux machines, and cloud infrastructure. Your evidence is scattered: EVTX files from 50 machines, Linux auth logs from a dozen servers, network data from your EDR. You need to reconstruct the attacker's path — every hop, every credential used, every failed attempt — and you need it **now**.
+An attacker has got into your network and moved across Windows servers, Linux machines and cloud infrastructure. The evidence is scattered: EVTX files from 50 machines, Linux auth logs from a dozen servers, network data from your EDR. You have to reconstruct the path they took, with every hop, every credential used and every failed attempt, and you have to do it quickly.
 
-Masstin parses **all** these sources and merges them into a **single chronological timeline** where a Windows RDP logon, a Linux SSH brute-force, and an EDR network connection appear side by side, in the same format, ready for analysis or graph visualization.
+Masstin parses all of these sources and merges them into a single chronological timeline. A Windows RDP logon, a Linux SSH brute-force and an EDR network connection sit side by side in the same format, ready to analyse or to load into a graph.
 
-- **Repository:** [github.com/jupyterj0nes/masstin](https://github.com/jupyterj0nes/masstin)
-- **License:** AGPL-3.0
-- **Platforms:** Windows, Linux and macOS — zero dependencies, single binary
+- Repository: [github.com/jupyterj0nes/masstin](https://github.com/jupyterj0nes/masstin)
+- License: AGPL-3.0
+- Platforms: Windows, Linux and macOS. It is a single binary with no dependencies.
 
 ---
 
-## Key Features
+## Everything it does
 
 This table is reference material: it lists everything masstin does, with technical detail you do not need to get started. If this is your first time, skip to [Install](#install) and come back when you are looking for something specific.
 
 | Feature | Description | Article |
 |---------|-------------|---------|
-| **Unified cross-OS image parsing** | **A single `parse` command auto-detects the OS of every partition** — NTFS gets Windows parsing (EVTX + UAL + VSS), ext4 gets Linux parsing (auth.log, wtmp, audit.log, **systemd-journald binary logs**, etc.) — all merged into one timeline. Point at a folder of mixed images and get a single CSV. Zero manual steps.  | [Forensic images](/en/tools/masstin-vss-recovery/) |
-| **graph-hunt: statistical detection** | Every connection after the cutoff is measured against the network's own baseline: p-values, the false discovery rate as the only parameter, Hopper classes, chain reconstruction from a seed, an analyst report. Runs straight from the CSV, no database or plugin needed | [graph-hunt](/en/tools/masstin-graph-hunt/) |
-| Multi-directory incident analysis | Analyze dozens of machines at once with multiple `-d` flags, critical for ransomware investigations | [Parse evidence](#parse-evidence) |
-| Cross-platform timeline | Windows EVTX + Linux SSH + EDR data in one timeline — `parse` merges across OS boundaries | [Windows](/en/artifacts/security-evtx-lateral-movement/) / [Linux](/en/artifacts/linux-forensic-artifacts/) / [Cortex](/en/artifacts/cortex-xdr-artifacts/) |
-| 37 Event IDs from 12 EVTX channels + Scheduled Tasks XML | Security.evtx, Terminal Services, SMBServer, SMBClient, RdpCoreTS, WinRM, WMI-Activity, Sysmon (Event 3 network connections) + remote task detection — covering RDP, SMB, Kerberos, NTLM, share access, PowerShell Remoting, WMI and Scheduled Tasks | [Security.evtx](/en/artifacts/security-evtx-lateral-movement/) / [RDP](/en/artifacts/terminal-services-evtx/) / [SMB](/en/artifacts/smb-evtx-events/) |
-| Event classification | Every event classified as `SUCCESSFUL_LOGON`, `FAILED_LOGON`, `LOGOFF` or `CONNECT` | [CSV Format — event_type](/en/tools/masstin-csv-format/) |
-| Recursive decompression | Auto-extracts ZIP/triage packages recursively (KAPE, Velociraptor, UAC, Cortex; tar / tar.gz streamed, nested in each other), handles archived logs with duplicate filenames, auto-detects common forensic passwords | [Linux artifacts — triage support](/en/artifacts/linux-forensic-artifacts/) |
-| Linux smart inference | Auto-detects hostname, infers year from `dpkg.log`, supports Debian (`auth.log`) and RHEL (`secure`), RFC3164 and RFC5424 formats | [Linux artifacts — inference](/en/artifacts/linux-forensic-artifacts/) |
-| **systemd-journald binary logs** | **Pure-Rust reader for `/var/log/journal/*.journal[~]`** — compact mode + zstd decompression. Essential on Ubuntu 22 / RHEL 8+ with SSSD + Active Directory, where `/var/log/auth.log` is empty because PAM routes auth through the journal. Walks sshd events and applies the same `Accepted`/`Failed password` regexes as text logs. Works on Windows analyst hosts without libsystemd. | [Linux artifacts — systemd-journald](/en/artifacts/linux-forensic-artifacts/#systemd-journald-binary-logs--the-missing-half-on-modern-linux) |
+| Unified cross-OS image parsing | A single `parse` command detects the OS of every partition: NTFS gets Windows parsing (EVTX + UAL + VSS) and ext4 gets Linux parsing (auth.log, wtmp, audit.log, systemd-journald binary logs, etc.), and it all ends up in one timeline. Point it at a folder of mixed images and you get a single CSV, with no manual steps. | [Forensic images](/en/tools/masstin-vss-recovery/) |
+| graph-hunt: statistical detection | Every connection after the cutoff is measured against the network's own baseline: p-values, the false discovery rate as the only parameter, Hopper classes, chain reconstruction from a seed, an analyst report. Runs straight from the CSV, no database or plugin needed | [graph-hunt](/en/tools/masstin-graph-hunt/) |
+| Multi-directory incident analysis | Analyze dozens of machines at once with multiple `-d` flags, which is what a ransomware investigation needs | [Parse evidence](#parse-evidence) |
+| Cross-platform timeline | Windows EVTX + Linux SSH + EDR data in one timeline: `parse` merges across operating systems | [Windows](/en/artifacts/security-evtx-lateral-movement/) / [Linux](/en/artifacts/linux-forensic-artifacts/) / [Cortex](/en/artifacts/cortex-xdr-artifacts/) |
+| 37 Event IDs from 12 EVTX channels + Scheduled Tasks XML | Security.evtx, Terminal Services, SMBServer, SMBClient, RdpCoreTS, WinRM, WMI-Activity, Sysmon (Event 3 network connections) + remote task detection. Covers RDP, SMB, Kerberos, NTLM, share access, PowerShell Remoting, WMI and Scheduled Tasks | [Security.evtx](/en/artifacts/security-evtx-lateral-movement/) / [RDP](/en/artifacts/terminal-services-evtx/) / [SMB](/en/artifacts/smb-evtx-events/) |
+| Event classification | Every event is classified as `SUCCESSFUL_LOGON`, `FAILED_LOGON`, `LOGOFF` or `CONNECT` | [CSV Format: event_type](/en/tools/masstin-csv-format/) |
+| Recursive decompression | Extracts ZIP and triage packages recursively (KAPE, Velociraptor, UAC, Cortex; tar / tar.gz streamed, nested in each other), handles archived logs with duplicate filenames and tries the common forensic passwords | [Linux artifacts: triage support](/en/artifacts/linux-forensic-artifacts/) |
+| Linux hostname and year inference | Detects the hostname, infers the year from `dpkg.log`, supports Debian (`auth.log`) and RHEL (`secure`), in RFC3164 and RFC5424 formats | [Linux artifacts: inference](/en/artifacts/linux-forensic-artifacts/) |
+| systemd-journald binary logs | Pure-Rust reader for `/var/log/journal/*.journal[~]`, with compact mode and zstd decompression. You need it on Ubuntu 22 / RHEL 8+ with SSSD + Active Directory, where `/var/log/auth.log` is empty because PAM routes auth through the journal. It walks the sshd events and applies the same `Accepted`/`Failed password` regexes as for text logs. Works on Windows analyst hosts without libsystemd. | [Linux artifacts: systemd-journald](/en/artifacts/linux-forensic-artifacts/#systemd-journald-binary-logs--the-missing-half-on-modern-linux) |
 | Graph visualization with noise reduction | Direct upload to Neo4j or Memgraph with connection grouping (earliest date + count) and automatic IP-to-hostname resolution | [Neo4j](/en/tools/neo4j-cypher-visualization/) / [Memgraph](/en/tools/memgraph-visualization/) |
-| Temporal path reconstruction | Cypher query to find the chronologically coherent attacker route between two nodes | [Neo4j — temporal path](/en/tools/neo4j-cypher-visualization/) / [Memgraph — temporal path](/en/tools/memgraph-visualization/) |
-| Session correlation | `logon_id` field enables matching logon/logoff events to determine session duration | [CSV Format — logon_id](/en/tools/masstin-csv-format/) |
+| Temporal path reconstruction | Cypher query to find the chronologically coherent attacker route between two nodes | [Neo4j: temporal path](/en/tools/neo4j-cypher-visualization/) / [Memgraph: temporal path](/en/tools/memgraph-visualization/) |
+| Session correlation | The `logon_id` field lets you pair logon and logoff events and work out how long a session lasted | [CSV Format: logon_id](/en/tools/masstin-csv-format/) |
 | Silent mode | `--silent` flag suppresses all output for integration with Velociraptor, SOAR platforms and automation pipelines | [Actions table](#available-actions) |
-| **Bulk evidence processing** | Point `-d` at an evidence folder — masstin recursively finds all E01/VMDK/dd images, auto-detects OS per partition, extracts all artifacts from live + VSS, per-image artifact grouping in summary. One command for an entire incident | [Forensic images](/en/tools/masstin-vss-recovery/) |
-| BitLocker detection | Detects BitLocker-encrypted partitions (`-FVE-FS-` signature) and warns the analyst — no wasted time on unreadable data | [Forensic images](/en/tools/masstin-vss-recovery/) |
-| streamOptimized VMDK | Full support for compressed VMDKs (OVA exports, cloud templates). Also handles incomplete SFTP uploads (`.filepart` fallback) | [Forensic images](/en/tools/masstin-vss-recovery/) |
-| VSS snapshot recovery | Detect and extract EVTX from Volume Shadow Copies — recover event logs deleted by attackers | [VSS recovery](/en/tools/masstin-vss-recovery/) |
-| Mounted volume support | Point `-d D:` at a mounted volume or use `--all-volumes` — live EVTX + VSS recovery from connected disks, no imaging needed | [Forensic images](/en/tools/masstin-vss-recovery/) |
-| UAL parsing | Auto-detect User Access Logging ESE databases — 3-year server logon history surviving event log clearing | [UAL](/en/tools/masstin-ual/) |
-| MountPoints2 registry | Extract NTUSER.DAT from each user profile and parse MountPoints2 — reveals user→server share connections with timestamps, survives log clearing. Dirty hive + transaction log support | [MountPoints2](/en/artifacts/mountpoints2-lateral-movement/) |
-| EVTX carving | `parse --carve` scans raw disk for EVTX chunks in unallocated space — recovers events after logs AND VSS are deleted. Implements Tier 1 (full 64 KB chunks) + Tier 2 (orphan record detection); Tier 3 (template matching) is planned. Builds synthetic EVTX files grouped by provider and parses them through the full pipeline. Three upstream parser bugs (infinite loops and multi-GB OOMs on corrupt BinXML) were reported and fixed in evtx 0.11.2; masstin keeps thread isolation + `catch_unwind` + `--skip-offsets` as a belt-and-suspenders safety net | [EVTX carving](/en/tools/evtx-carving-unallocated/) |
+| Bulk evidence processing | Point `-d` at an evidence folder. Masstin recursively finds all E01/VMDK/dd images, detects the OS of each partition, extracts all artifacts from the live volume and from VSS, and groups the artifacts per image in the summary. One command for an entire incident | [Forensic images](/en/tools/masstin-vss-recovery/) |
+| BitLocker detection | Detects BitLocker-encrypted partitions (`-FVE-FS-` signature) and warns the analyst, so no time goes into unreadable data | [Forensic images](/en/tools/masstin-vss-recovery/) |
+| streamOptimized VMDK | Reads compressed VMDKs (OVA exports, cloud templates). Also handles incomplete SFTP uploads (`.filepart` fallback) | [Forensic images](/en/tools/masstin-vss-recovery/) |
+| VSS snapshot recovery | Detects Volume Shadow Copies and extracts their EVTX, which recovers event logs the attacker deleted | [VSS recovery](/en/tools/masstin-vss-recovery/) |
+| Mounted volume support | Point `-d D:` at a mounted volume or use `--all-volumes`: live EVTX and VSS recovery from connected disks, without taking an image | [Forensic images](/en/tools/masstin-vss-recovery/) |
+| UAL parsing | Detects User Access Logging ESE databases: 3 years of server logon history that survive event log clearing | [UAL](/en/tools/masstin-ual/) |
+| MountPoints2 registry | Extracts NTUSER.DAT from each user profile and parses MountPoints2, which holds user→server share connections with timestamps and survives log clearing. Handles dirty hives and transaction logs | [MountPoints2](/en/artifacts/mountpoints2-lateral-movement/) |
+| EVTX carving | `parse --carve` scans the raw disk for EVTX chunks in unallocated space, and recovers events after both the logs and the VSS have been deleted. Implements Tier 1 (full 64 KB chunks) + Tier 2 (orphan record detection); Tier 3 (template matching) is planned. Builds synthetic EVTX files grouped by provider and parses them through the full pipeline. Three upstream parser bugs (infinite loops and multi-GB OOMs on corrupt BinXML) were reported and fixed in evtx 0.11.2; masstin keeps thread isolation + `catch_unwind` + `--skip-offsets` as an extra safety net | [EVTX carving](/en/tools/evtx-carving-unallocated/) |
 | Transparent reporting | CLI shows artifact discovery, processing progress, hostname/year inferences and per-artifact event counts | [Parse evidence](#parse-evidence) |
 
 ---
@@ -93,7 +93,7 @@ This table is reference material: it lists everything masstin does, with technic
 
 ### Download pre-built binary (recommended)
 
-> **No Rust toolchain needed.** Just download and run.
+> You do not need the Rust toolchain: download the binary and run it.
 
 | Platform | Download |
 |----------|----------|
@@ -102,7 +102,7 @@ This table is reference material: it lists everything masstin does, with technic
 | macOS (Apple Silicon) | [`masstin-macos-arm64`](https://github.com/jupyterj0nes/masstin/releases/latest) |
 | macOS (Intel) | [`masstin-macos-x86_64`](https://github.com/jupyterj0nes/masstin/releases/latest) |
 
-Go to [**Releases**](https://github.com/jupyterj0nes/masstin/releases) and download the binary for your platform. That's it.
+Go to [Releases](https://github.com/jupyterj0nes/masstin/releases) and download the binary for your platform.
 
 The binary is a console program: it has no installer and it does not open with a double click. To use it:
 
@@ -177,38 +177,40 @@ The above needs a graph database. If you just want to look right now, masstin ha
 masstin -a view -f timeline.csv
 ```
 
-The graph shows you who talked to whom. The next question is usually a different one: if someone got in through this machine, how far could they get? And the other way round: this server is compromised, so where did they come in?
+The graph shows you who talked to whom. What you want to know next is usually something else: how far someone could get after coming in through this machine or, the other way round, where they came in to reach a server that is compromised.
 
-**Tools › Paths** answers both. Pick an origin and a destination and you get the chains of logins that join them, shortest first. Or pick only the origin and press **Everything from the origin**: you get a tree of everything reachable from there, branch by branch, with the account and the time of every hop. **Everything into the destination** does the same thing backwards.
+Tools › Paths covers both. Pick an origin and a destination and you get the chains of logins that join them, shortest first. Or pick only the origin and press "Everything from the origin": you get a tree of everything reachable from there, branch by branch, with the account and the time of every hop. "Everything into the destination" does the same thing backwards.
 
-You do not need to know where to start, either. Leave the origin box empty, type an account, and the tree starts at every machine where that account begins to move. Tick **the same account all along** and each chain is one single account from start to finish.
+You do not need to know where to start, either. Leave the origin box empty, type an account, and the tree starts at every machine where that account begins to move. Tick "the same account all along" and each chain is one single account from start to finish.
 
 Hops can be chained in two ways:
 
-- **By time.** A hop leaves a machine after the one that came into it, within a margin (24 hours by default). This is "what could have happened". It finds a lot, and you have to read it with care.
-- **By session (logon ID).** The hop has to be tied to the session the previous one opened. Either of two proofs will do: the machine itself wrote down that this session made the connection (a 4648 on Windows, an auditd `connect` on Linux), or the hop leaves while the session is still open, between its logon and its logoff.
+| Mode | When a hop is chained | What it means |
+|---|---|---|
+| By time | It leaves a machine after the hop that came into it, within a margin (24 hours by default) | This is "what could have happened". It finds a lot, and you have to read it with care |
+| By session (logon ID) | It has to be tied to the session the previous hop opened | Either of two proofs will do: the machine itself wrote down that this session made the connection (a 4648 on Windows, an auditd `connect` on Linux), or the hop leaves while the session is still open, between its logon and its logoff |
 
-In the list, a hop the machine recorded as made by that session is drawn `=(account time)=>`. The rest, `-(account time)->`. In a report that difference matters: "it could have been" is one thing, "it was that session" is another.
+In the list, a hop the machine recorded as made by that session is drawn `=(account time)=>`. The rest, `-(account time)->`. In a report that difference matters, because "it could have been" and "it was that session" cannot be written the same way.
 
-Three things worth knowing before you use it:
+Worth knowing before you use it:
 
 - The search works on whatever the filters let through. With "Findings" on, only the hunt's findings count. There is a button to search the whole timeline.
-- A machine that shows up by name in some rows and by IP in others is two nodes, and the path breaks there. **Tools › Hosts and addresses** tells you whose each address is, with the evidence, and joins them when you press the button. It joins nothing by itself.
+- A machine that shows up by name in some rows and by IP in others is two nodes, and the path breaks there. Tools › Hosts and addresses tells you whose each address is, with the evidence, and joins them when you press the button. It joins nothing by itself.
 - When there is no path, the window tells you why: the origin has no login of the kind that counts, nothing comes into the destination, or what you can reach from one and what arrives at the other never meet.
 
 All of this comes with masstin 1.5.0.
 
 ### Hunt without knowing what to look for
 
-Once the timeline exists, `graph-hunt-csv` asks the question an analyst brings to the first day: of everything that happened after the compromise, what is new for this network? No database, no plugin: every window connection is measured against the baseline, the only number you choose is the false discovery rate, and the report explains each finding in words.
+Once the timeline exists, `graph-hunt-csv` covers what an analyst wants to know on the first day: what is new for this network in everything that happened after the compromise. It needs no database and no plugin. Every connection in the window is measured against the baseline, the only number you choose is the false discovery rate and the report explains each finding in words.
 
-Three terms, in plain words:
+The terms, in plain words:
 
 - **Baseline**: what the network was doing before the cutoff date (`--investigation-from`). It is taken as normal.
 - **p-value**: the probability of seeing something this unusual if it were normal activity. The smaller it is, the more unusual the connection.
 - **False discovery rate**: the share of findings you accept may be false alarms. At 5 %, out of every 100 flagged connections about 5 are expected to be nothing.
 
-No hint needed: on the public Los Alamos set (21 million logins, 749 labelled red-team events) the red-team machine comes out at rank 1 and 204 connections survive the 5 % false discovery rate. The 22-minute run is cut in the recording.
+On the public Los Alamos set (21 million logins, 749 labelled red-team events), with no hint given, the red-team machine comes out at rank 1 and 204 connections survive the 5 % false discovery rate. The 22-minute run is cut in the recording.
 
 ```bash
 masstin -a graph-hunt-csv -f timeline.csv --investigation-from "2026-03-15 00:00:00" \
@@ -224,11 +226,11 @@ How it decides, and what it found on the public LANL set, is in the [graph-hunt 
 
 ---
 
-## Available Actions
+## Available actions
 
 | Action | Description |
 |--------|-------------|
-| `parse` | **The one to use.** Reads any mix of evidence from `-d` folders and `-f` files (EVTX, triages, disk images, Linux, macOS, Winlogbeat) into one timeline. `--carve` adds the carved EVTX records, `--rules` your custom parsers. See [One action: parse](#one-action-parse) |
+| `parse` | The one to use. Reads any mix of evidence from `-d` folders and `-f` files (EVTX, triages, disk images, Linux, macOS, Winlogbeat) into one timeline. `--carve` adds the carved EVTX records, `--rules` your custom parsers. See [One action: parse](#one-action-parse) |
 | `parse-cortex` | Reads a Cortex XDR tenant's lateral movement through its API. `--cortex-sources` chooses what: network connections, the event logs the agents send and the forensic collections |
 | `parse-cortex-evtx-forensics` | Only the logs collected by Cortex XDR's forensics add-on |
 | `view` | Opens masstin's own window on one or more timelines |
@@ -237,7 +239,7 @@ How it decides, and what it found on the public LANL set, is in the [graph-hunt 
 | `load-memgraph` | Upload timeline to Memgraph for in-memory graph visualization |
 | `merge-neo4j-nodes` | Fuse two `:host` graph nodes after loading (e.g., when an IP and a hostname were not auto-unified). No APOC required |
 | `merge-memgraph-nodes` | Same as above, for Memgraph. No MAGE required |
-| `graph-hunt-csv` | **Statistical lateral movement hunt straight from the timeline CSV.** Every connection after `--investigation-from` is measured against the baseline; Benjamini-Hochberg at `--alpha` decides; `--seed` reconstructs chains, `--report` writes the analyst report. No database. See [graph-hunt post](/en/tools/masstin-graph-hunt/) |
+| `graph-hunt-csv` | Statistical lateral movement hunt straight from the timeline CSV. Every connection after `--investigation-from` is measured against the baseline; Benjamini-Hochberg at `--alpha` decides; `--seed` reconstructs chains, `--report` writes the analyst report. No database. See [graph-hunt post](/en/tools/masstin-graph-hunt/) |
 | `graph-hunt` | Same hunt on a graph loaded into Memgraph with `--ungrouped`. Everything is computed in memory; no MAGE needed |
 | `graph-hunt-neo4j` | Same hunt on Neo4j (`--db <name>` for named databases). No GDS plugin needed |
 
@@ -255,7 +257,7 @@ You don't have to pick a parser. `-a parse` takes whatever you give it, `-d` for
 
 Two things it can't guess, so you ask for them: `--carve` adds the EVTX records carved from the disk images (only the ones the live logs don't already hold), and `--rules` reads the VPN, firewall or proxy logs masstin doesn't know with your custom-parser rules. Everything ends up in the same CSV.
 
-Whatever the evidence, any EVTX whose `Provider.Name` matches a channel masstin knows is parsed — regardless of filename. Archived logs (`Security-YYYY-MM-DD-HH-MM-SS.evtx` produced by the "Archive the log when full" retention policy), operator-renamed copies, and extracts from third-party tooling all route correctly. See [Archived EVTX post](/en/tools/masstin-archived-evtx-provider-dispatch/) for the full story.
+Whatever the evidence, any EVTX whose `Provider.Name` matches a channel masstin knows is parsed, whatever the file is called. Archived logs (`Security-YYYY-MM-DD-HH-MM-SS.evtx`, the ones the "Archive the log when full" retention policy produces), copies an operator renamed and extracts from third-party tooling all reach the right parser. The detail is in the [Archived EVTX post](/en/tools/masstin-archived-evtx-provider-dispatch/).
 
 ---
 
@@ -268,25 +270,25 @@ Whatever the evidence, any EVTX whose `Provider.Name` matches a channel masstin 
 | Security.evtx (14 Event IDs) | [Security.evtx and lateral movement](/en/artifacts/security-evtx-lateral-movement/) |
 | Terminal Services EVTX | [Terminal Services EVTX](/en/artifacts/terminal-services-evtx/) |
 | SMB EVTX | [SMB EVTX events](/en/artifacts/smb-evtx-events/) |
-| WinRM, WMI-Activity + Scheduled Tasks — PowerShell Remoting (Event 6), remote WMI (Event 5858) and remotely created tasks (Author field) | [WinRM, WMI & Tasks](/en/artifacts/winrm-wmi-schtasks-lateral-movement/) |
-| MountPoints2 (NTUSER.DAT) — Remote share connections from registry — user→server with timestamps, survives log clearing | [MountPoints2](/en/artifacts/mountpoints2-lateral-movement/) |
+| WinRM, WMI-Activity + Scheduled Tasks: PowerShell Remoting (Event 6), remote WMI (Event 5858) and remotely created tasks (Author field) | [WinRM, WMI & Tasks](/en/artifacts/winrm-wmi-schtasks-lateral-movement/) |
+| MountPoints2 (NTUSER.DAT): remote share connections taken from the registry, user→server with timestamps, which survive log clearing | [MountPoints2](/en/artifacts/mountpoints2-lateral-movement/) |
 | Linux logs | [Linux forensic artifacts](/en/artifacts/linux-forensic-artifacts/) |
 | Winlogbeat JSON | [Winlogbeat artifacts](/en/artifacts/winlogbeat-elastic-artifacts/) |
 | Cortex XDR | [Cortex XDR artifacts](/en/artifacts/cortex-xdr-artifacts/) |
-| **Custom parsers (BYO logs)** | VPN, firewall, proxy, web app — define your own log format with a YAML rule file and parse it like any other source. [masstin custom parsers](/en/tools/masstin-custom-parsers/) |
+| Custom parsers (BYO logs) | VPN, firewall, proxy, web app: you define your log format in a YAML rule file and it is parsed like any other source. [masstin custom parsers](/en/tools/masstin-custom-parsers/) |
 
-### Output Format and Advanced Features
+### Output format and advanced features
 
 | Topic | Article |
 |-------|---------|
 | CSV columns, event_type, Event ID mapping, logon_id, detail | [CSV Format and Event Classification](/en/tools/masstin-csv-format/) |
 | Forensic image analysis and VSS recovery | [Recovering deleted logs from VSS](/en/tools/masstin-vss-recovery/) |
 | User Access Logging (UAL) | [Server access history from ESE databases](/en/tools/masstin-ual/) |
-| vshadow-rs — pure Rust VSS parser | [vshadow-rs](/en/tools/vshadow-rs/) |
-| Triage detection (KAPE / Velociraptor / Cortex) — automatic recognition of triage packages inside `parse` | [Triage detection in masstin](/en/tools/masstin-triage-detection/) |
-| **graph-hunt** — statistical lateral movement detection: p-values against the network's own baseline, false discovery rate, Hopper classes, seed chains, analyst report; from the CSV, Memgraph or Neo4j, no plugins | [graph-hunt in masstin](/en/tools/masstin-graph-hunt/) |
+| vshadow-rs, pure Rust VSS parser | [vshadow-rs](/en/tools/vshadow-rs/) |
+| Triage detection (KAPE / Velociraptor / Cortex): `parse` recognises triage packages by itself | [Triage detection in masstin](/en/tools/masstin-triage-detection/) |
+| graph-hunt, statistical lateral movement detection: p-values against the network's own baseline, false discovery rate, Hopper classes, seed chains, analyst report; from the CSV, Memgraph or Neo4j, no plugins | [graph-hunt in masstin](/en/tools/masstin-graph-hunt/) |
 
-### Graph Databases
+### Graph databases
 
 | Database | Article |
 |----------|---------|

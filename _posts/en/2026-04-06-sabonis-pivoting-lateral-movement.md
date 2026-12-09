@@ -12,42 +12,44 @@ description: "Sabonis is a Python DFIR tool that parses EVTX, PCAP, and Squid pr
 comments: true
 ---
 
-## Why "Sabonis"?
+## Where the name comes from
 
-Arvydas Sabonis was one of the greatest pivots in basketball history. His ability to read the game, connect his teammates, and find the impossible pass made him unique. This tool does exactly that: it **pivots on forensic data** to find the lateral movement connections that other analyses miss.
+Arvydas Sabonis was one of the greatest pivots in basketball history. He read the game, connected his teammates and found passes that looked impossible. The tool takes its name from him because it pivots on forensic data to find the lateral movement connections that other analyses miss.
 
-## What is Sabonis?
+## What Sabonis is
 
-Sabonis is a DFIR tool written in **Python** that provides a fast way to parse EVTX, PCAP, and Squid proxy log files, extracting exclusively the information related to **lateral movement**.
+Sabonis is a DFIR tool written in Python for parsing EVTX, PCAP and Squid proxy log files quickly. From all of them it takes only the information that has to do with lateral movement.
 
-- **Repository:** [github.com/jupyterj0nes/sabonis](https://github.com/jupyterj0nes/sabonis)
-- **License:** GPLv3
-- **Language:** Python
+- Repository: [github.com/jupyterj0nes/sabonis](https://github.com/jupyterj0nes/sabonis)
+- License: GPLv3
+- Language: Python
 
-> **Note:** Sabonis has been succeeded by [masstin](/en/tools/masstin-lateral-movement-rust/), its Rust rewrite, faster and with many more supported artifacts. If you're starting a new project, we recommend masstin. Sabonis remains relevant for understanding the underlying logic and for environments where Python is more convenient.
+> **Note:** Sabonis has been succeeded by [masstin](/en/tools/masstin-lateral-movement-rust/), its Rust rewrite, which is faster and supports many more artifacts. If you're starting a new project, we recommend masstin. Sabonis is still useful for understanding the logic underneath and for environments where Python is more convenient.
 
 ## Supported data sources
 
-Sabonis combined three sources that none of our other tools read at the time (masstin covers all of them today):
+Sabonis combined three sources that none of our other tools read at the time (masstin covers all of them today).
 
 ### Windows Event Logs (.evtx)
 
-Extracts and merges lateral movement from **several EVTX file types**:
+It extracts and merges lateral movement from several EVTX file types:
 
-- **Security.evtx** — Logons (4624), failed logons (4625), explicit logons (4648)
-- **TerminalServices** — RDP sessions
-- **SMBServer/SMBClient** — Network share access
-- **System.evtx** — Remotely installed services
-- **WinRM** — Remote execution
-- **PowerShell** — Remote script blocks
+| Log | What it takes |
+|---|---|
+| Security.evtx | Logons (4624), failed logons (4625), explicit logons (4648) |
+| TerminalServices | RDP sessions |
+| SMBServer/SMBClient | Network share access |
+| System.evtx | Remotely installed services |
+| WinRM | Remote execution |
+| PowerShell | Remote script blocks |
 
 ### Network captures (PCAP)
 
-Extracts all lateral movements from PCAP files, identifying inter-machine connections by protocol.
+It extracts all lateral movements from PCAP files, identifying the connections between machines by protocol.
 
 ### Squid proxy logs
 
-Parses Squid proxy events to correlate network activity with host artifacts.
+It parses Squid proxy events to correlate network activity with host artifacts.
 
 ## Workflow
 
@@ -82,7 +84,7 @@ python sabonis.py parse evtx --directory --source_artifact /evidence/xml/ --csv_
   --timezone "Europe/Madrid"
 ```
 
-**Tested in November 2026** on the logs of a server in our lab, on Linux. `pivotfoot.sh` converted seven logs to XML and `parse evtx --directory` wrote 2,323 rows (1,268 logons 4624, 758 logoffs 4634, 262 events 4648 and the rest RDP). With `--ignore_local`, 469 were left. Two things to bear in mind:
+We tested it in November 2026 on the logs of a server in our lab, on Linux. `pivotfoot.sh` converted seven logs to XML and `parse evtx --directory` wrote 2,323 rows (1,268 logons 4624, 758 logoffs 4634, 262 events 4648 and the rest RDP). With `--ignore_local`, 469 were left. Two problems came up in that test:
 
 - Sabonis uses a pandas function that disappeared in version 2. Install it with `pandas` 1.5 (`pip install "pandas<2" "numpy<2"`), or it fails on the first log.
 - With `--timezone` the run ended with an error while interpreting the dates. Without that option, times come out in UTC.
@@ -101,24 +103,20 @@ You need a Neo4j instance running and reachable at that address first. The user'
 
 <p class="video-cap">Real rows sabonis gets out of the logs of a lab server: a remote desktop session by ryan.devlead from 10.10.0.37, followed event by event (131, 1149, 4648, 4624, 21, 22, 24).</p>
 
-## Key options
+## Filtering and time zone options
 
 | Option | Description |
 |--------|-------------|
-| `--ignore_local` | Filters local connections, showing only remote ones |
-| `--exclusionlist` | List of IPs/hosts to exclude from analysis |
-| `--focuslist` | List of IPs/hosts to focus on exclusively |
-| `--timezone` | Standardize timestamps across time zones |
+| `--ignore_local` | Filters out local connections and leaves only the remote ones |
+| `--exclusionlist` | List of IPs/hosts to exclude from the analysis |
+| `--focuslist` | List of IPs/hosts to restrict the analysis to |
+| `--timezone` | Brings timestamps from different time zones to a single one |
 
-## The Neo4j advantage
+## Why load it into Neo4j
 
-When you have 20 machines, each with thousands of logon events, CSV tables become unmanageable. In Neo4j:
+With 20 machines, each with thousands of logon events, CSV tables stop being manageable. In Neo4j each machine is a node and each lateral connection is a relationship, and you can run queries such as *"What machines did user ADMIN touch in the last 24 hours?"*.
 
-- Each **machine** is a node
-- Each **lateral connection** is a relationship
-- You can query things like: *"What machines did user ADMIN touch in the last 24 hours?"*
-
-The repository includes a **Cypher Playbook** with pre-built queries for the most common investigation scenarios.
+The repository includes a Cypher Playbook with ready-made queries for the most common investigation scenarios.
 
 ## Upcoming posts
 

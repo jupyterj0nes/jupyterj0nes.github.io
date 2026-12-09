@@ -8,23 +8,21 @@ order: 20
 lang: es
 ref: artifact-winlogbeat
 tags: [winlogbeat, lateral-movement, dfir, masstin, siem, elastic, json]
-description: "Como aprovechar los logs de Winlogbeat en formato JSON para detectar movimiento lateral, y como masstin parsea estos artefactos."
+description: "Cómo aprovechar los logs de Winlogbeat en formato JSON para detectar movimiento lateral, y cómo masstin parsea estos artefactos."
 comments: true
 ---
 
-## Más allá del EVTX nativo: logs reenviados al SIEM
+## Logs reenviados al SIEM en lugar del EVTX nativo
 
-En un entorno empresarial real, los artefactos forenses no siempre están disponibles en su formato nativo. Los Windows Event Logs se reenvían a SIEMs mediante agentes como **Winlogbeat**, transformándolos a formato JSON. Para un analista forense, saber parsear estos formatos es tan importante como conocer los Event IDs nativos.
+En una empresa los artefactos forenses no siempre están en su formato nativo. Los Windows Event Logs se reenvían a los SIEM con agentes como Winlogbeat, que los transforman a JSON. Para un analista forense, saber parsear esos formatos importa tanto como conocer los Event IDs nativos: de poco sirve saber que el 4624 indica un logon si no puedes sacarlo de un JSON de Winlogbeat cuando los EVTX originales ya no están.
 
-De nada sirve saber que el 4624 indica un logon si no puedes extraerlo de un JSON de Winlogbeat cuando los EVTX originales ya no están disponibles.
-
-[Masstin](/es/tools/masstin-lateral-movement-rust/) soporta Winlogbeat JSON como fuente de entrada, permitiendo integrar logs reenviados en la misma timeline de movimiento lateral.
+[Masstin](/es/tools/masstin-lateral-movement-rust/) admite el JSON de Winlogbeat como fuente de entrada, de modo que los logs reenviados entran en la misma timeline de movimiento lateral.
 
 ---
 
-## ¿Qué es Winlogbeat?
+## Qué es Winlogbeat
 
-Winlogbeat es un agente ligero de Elastic que reenvía Windows Event Logs a Elasticsearch, Logstash u otros destinos. Convierte cada evento EVTX a un documento JSON estructurado, manteniendo todos los campos del evento original pero reorganizándolos en la jerarquía de campos del Elastic Common Schema (ECS).
+Winlogbeat es un agente ligero de Elastic que reenvía Windows Event Logs a Elasticsearch, Logstash u otros destinos. Convierte cada evento EVTX en un documento JSON estructurado. Mantiene todos los campos del evento original, pero los reorganiza en la jerarquía de campos del Elastic Common Schema (ECS).
 
 ---
 
@@ -71,7 +69,7 @@ Un evento 4624 de Security.evtx en formato Winlogbeat tiene esta estructura:
 
 ---
 
-## Campos clave para movimiento lateral
+## Campos que importan para movimiento lateral
 
 | Campo Winlogbeat | Campo EVTX original | Uso forense |
 |-----------------|---------------------|------------|
@@ -88,10 +86,10 @@ Un evento 4624 de Security.evtx en formato Winlogbeat tiene esta estructura:
 
 ## Cómo masstin parsea Winlogbeat
 
-Masstin reconoce automáticamente los archivos JSON de Winlogbeat y extrae los campos relevantes para movimiento lateral. El formato JSON puede venir en dos variantes:
+Masstin reconoce por su cuenta los archivos JSON de Winlogbeat y extrae los campos que hacen falta para movimiento lateral. El JSON puede venir en dos variantes:
 
-1. **NDJSON (Newline Delimited JSON):** Un documento JSON por línea, típico de exportaciones de Elasticsearch.
-2. **JSON array:** Un array de documentos, menos común pero soportado.
+1. NDJSON (Newline Delimited JSON): un documento JSON por línea, lo habitual en las exportaciones de Elasticsearch.
+2. JSON array: un array de documentos, menos común pero soportado.
 
 ```bash
 masstin -a parse -d /ruta/con/winlogbeat/ -o timeline.csv
@@ -99,9 +97,9 @@ masstin -a parse -d /ruta/con/winlogbeat/ -o timeline.csv
 
 El nombre de los ficheros da igual. Masstin recorre la carpeta, abre los que terminan en `.json`, `.ndjson` o `.jsonl` y mira su contenido: si dentro hay eventos de Windows con los campos de Winlogbeat (`winlog.event_id`, `winlog.channel`, `winlog.event_data.*`), los lee.
 
-Masstin mapea los campos ECS/Winlogbeat a su formato normalizado interno, por lo que los eventos de Winlogbeat aparecen en la timeline con la misma estructura que los parseados directamente desde EVTX.
+Masstin mapea los campos ECS/Winlogbeat a su formato normalizado interno, así que los eventos de Winlogbeat salen en la timeline con la misma estructura que los parseados directamente desde EVTX.
 
-> **Ventaja práctica:** Cuando no tienes acceso a los EVTX originales (rotados, eliminados o inaccesibles), los datos reenviados por Winlogbeat a Elasticsearch pueden ser tu única fuente de eventos. Masstin te permite trabajar con ellos directamente.
+> Cuando no tienes acceso a los EVTX originales (rotados, eliminados o inaccesibles), los datos que Winlogbeat reenvió a Elasticsearch pueden ser tu única fuente de eventos. Masstin trabaja con ellos directamente.
 
 ---
 
@@ -109,26 +107,20 @@ Masstin mapea los campos ECS/Winlogbeat a su formato normalizado interno, por lo
 
 | Escenario | Qué hacer |
 |-----------|----------|
-| EVTX originales disponibles | Parsear directamente con masstin -- más eficiente |
+| EVTX originales disponibles | Parsearlos directamente con masstin, que es más eficiente |
 | Solo datos en Elasticsearch | Exportar como NDJSON y parsear con masstin |
-| EVTX parcialmente rotados | Combinar EVTX disponibles + export de Winlogbeat para completar gaps |
+| EVTX parcialmente rotados | Combinar los EVTX disponibles con el export de Winlogbeat para cubrir los huecos |
 | Investigación retroactiva | Los datos de Winlogbeat en el SIEM pueden cubrir meses de retención |
 
 Este artículo no cubre cómo sacar los documentos de Elasticsearch: eso se hace con las herramientas de exportación del propio Elastic. Lo que masstin necesita del resultado es un fichero con un documento JSON por línea (NDJSON) en el que cada documento conserve su bloque `winlog`.
 
 ---
 
-## Tabla resumen
+## EVTX nativo frente a Winlogbeat
 
 | Fuente | Formato | Qué aporta | Limitaciones |
 |--------|---------|-----------|-------------|
 | EVTX nativo | Binario (.evtx) | Datos completos, todos los campos | Requiere tener los ficheros `.evtx` (de la máquina, de un triage o de una imagen); la rotación de logs borra los eventos antiguos |
 | Winlogbeat | JSON (NDJSON) | Retención extendida en SIEM | Puede faltar contexto si no se reenvían todos los campos |
 
----
-
-## Conclusión
-
-En una investigación real, raramente tienes la suerte de tener todos los EVTX originales de todas las máquinas. Los logs reenviados por Winlogbeat pueden ser la diferencia entre tener visibilidad o tener puntos ciegos.
-
-[Masstin](/es/tools/masstin-lateral-movement-rust/) está diseñado para trabajar con esta realidad, aceptando exportaciones JSON de Winlogbeat y unificándolas en la misma timeline de movimiento lateral que los EVTX nativos.
+En una investigación es raro tener los EVTX originales de todas las máquinas, y los logs que reenvió Winlogbeat cubren parte de lo que de otro modo serían puntos ciegos. Por eso [masstin](/es/tools/masstin-lateral-movement-rust/) acepta las exportaciones JSON de Winlogbeat y las une en la misma timeline de movimiento lateral que los EVTX nativos.

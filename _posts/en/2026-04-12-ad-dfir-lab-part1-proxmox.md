@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AD DFIR Lab — Part 1: From Bare Metal to Proxmox"
+title: "AD DFIR Lab, Part 1. From Bare Metal to Proxmox"
 date: 2026-04-12 11:00:00 +0100
 category: laboratorio
 redirect_from:
@@ -8,7 +8,7 @@ redirect_from:
 lang: en
 ref: case-ad-dfir-lab-part1
 tags: [dfir, proxmox, hetzner, zfs, lab, installation]
-description: "From a blank Hetzner dedicated server to a fully running Proxmox VE with ZFS, VLAN-aware bridge and storage ready for VMs — all automated via SSH."
+description: "From a blank Hetzner dedicated server to a running Proxmox VE with ZFS, a VLAN-aware bridge and storage ready for VMs, automated over SSH."
 comments: true
 ---
 
@@ -16,7 +16,7 @@ comments: true
 
 ## The server
 
-For this lab we use a **Hetzner AX41-NVMe** from the [Server Auction](https://www.hetzner.com/sb) (refurbished servers):
+The lab runs on a Hetzner AX41-NVMe from the [Server Auction](https://www.hetzner.com/sb), where Hetzner rents out refurbished servers:
 
 | Component | Specification |
 |-----------|---------------|
@@ -27,17 +27,17 @@ For this lab we use a **Hetzner AX41-NVMe** from the [Server Auction](https://ww
 | Location | Helsinki, Finland |
 | Cost | 38.40 EUR/month (VAT included) |
 
-64 GB of RAM is enough to run all 9 lab VMs (35 GB allocated to VMs + 4 GB for Proxmox/ZFS), and the two NVMe drives allow us to set up RAID1 for redundancy.
+64 GB of RAM fits all 9 lab VMs (35 GB allocated to the VMs and 4 GB for Proxmox and ZFS). The two NVMe drives go in RAID1, for redundancy.
 
 ## Before you start
 
-Every phase below runs a script from this series' repo, which lives at `/root/lab` on the server. So get it there first — clone it from the rescue system, and again on the freshly installed system after Step 2 of this article (Step 2 reinstalls the OS, which wipes the disk):
+Every phase below runs a script from this series' repo, which has to be at `/root/lab` on the server. You clone it twice: once from the rescue system and again on the freshly installed system after Step 2 of this article, because Step 2 reinstalls the OS and wipes the disk:
 
 ```bash
 git clone https://github.com/jupyterj0nes/ad-dfir-lab /root/lab
 ```
 
-The scripts read everything server-specific — your public IP block, the uplink NIC, the ZFS pool name, the rescue image — from `config/lab.env`, so you don't have to dig through the code to adapt them. Copy the example, fill in your values, and every `0X-*.sh` picks them up:
+The scripts read everything server-specific (your public IP block, the uplink NIC, the ZFS pool name, the rescue image) from `config/lab.env`, so you don't have to dig through the code to adapt them. Copy the example and fill in your values; every `0X-*.sh` picks them up from there:
 
 ```bash
 cp /root/lab/config/lab.env.example /root/lab/config/lab.env
@@ -52,19 +52,19 @@ The command blocks in each step are excerpts of what the script does, so you kno
 
 ## Step 1: Rescue System
 
-When Hetzner delivers the server, the first step is to boot into the **Rescue System** — a minimal Linux loaded into RAM that lets you install the operating system on the disks.
+When Hetzner delivers the server, the first step is to boot it into the **Rescue System**, a minimal Linux loaded into RAM from which you install the operating system on the disks.
 
 From the Hetzner Robot panel:
-1. **Rescue** → Activate Linux 64-bit → Note the root password
-2. **Reset** → Hardware Reset
+1. Rescue → Activate Linux 64-bit → Note the root password
+2. Reset → Hardware Reset
 
-In 2-3 minutes the server boots into rescue and you can connect via SSH:
+In 2-3 minutes the server boots into rescue and you can log in over SSH:
 
 ```bash
 ssh root@203.0.113.229
 ```
 
-What we see upon connecting:
+On login, the rescue system prints the hardware:
 
 ```
 CPU1: AMD Ryzen 5 3600 6-Core Processor (Cores 12)
@@ -73,15 +73,15 @@ Disk /dev/nvme0n1: 512 GB (=> 476 GiB)
 Disk /dev/nvme1n1: 512 GB (=> 476 GiB)
 ```
 
-Two virgin NVMe drives, no partition table.
+These are two blank NVMe drives with no partition table.
 
 ## Step 2: Install Debian with installimage
 
-Hetzner provides `installimage`, a proprietary tool that installs the operating system unattended. Our script [`01-install-proxmox.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/01-install-proxmox.sh) automates the entire process.
+Hetzner has a tool of its own, `installimage`, that installs the operating system unattended. The script [`01-install-proxmox.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/01-install-proxmox.sh) prepares it and runs it.
 
 ### Disk detection
 
-First, we detect the NVMe disks correctly. The rescue system has a loop device (a file the system presents as if it were a disk) that can confuse detection:
+First the script has to find the two NVMe disks. The rescue system also has a loop device (a file the system presents as if it were a disk) that can slip into the detection, hence the filter:
 
 ```bash
 DISKS=($(lsblk -dnpo NAME,TYPE | grep disk | grep -E "nvme|sd" | cut -d" " -f1 | head -2))
@@ -90,7 +90,7 @@ DISKS=($(lsblk -dnpo NAME,TYPE | grep disk | grep -E "nvme|sd" | cut -d" " -f1 |
 
 ### installimage configuration
 
-We generate the configuration for `installimage`:
+With the disks found, the script writes the configuration for `installimage`:
 
 ```
 DRIVE1 /dev/nvme0n1
@@ -108,21 +108,22 @@ LV vg0 swap swap swap 8G
 IMAGE /root/.oldroot/nfs/images/Debian-1213-bookworm-amd64-base.tar.gz
 ```
 
-Key points:
-- **Software RAID1** across both NVMe drives — if one fails, you don't lose the lab. RAID1 keeps the same data on both disks; "software" means Linux manages it, with no dedicated controller
-- **LVM** with a 50 GB root volume and 8 GB swap. LVM is a layer that splits the disk into logical volumes you can create and resize without repartitioning; swap is disk space the system uses when it runs out of RAM
-- The remaining space in vg0 stays free for ZFS (we'll use it later)
-- **Debian 12 Bookworm** as the base — required by Proxmox 8
+What each part of that file does:
+
+- The two NVMe drives go in software RAID1, so if one fails you don't lose the lab. RAID1 keeps the same data on both disks, and "software" means Linux manages it, with no dedicated controller.
+- LVM sits on top, with a 50 GB root volume and 8 GB of swap. LVM is a layer that splits the disk into logical volumes you can create and resize without repartitioning. Swap is disk space the system uses when it runs out of RAM.
+- The remaining space in vg0 stays free for ZFS, which is created later.
+- The base is Debian 12 Bookworm because that is what Proxmox 8 requires.
 
 ```bash
 /root/.oldroot/nfs/install/installimage -a -c /tmp/installimage-config
 ```
 
-Installation takes about 70 seconds. Then, reboot.
+Installation takes about 70 seconds. After that, reboot.
 
 ## Step 3: Install Proxmox VE
 
-After rebooting, we're on a clean Debian 12. The script [`02-configure-proxmox.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/02-configure-proxmox.sh) installs Proxmox and configures everything needed.
+After the reboot the server comes up on a clean Debian 12. The script [`02-configure-proxmox.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/02-configure-proxmox.sh) installs Proxmox and sets up the network, the storage and the tools.
 
 ### Repository and packages
 
@@ -137,11 +138,11 @@ echo "deb [arch=amd64] http://download.proxmox.com/debian/pve bookworm pve-no-su
 apt-get install -y proxmox-ve postfix open-iscsi chrony
 ```
 
-Proxmox installation takes about 3 minutes and includes the Proxmox kernel (6.8.12-20-pve), the web interface, and all virtualization tools.
+Installing Proxmox takes about 3 minutes. It brings its own kernel (6.8.12-20-pve), the web interface and the virtualization tools.
 
 ### VLAN-aware bridge
 
-A VLAN splits one physical network into several isolated virtual ones, each identified by a numeric tag. For VMs to have networking we need a bridge; Proxmox uses `vmbr0` as the main one, and we configure it as **VLAN-aware** so that single bridge can carry several VLANs — one segment per VM group. This configuration goes in `/etc/network/interfaces`, Debian's network file:
+A VLAN splits one physical network into several isolated virtual ones, each identified by a numeric tag. VMs need a bridge to have networking, and Proxmox uses `vmbr0` as the main one. We configure it as **VLAN-aware** so that this single bridge carries several VLANs, one segment per VM group. The configuration goes in `/etc/network/interfaces`, Debian's network file:
 
 ```
 auto vmbr0
@@ -159,7 +160,7 @@ With `bridge-vlan-aware yes`, each VM can have its own VLAN tag. Domain VMs will
 
 ### ZFS for VM storage
 
-ZFS is a combined filesystem and volume manager: it stores the VM disks and, because it works copy-on-write, can freeze or roll back their exact state in an instant. That's why it gives us snapshots, compression, and the ability to revert the entire lab to a clean state in seconds. We use the free LVM space:
+ZFS is a filesystem and a volume manager in one. It stores the VM disks and, because it works copy-on-write, can freeze or roll back their exact state in an instant. That is where the instant snapshots, the compression and reverting the entire lab to a clean state in seconds come from. The pool is created on the space left free in LVM:
 
 ```bash
 # Create logical volume with 90% of free space
@@ -174,7 +175,7 @@ zfs create -p vmstore/images
 zfs create -p vmstore/templates
 ```
 
-Then register the pool in Proxmox:
+The pool is then registered in Proxmox:
 
 ```bash
 pvesm add zfspool local-zfs -pool vmstore/images -content images,rootdir
@@ -188,7 +189,7 @@ apt-get install -y vim htop tmux wget curl git unzip \
     python3 python3-pip python3-venv jq
 ```
 
-After a final reboot into the Proxmox kernel, we have:
+After one last reboot, now into the Proxmox kernel, the server looks like this:
 
 ```
 pve-manager/8.4.18 (running kernel: 6.8.12-20-pve)
@@ -200,7 +201,7 @@ Storage:
 
 ## Step 4: Download ISOs
 
-The script [`03-download-isos.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/03-download-isos.sh) downloads all required ISOs. Linux ISOs download directly, and for Windows we discovered that direct Microsoft CDN URLs work with `wget`:
+The script [`03-download-isos.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/03-download-isos.sh) downloads the ISOs the lab needs. The Linux ones download directly. For Windows we found that there are direct Microsoft CDN URLs that work with `wget`:
 
 | ISO | Size | Download |
 |-----|------|----------|
@@ -218,15 +219,11 @@ wget --user-agent="Mozilla/5.0" -O windows-server-2019.iso \
     "https://software-download.microsoft.com/download/pr/17763.737.190906-2324.rs5_release_svc_refresh_SERVER_EVAL_x64FRE_en-us_1.iso"
 ```
 
-Total: **24 GB** of ISOs, downloaded in about 10 minutes thanks to Hetzner's bandwidth.
+That adds up to 24 GB of ISOs, which on Hetzner's bandwidth download in about 10 minutes.
 
 ## Resumable scripts
 
-An important detail about the automation: all scripts use a **checkpoint system** ([`lib-state.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/lib-state.sh)) that allows:
-
-- **Resuming** from the last completed step if something fails
-- **Skipping** already completed steps on re-run
-- **Inspecting** each phase's state
+All the scripts use a checkpoint system ([`lib-state.sh`](https://github.com/jupyterj0nes/ad-dfir-lab/blob/master/scripts/lib-state.sh)). If something fails, the script resumes from the last completed step, a re-run skips the steps that are already done, and you can inspect the state of each phase:
 
 ```bash
 $ bash 02-configure-proxmox.sh
@@ -241,23 +238,23 @@ $ bash 02-configure-proxmox.sh
   ...
 ```
 
-If the SSH connection drops or there's a temporary error, just re-run the script and it continues where it left off.
+If the SSH connection drops or there is a temporary error, you run the script again and it carries on where it left off.
 
-## Result
+## What the server looks like now
 
-At the end of this phase we have:
+At the end of this phase the server has:
 
-- **Proxmox VE 8.4** running on Debian 12
-- **ZFS** with 364 GB available for VMs (lz4 compression)
-- **Bridge vmbr0** VLAN-aware, ready for network segmentation
-- **7 ISOs** downloaded and ready to create VMs
-- **Web interface** accessible at `https://IP:8006`
-- Everything **automated and documented** in 3 resumable scripts
+- Proxmox VE 8.4 running on Debian 12
+- ZFS with 364 GB available for VMs (lz4 compression)
+- The vmbr0 bridge, VLAN-aware and ready to separate networks
+- 7 ISOs downloaded for creating the VMs
+- The web interface at `https://IP:8006`
+- All of the above done by 3 resumable scripts
 
-Total time: **about 20 minutes** from blank server.
+From the blank server it takes about 20 minutes.
 
 ---
 
-*Next: [Part 2 — The Seven Kingdoms: Deploying Windows VMs with Unattended Install]({% post_url en/2026-04-12-ad-dfir-lab-part2-windows-vms %})*
+*Next: [Part 2: The Seven Kingdoms: Deploying Windows VMs with Unattended Install]({% post_url en/2026-04-12-ad-dfir-lab-part2-windows-vms %})*
 
-*Previous: [Introduction — The Iron Throne of DFIR]({% post_url en/2026-04-12-ad-dfir-lab-intro %})*
+*Previous: [Introduction: The Iron Throne of DFIR]({% post_url en/2026-04-12-ad-dfir-lab-intro %})*

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AD DFIR Lab — Part 4: Crowning the Domain Controllers — Active Directory con GOAD"
+title: "AD DFIR Lab, Part 4. Crowning the Domain Controllers: Active Directory con GOAD"
 date: 2026-04-13 10:00:00 +0100
 category: laboratorio
 redirect_from:
@@ -12,25 +12,25 @@ description: "Desplegamos los dos forests del lab usando los playbooks de GOAD. 
 comments: true
 ---
 
-*Esta es la Part 4 de la serie [AD DFIR Lab]({% post_url es/2026-04-12-ad-dfir-lab-intro %}). Desplegamos toda la estructura de Active Directory: dos forests, un child domain, y el cross-forest trust.*
+*Esta es la Part 4 de la serie [AD DFIR Lab]({% post_url es/2026-04-12-ad-dfir-lab-intro %}). Desplegamos toda la estructura de Active Directory: dos forests, un child domain y el cross-forest trust.*
 
 ## Por qué GOAD
 
-[GOAD (Game of Active Directory)](https://github.com/Orange-Cyberdefense/GOAD) de Orange Cyberdefense es **el** proyecto open source para entornos vulnerables de AD. Está testeado, mantenido y reproduce decenas de vulnerabilidades reales: AS-REP Roasting, Kerberoasting, ADCS ESC1-ESC13, abuso de ACLs, cross-forest trust attacks, MSSQL trusted links, etc.
+[GOAD (Game of Active Directory)](https://github.com/Orange-Cyberdefense/GOAD) de Orange Cyberdefense es el proyecto open source de referencia para entornos vulnerables de AD. Está testeado y mantenido, y reproduce decenas de vulnerabilidades que se ven en entornos de verdad: AS-REP Roasting, Kerberoasting, ADCS ESC1-ESC13, abuso de ACLs, cross-forest trust attacks, MSSQL trusted links, etc.
 
-¿Por qué no escribirlo nosotros desde cero? Porque ya está hecho y battle-tested por una empresa que vive de pentestear AD. Reinventar la rueda sería absurdo.
+No tenía sentido escribirlo nosotros desde cero. Ya está hecho, y lo ha probado a fondo una empresa que vive de pentestear AD.
 
-## El plan: usar los playbooks, ignorar el launcher
+## El plan: usar los playbooks e ignorar el launcher
 
-GOAD tiene un launcher Python (`goad.py`) que orquesta todo: provisiona VMs con Terraform/Vagrant para el provider que elijas (AWS, Azure, Proxmox, VMware...) y luego ejecuta los playbooks Ansible.
+GOAD tiene un launcher en Python (`goad.py`) que lo orquesta todo: provisiona las VMs con Terraform/Vagrant para el provider que elijas (AWS, Azure, Proxmox, VMware...) y luego ejecuta los playbooks de Ansible.
 
-**Nosotros ya tenemos las VMs**, así que **saltamos el launcher** y usamos los playbooks directamente con un inventory custom apuntando a nuestras IPs. Más rápido y con más control.
+Nosotros ya tenemos las VMs, así que nos saltamos el launcher y usamos los playbooks directamente, con un inventory propio que apunta a nuestras IPs. Es más rápido y da más control.
 
-Dos palabras de vocabulario primero. Un **forest** (bosque) es el contenedor de más alto nivel de una instalación de Active Directory; un **domain** vive dentro, y un forest puede tener varios en un árbol padre/hijo (aquí `north` es hijo de `sevenkingdoms`). Un **trust** es un enlace que permite a las cuentas de un dominio o forest autenticarse contra otro — nuestro lab tiene un trust bidireccional entre los dos forests, que es justo lo que hace posibles los ataques cross-forest. A lo largo de esta parte, los VM IDs `101`-`108` se refieren a los hosts de la tabla de VMs de la Part 2.
+Antes, algo de vocabulario. Un **forest** (bosque) es el contenedor de más alto nivel de una instalación de Active Directory. Un **domain** vive dentro, y un forest puede tener varios en un árbol padre/hijo (aquí `north` es hijo de `sevenkingdoms`). Un **trust** es un enlace que permite a las cuentas de un dominio o forest autenticarse contra otro. Nuestro lab tiene un trust bidireccional entre los dos forests, que es lo que hace posibles los ataques cross-forest. A lo largo de esta parte, los VM IDs `101`-`108` se refieren a los hosts de la tabla de VMs de la Part 2.
 
-Y dos más de la herramienta: **Ansible** configura máquinas en remoto a partir de ficheros YAML llamados **playbooks**, y el **inventory** es el fichero que le dice sobre qué máquinas actuar y cómo conectarse a ellas.
+Y de la herramienta: **Ansible** configura máquinas en remoto a partir de ficheros YAML llamados **playbooks**, y el **inventory** es el fichero que le dice sobre qué máquinas actuar y cómo conectarse a ellas.
 
-Saltarse el launcher significa que instalamos sus dos dependencias a mano: clonar GOAD y poner Ansible en el host Proxmox.
+Al saltarnos el launcher, sus dos dependencias hay que instalarlas a mano: clonar GOAD y poner Ansible en el host Proxmox.
 
 ```bash
 git clone https://github.com/Orange-Cyberdefense/GOAD /root/GOAD
@@ -40,7 +40,7 @@ pip3 install --break-system-packages pywinrm
 
 ## Adaptar las IPs
 
-GOAD upstream usa IPs específicas:
+GOAD upstream espera unas IPs concretas, y las nuestras no coincidían todas:
 
 | Host | IP GOAD | IP nuestra (antes) |
 |------|---------|-------------------|
@@ -52,7 +52,7 @@ GOAD upstream usa IPs específicas:
 | ws01 (highgarden) | 192.168.10.31 | 192.168.10.20 ✗ |
 | lx01 (oldtown) | 192.168.10.32 | DHCP ✗ |
 
-Tres habíamos puesto mal y dos eran extras de las extensiones de GOAD que no conocíamos. Solución: **renumerar nuestras VMs para que coincidan con GOAD upstream**. Así no tocamos un solo archivo de GOAD.
+Tres las habíamos puesto mal y dos eran extras de las extensiones de GOAD que no conocíamos. Lo arreglamos renumerando nuestras VMs para que coincidan con GOAD upstream, y así no hay que tocar ningún archivo de GOAD.
 
 ```bash
 # Reconfigurar IPs via guest agent (ejemplo)
@@ -64,13 +64,13 @@ qm guest exec 103 -- powershell -Command '
 '
 ```
 
-**Gotcha**: si el IP nuevo usa el mismo gateway que el viejo, `New-NetIPAddress` falla con "Instance DefaultGateway already exists". Hay que borrar la ruta antes con `Remove-NetRoute`.
+**Ojo**: si la IP nueva usa el mismo gateway que la vieja, `New-NetIPAddress` falla con "Instance DefaultGateway already exists". Hay que borrar antes la ruta con `Remove-NetRoute`.
 
 ## Inventory adaptado
 
-GOAD's playbooks asumen muchos grupos específicos en el inventory: `parent_dc`, `child_dc`, `dc`, `iis`, `mssql`, `adcs`, `trust`, `defender_on/off`, `update`, `no_update`, `laps_*`, etc. Si te falta alguno, los playbooks "saltan" silenciosamente sin ejecutar lo que toca.
+Los playbooks de GOAD dan por hecho que en el inventory hay muchos grupos concretos: `parent_dc`, `child_dc`, `dc`, `iis`, `mssql`, `adcs`, `trust`, `defender_on/off`, `update`, `no_update`, `laps_*`, etc. Si te falta alguno, los playbooks se lo saltan sin avisar y no ejecutan lo que toca.
 
-La solución limpia: copiar los grupos completos de `/root/GOAD/ad/GOAD/data/inventory` y solo override las connection vars con las nuestras:
+Lo más limpio es copiar los grupos completos de `/root/GOAD/ad/GOAD/data/inventory` y sobrescribir solo las connection vars con las nuestras:
 
 ```ini
 [default]
@@ -143,7 +143,7 @@ El bloque está cortado: el resto de grupos se copian tal cual del fichero de GO
 
 ## El problema del DNS antes de tener DNS
 
-`build.yml` —el primer playbook— necesita instalar `NuGet` desde la PowerShell Gallery. Falla con:
+`build.yml`, el primer playbook, necesita instalar `NuGet` desde la PowerShell Gallery, y falla con esto:
 
 ```
 Install-PackageProvider : No match was found for the specified search criteria
@@ -151,9 +151,9 @@ for the provider 'NuGet'. The package provider requires 'PackageManagement'
 and 'Provider' tags.
 ```
 
-¿Por qué? Las VMs tienen como DNS `192.168.10.10` (DC01), pero **DC01 todavía no es servidor DNS** — eso lo configura `ad-parent_domain.yml`. Sin DNS funcional, las VMs no pueden resolver `powershellgallery.com` ni descargar nada.
+El motivo es que las VMs tienen como DNS `192.168.10.10` (DC01), pero DC01 todavía no es servidor DNS. Eso lo configura `ad-parent_domain.yml`. Sin un DNS que funcione, las VMs no pueden resolver `powershellgallery.com` ni descargar nada.
 
-**Fix**: poner 8.8.8.8 como DNS temporal en todas las VMs Windows. GOAD ya cambiará el DNS más tarde cuando promueva los DCs:
+Se arregla poniendo 8.8.8.8 como DNS temporal en todas las VMs Windows. GOAD cambiará el DNS más tarde, cuando promueva los DCs:
 
 ```bash
 for VMID in 101 102 103 104 105 106; do
@@ -165,11 +165,11 @@ for VMID in 101 102 103 104 105 106; do
 done
 ```
 
-Y en el inventory: `force_dns_server=no` para que GOAD no nos lo resetee.
+En el inventory hay que poner además `force_dns_server=no`, para que GOAD no nos lo resetee.
 
 ## La cadena de playbooks
 
-Para la lab "GOAD" (la completa con dos forests + child + trust), el orden es:
+Para el lab "GOAD" (el completo, con dos forests, child y trust) el orden es este:
 
 ```
 1.  build.yml          — common settings, keyboard, DNS
@@ -197,7 +197,7 @@ ansible-playbook -i /root/lab/goad/inventory build.yml
 
 ## Snapshots durante el deploy
 
-Antes de cada playbook crítico, snapshot ZFS para poder revertir si algo se rompe:
+Antes de cada playbook delicado hacemos un snapshot ZFS, para poder revertir si algo se rompe:
 
 ```bash
 for VMID in 100 101 102 103 104 105 106 107 108; do
@@ -206,11 +206,11 @@ for VMID in 100 101 102 103 104 105 106 107 108; do
 done
 ```
 
-ZFS snapshots son instantáneos y prácticamente gratis en espacio (hasta que cambia mucho el contenido). Si el siguiente playbook rompe algo, `qm rollback` y vuelves al estado anterior en segundos. La sintaxis es `qm rollback <VMID> <nombre-del-snapshot>`, una vez por VM.
+Los snapshots de ZFS son instantáneos y casi no ocupan espacio, hasta que el contenido cambia mucho. Si el siguiente playbook rompe algo, con `qm rollback` vuelves al estado anterior en segundos. La sintaxis es `qm rollback <VMID> <nombre-del-snapshot>`, una vez por VM.
 
 ## Resultado tras los primeros 7 playbooks
 
-Después de `build.yml` → `ad-trusts.yml`:
+Después de ejecutar de `build.yml` a `ad-trusts.yml`:
 
 ```powershell
 # En DC01 (kingslanding)
@@ -234,7 +234,7 @@ Target: essos.local
 TrustType: Forest
 ```
 
-**Estructura completa de AD operativa**:
+Con eso la estructura de AD ya está entera y funcionando:
 
 ```
 Forest 1: sevenkingdoms.local
@@ -252,10 +252,10 @@ Forest 2: essos.local
          ↕ Cross-forest trust ↕
 ```
 
-Quedan los playbooks de datos (`ad-data.yml`, `ad-relations.yml`, `ad-acl.yml`) que crean a Jon Snow, Sansa Stark, Daenerys, Brandon Stark y demás personajes con sus passwords débiles intencionales y ACLs abusables. Y luego `adcs.yml`, `servers.yml`, `vulnerabilities.yml` para terminar la configuración vulnerable.
+Quedan los playbooks de datos (`ad-data.yml`, `ad-relations.yml`, `ad-acl.yml`), que crean a Jon Snow, Sansa Stark, Daenerys, Brandon Stark y los demás personajes, con sus passwords débiles a propósito y sus ACLs abusables. Después van `adcs.yml`, `servers.yml` y `vulnerabilities.yml`, que terminan la configuración vulnerable.
 
 ---
 
-*Siguiente: [Part 5 — The Smallfolk: usuarios, grupos y vulnerabilidades en GOAD](/es/laboratorio/ad-dfir-lab-part5-users-vulns/)*
+*Siguiente: [Part 5: The Smallfolk: usuarios, grupos y vulnerabilidades en GOAD](/es/laboratorio/ad-dfir-lab-part5-users-vulns/)*
 
-*Anterior: [Part 3 — Beyond the Wall: pfSense, VLANs and Network Segmentation]({% post_url es/2026-04-12-ad-dfir-lab-part3-pfsense %})*
+*Anterior: [Part 3: Beyond the Wall: pfSense, VLANs and Network Segmentation]({% post_url es/2026-04-12-ad-dfir-lab-part3-pfsense %})*

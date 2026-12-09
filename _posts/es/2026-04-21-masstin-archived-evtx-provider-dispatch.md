@@ -8,21 +8,21 @@ order: 50
 lang: es
 ref: tool-masstin-archived-evtx
 tags: [masstin, evtx, provider, archivados, dfir, parse, tools]
-description: "Windows rota los Security.evtx llenos en archivos Security-YYYY-MM-DD-HH-MM-SS.evtx. Los EVTX renombrados, extraídos por operador o generados por herramientas de terceros rompían silenciosamente el dispatcher por nombre de fichero de masstin. Aquí se cuenta cómo masstin ahora despacha por Provider.Name leído del XML y acepta cualquier EVTX con un provider conocido — verificado end-to-end contra los propios fixtures de test del crate evtx upstream."
+description: "Windows rota los Security.evtx llenos en archivos Security-YYYY-MM-DD-HH-MM-SS.evtx. Los EVTX renombrados, extraídos por operador o generados por herramientas de terceros rompían silenciosamente el dispatcher por nombre de fichero de masstin. Aquí se cuenta cómo masstin despacha ahora por Provider.Name leído del XML y acepta cualquier EVTX con un provider conocido, verificado end-to-end contra los propios fixtures de test del crate evtx upstream."
 comments: true
 image: /assets/images/social/masstin.png
 ---
 
 ## El fallo silencioso
 
-Un compañero me señaló `D:\evidence\archive\`. Dos ficheros zip:
+Un compañero me señaló `D:\evidence\archive\`, donde había dos ficheros zip:
 
 ```
 Security-2026-04-17-02-09-25.zip
 Security-2026-04-17-02-47-33.zip
 ```
 
-Los dos de ~80 KB, cada uno conteniendo un único EVTX con el mismo nombre dentro. Es Windows haciendo lo suyo: cuando el Security event log se llena y el canal está configurado para *"Archive the log when full, do not overwrite events"*, Windows rota el `Security.evtx` activo a `C:\Windows\System32\winevt\Logs\Archive\Security-<YYYY-MM-DD-HH-MM-SS>.evtx` y abre uno nuevo. En cualquier DC ocupado, servidor Exchange o terminal farm vas a encontrar docenas de estos — son la diferencia entre una ventana forense de 2 horas y dos meses de historial.
+Los dos de ~80 KB, cada uno con un único EVTX del mismo nombre dentro. Es Windows haciendo lo suyo: cuando el Security event log se llena y el canal está configurado para *"Archive the log when full, do not overwrite events"*, Windows rota el `Security.evtx` activo a `C:\Windows\System32\winevt\Logs\Archive\Security-<YYYY-MM-DD-HH-MM-SS>.evtx` y abre uno nuevo. En cualquier DC ocupado, servidor Exchange o terminal farm vas a encontrar docenas de estos, y son la diferencia entre una ventana forense de 2 horas y dos meses de historial.
 
 Apuntas masstin:
 
@@ -47,9 +47,9 @@ Salida:
   Events collected: 0
 ```
 
-Cero eventos. Ningún warning sobre ficheros corruptos, ningún exit code de error — solo descarte silencioso con la frase poco útil *"no relevant events found in file"*.
+Cero eventos, sin ningún warning sobre ficheros corruptos y sin exit code de error: un descarte silencioso con la frase poco útil *"no relevant events found in file"*.
 
-Este post es la historia de ese bug, por qué llevaba un tiempo allí, cómo lo pillé en un caso real, y el fix de una línea que rescató la timeline.
+El bug llevaba un tiempo ahí y lo pillé en un caso real. Lo que sigue cuenta por qué pasaba y el fix de una línea que rescató la timeline.
 
 ---
 
@@ -57,8 +57,8 @@ Este post es la historia de ese bug, por qué llevaba un tiempo allí, cómo lo 
 
 El parser EVTX de masstin hacía dos cosas sobre cada fichero que encontraba:
 
-1. **Walker**: recorrer cada directorio, abrir cada `.zip`, listar cada `.evtx` dentro. Funciona de forma transparente con ZIPs anidados (triage packages, output de collectors, lo que sea). Esta parte estaba bien — la línea `2 EVTX artifacts found` es el walker reportando éxito.
-2. **Dispatcher**: mirar el nombre del fichero, enrutar al parser correcto por match exacto de string.
+1. El walker recorre cada directorio, abre cada `.zip` y lista cada `.evtx` que hay dentro. Funciona igual con ZIPs anidados (triage packages, output de collectors, lo que sea). Esta parte estaba bien: la línea `2 EVTX artifacts found` es el walker reportando éxito.
+2. El dispatcher mira el nombre del fichero y lo enruta al parser correcto por match exacto de string.
 
 En llano: masstin decidía cómo leer cada EVTX por el nombre del fichero. Si el nombre no era exactamente uno de los que conocía, lo descartaba sin avisar.
 
@@ -75,15 +75,15 @@ match file_name.as_str() {
 }
 ```
 
-`Security-2026-04-17-02-09-25.evtx` no es `Security.evtx`. El match cae al brazo `_`, devuelve un vector vacío, el fichero queda marcado como *"no relevant events found"* y se salta. Misma historia con cualquier EVTX que un operador haya renombrado por la razón que sea: copias con timestamp, `hostname_Security.evtx`, `Security_DC01_2025-01-15.evtx`, extractos de herramientas de terceros que añaden un prefijo o un sufijo.
+`Security-2026-04-17-02-09-25.evtx` no es `Security.evtx`. El match cae al brazo `_`, devuelve un vector vacío, el fichero queda marcado como *"no relevant events found"* y se salta. Pasa lo mismo con cualquier EVTX que un operador haya renombrado por la razón que sea: copias con timestamp, `hostname_Security.evtx`, `Security_DC01_2025-01-15.evtx`, extractos de herramientas de terceros que añaden un prefijo o un sufijo.
 
-Los tests internos de masstin usaban nombres canónicos, así que nada pillaba esto. La primera vez que lo noté fue en el caso de arriba — un incidente real en producción donde había habido una rotación unas horas antes de la captura de memoria, y el único registro del 4624 inicial del atacante estaba dentro de uno de esos ficheros de archivo.
+Los tests internos de masstin usaban nombres canónicos, así que nada pillaba esto. La primera vez que lo noté fue en el caso de arriba, un incidente real en producción donde había habido una rotación unas horas antes de la captura de memoria y el único registro del 4624 inicial del atacante estaba dentro de uno de esos ficheros de archivo.
 
 ---
 
-## El fix: dispatch por Provider.Name, no por nombre de fichero
+## El fix: dispatch por Provider.Name en lugar de por nombre de fichero
 
-Un EVTX no es solo un blob. Cada record de un EVTX lleva un bloque XML `System` completo con metadatos del provider:
+Un EVTX trae dentro más información que su nombre. Cada record de un EVTX lleva un bloque XML `System` completo con metadatos del provider:
 
 ```xml
 <System>
@@ -94,11 +94,11 @@ Un EVTX no es solo un blob. Cada record de un EVTX lleva un bloque XML `System` 
 </System>
 ```
 
-El campo `Provider.Name` es **canónico e inmutable**. Microsoft lo genera a partir del manifest del propio canal. Un `Security-2026-04-17-02-09-25.evtx` archivado por la política de retención sigue llevando `Microsoft-Windows-Security-Auditing` dentro. Un operador que renombre el fichero a `Cliente-ABC_Security.evtx` no puede cambiarlo. Extraído por Velociraptor, KAPE o un script de triage forense — sigue siendo el mismo provider.
+El campo `Provider.Name` es canónico e inmutable: Microsoft lo genera a partir del manifest del propio canal. Un `Security-2026-04-17-02-09-25.evtx` archivado por la política de retención sigue llevando `Microsoft-Windows-Security-Auditing` dentro. Un operador que renombre el fichero a `Cliente-ABC_Security.evtx` no puede cambiarlo. Y si lo extrae Velociraptor, KAPE o un script de triage forense, el provider sigue siendo el mismo.
 
 En llano: ahora masstin abre el fichero, mira qué provider escribió sus eventos y elige el parser por eso, se llame como se llame el fichero.
 
-Así que el dispatcher deja de preocuparse por el nombre de fichero. Lee el segundo record, extrae `Provider.Name`, y enruta:
+Así que el dispatcher deja de mirar el nombre de fichero. Lee el segundo record, extrae `Provider.Name` y enruta:
 
 ```rust
 match provider.as_str() {
@@ -114,9 +114,9 @@ match provider.as_str() {
 }
 ```
 
-Un apunte de historia interna, que puedes saltarte: el arreglo ya estaba escrito, pero solo se usaba en un modo. La función `parse_unknown()` existía en el código desde hace un tiempo, puerta atrás de un atómico `MASSIVE_MODE` para que solo la usara el modo que recorre una carpeta de evidencia entera. El razonamiento era precaución: mantener el camino normal de los EVTX estricto y predecible, dejar el fallback agresivo detrás del flag *"off-the-leash"*. En la práctica eso significaba que una carpeta de EVTX perdía en silencio sus logs archivados, mientras que los mismos ficheros dentro de una carpeta de evidencia completa sí se recogían — una distinción que ningún usuario podía razonablemente adivinar sin leer el código fuente.
+Un apunte de historia interna, que puedes saltarte: el arreglo ya estaba escrito, pero solo se usaba en un modo. La función `parse_unknown()` existía en el código desde hace un tiempo, detrás de un atómico `MASSIVE_MODE`, para que solo la usara el modo que recorre una carpeta de evidencia entera. El razonamiento era precaución: mantener el camino normal de los EVTX estricto y predecible, dejar el fallback agresivo detrás del flag *"off-the-leash"*. En la práctica eso significaba que una carpeta de EVTX perdía en silencio sus logs archivados, mientras que los mismos ficheros dentro de una carpeta de evidencia completa sí se recogían. Era una distinción que ningún usuario podía razonablemente adivinar sin leer el código fuente.
 
-Volviendo a correr el mismo caso ahora, comando sin cambios:
+El mismo caso, relanzado ahora con el comando sin cambios:
 
 ```bash
 masstin -a parse -d D:/evidence/archive/ -o timeline.csv
@@ -138,7 +138,7 @@ masstin -a parse -d D:/evidence/archive/ -o timeline.csv
   Events collected: 245
 ```
 
-Los mismos bytes en disco, el mismo comando, 245 eventos recuperados en vez de 0.
+Con los mismos bytes en disco y el mismo comando salen 245 eventos recuperados en vez de 0.
 
 [![La comprobación en el laboratorio: un Security.evtx renombrado como lo deja el archivado automático de Windows (Archive-Security-fecha.evtx) se lee igual que el original, con sus 1.255 eventos.](/assets/images/terminal/arch.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/terminal/arch.webp)
 
@@ -146,26 +146,26 @@ Los mismos bytes en disco, el mismo comando, 245 eventos recuperados en vez de 0
 
 ---
 
-## ¿Cuánto importa esto en la práctica? Probémoslo contra upstream
+## Prueba contra los fixtures de upstream
 
 Tres palabras antes de seguir: un *crate* es una biblioteca de Rust, *upstream* es el proyecto original de esa biblioteca, y los *fixtures* son los ficheros de ejemplo que un proyecto usa en sus pruebas.
 
-La mejor validación para un parser es correrlo contra los fixtures de test que *los propios autores del parser subyacente* usan. Masstin depende del crate `evtx` de [omerbenamram](https://github.com/omerbenamram/evtx), y ese crate incluye un directorio `samples/` con ficheros EVTX reales e intencionalmente malformados para su propio test suite. Muchos tienen nombres no canónicos — `security_big_sample.evtx`, `2-system-Security-dirty.evtx`, `post-Security.evtx`, `Security_short_selected.evtx`, `Security_with_size_t.evtx`, `security_bad_string_cache.evtx`, etc. Exactamente la clase de nombres que el dispatcher antiguo descartaba.
+La mejor validación para un parser es correrlo contra los fixtures de test que usan los propios autores del parser subyacente. Masstin depende del crate `evtx` de [omerbenamram](https://github.com/omerbenamram/evtx), y ese crate incluye un directorio `samples/` con ficheros EVTX reales e intencionalmente malformados para su propio test suite. Muchos tienen nombres no canónicos: `security_big_sample.evtx`, `2-system-Security-dirty.evtx`, `post-Security.evtx`, `Security_short_selected.evtx`, `Security_with_size_t.evtx`, `security_bad_string_cache.evtx`, etc. Es la clase de nombres que el dispatcher antiguo descartaba.
 
-Un test rápido en el binario de release público `masstin-v0.14.0-macos` (pre-fix) y en un build de `main` después del fix, ambos apuntando al mismo directorio de samples de `omerbenamram/evtx`:
+Hice un test rápido con el binario de release público `masstin-v0.14.0-macos` (pre-fix) y con un build de `main` después del fix, los dos apuntando al mismo directorio de samples de `omerbenamram/evtx`:
 
 | Build | Artifacts parsed | Events collected | CSV size |
 |-------|-----------------:|-----------------:|---------:|
-| v0.14.0 release (filename-strict) | 0 | **0** | 180 B (solo cabecera) |
-| main después del fix (Provider.Name) | 9 | **11,819** | 2.3 MB |
+| v0.14.0 release (filename-strict) | 0 | 0 | 180 B (solo cabecera) |
+| main después del fix (Provider.Name) | 9 | 11,819 | 2.3 MB |
 
-El binario de release descarta silenciosamente cada uno de esos fixtures. El binario nuevo parsea nueve de ellos (los que tienen providers que masstin conoce — los otros dieciocho son logs genuinamente no-LM: CAPI2, HelloForBusiness, Shell-Core, etc., donde el dispatcher correctamente devuelve un vec vacío).
+El binario de release descarta en silencio todos esos fixtures. El binario nuevo parsea nueve, los que tienen providers que masstin conoce. Los otros dieciocho son logs que no son de movimiento lateral (CAPI2, HelloForBusiness, Shell-Core, etc.), y con ellos el dispatcher devuelve un vec vacío, que es lo correcto.
 
-Fíjate en los fixtures dirty/broken — `2-system-Security-dirty.evtx` (corrupción de chunk intencional), `security_bad_string_cache.evtx` (caché de strings roto intencional), `sample-with-irregular-bool-values.evtx` (codificación de bool inválida intencional): el dispatcher por Provider.Name extrae eventos de ellos limpiamente, porque el mismo hardening que protege al carving de chunks malformados protege también este camino.
+Fíjate en los fixtures dirty/broken: `2-system-Security-dirty.evtx` (corrupción de chunk intencional), `security_bad_string_cache.evtx` (caché de strings roto intencional) y `sample-with-irregular-bool-values.evtx` (codificación de bool inválida intencional). El dispatcher por Provider.Name extrae eventos de ellos sin problemas, porque el mismo hardening que protege al carving de chunks malformados protege también este camino.
 
 ---
 
-## Qué se parsea, qué no
+## Qué se parsea y qué no
 
 El dispatcher ahora acepta cualquier EVTX cuyo `Provider.Name` coincida con uno de los canales que masstin conoce:
 
@@ -181,22 +181,24 @@ El dispatcher ahora acepta cualquier EVTX cuyo `Provider.Name` coincida con uno 
 | `Microsoft-Windows-WinRM` | `parse_winrm` | `Microsoft-Windows-WinRM%4Operational.evtx` |
 | `Microsoft-Windows-WMI-Activity` | `parse_wmi` | `Microsoft-Windows-WMI-Activity%4Operational.evtx` |
 
-Los EVTX cuyo provider no sea ninguno de los anteriores — `Application.evtx`, `System.evtx`, Sysmon, cualquier canal ETW de tercero — siguen devolviendo un vec vacío. Están genuinamente fuera del scope de un tracker de movimiento lateral; sus providers simplemente no coinciden.
+Los EVTX cuyo provider no sea ninguno de los anteriores (`Application.evtx`, `System.evtx`, Sysmon, cualquier canal ETW de tercero) siguen devolviendo un vec vacío. Quedan fuera del scope de un tracker de movimiento lateral, y sus providers no coinciden con ninguno de la tabla.
 
-Esto significa:
+En la práctica queda así:
 
-- **Logs archivados** (`Security-<YYYY-MM-DD-HH-MM-SS>.evtx` en `winevt/Logs/Archive/`) → parsean correctamente.
-- **Copias renombradas por el operador** (`Security_DC01_2025-01-15.evtx`, `Cliente-ABC_Security.evtx`) → parsean correctamente.
-- **Output de extracción de terceros** (dumps re-zippeados de Velociraptor, layouts por máquina de KAPE `hostname_Security.evtx`, collectors de triage custom) → parsean correctamente.
-- **Sysmon y otros providers no-LM** → siguen saltándose (no es trabajo de masstin).
+| Tipo de fichero | Qué pasa |
+|---|---|
+| Logs archivados (`Security-<YYYY-MM-DD-HH-MM-SS>.evtx` en `winevt/Logs/Archive/`) | Se parsean correctamente |
+| Copias renombradas por el operador (`Security_DC01_2025-01-15.evtx`, `Cliente-ABC_Security.evtx`) | Se parsean correctamente |
+| Output de extracción de terceros (dumps re-zippeados de Velociraptor, layouts por máquina de KAPE `hostname_Security.evtx`, collectors de triage custom) | Se parsean correctamente |
+| Sysmon y otros providers no-LM | Se siguen saltando (no es trabajo de masstin) |
 
 ---
 
 ## Cuándo preocuparse por el trabajo extra
 
-El fallback es **barato**: lee el segundo record de cada fichero de nombre desconocido para aprender el provider, luego enruta. Si el provider tampoco se conoce, el fichero se salta inmediatamente sin parsear el resto de records. Para un árbol masivo de directorios lleno de EVTX no relacionados (un Application.evtx por máquina, por ejemplo), el overhead está en microsegundos por fichero.
+El fallback es barato: lee el segundo record de cada fichero de nombre desconocido para saber el provider y luego enruta. Si el provider tampoco se conoce, el fichero se salta de inmediato, sin parsear el resto de records. En un árbol masivo de directorios lleno de EVTX no relacionados (un Application.evtx por máquina, por ejemplo), el overhead es de microsegundos por fichero.
 
-Si quieres específicamente el comportamiento estricto antiguo — por velocidad en un árbol enorme donde ya sabes que los ficheros canónicos están en un sitio concreto — apunta `-d` directo a `winevt/Logs`. El walker solo abre ficheros con extensión `.evtx` o `.zip` de todos modos, así que un path dirigido hace que todo el pipeline sea proporcional al tamaño del objetivo.
+Si quieres el comportamiento estricto antiguo, por velocidad en un árbol enorme donde ya sabes que los ficheros canónicos están en un sitio concreto, apunta `-d` directo a `winevt/Logs`. El walker solo abre ficheros con extensión `.evtx` o `.zip` de todos modos, así que con un path dirigido todo el pipeline es proporcional al tamaño del objetivo.
 
 ```bash
 # Scope solo a la carpeta canónica, equivalente al comportamiento estricto antiguo
@@ -210,14 +212,14 @@ masstin -a parse -d /evidencia/C/Windows/System32/winevt/Logs \
 
 ---
 
-## Conclusiones prácticas
+## Dónde está el fix y cómo saber si te afectó
 
-1. Si alguna vez apuntaste masstin a un archivo de logs rotados, un extract de KAPE por hostname, o un dump de collector offline de Velociraptor y viste `Events collected: 0` — eso era este bug, no una timeline vacía.
-2. El fix está en `main` (commit [`9419c95`](https://github.com/jupyterj0nes/masstin/commit/9419c95)) y está en todas las versiones desde la 1.0.0. El commit es de una línea: quitar el gate `MASSIVE_MODE`, llamar a `parse_unknown` incondicionalmente.
+1. Si alguna vez apuntaste masstin a un archivo de logs rotados, a un extract de KAPE por hostname o a un dump de collector offline de Velociraptor y viste `Events collected: 0`, lo que viste fue este bug: la timeline no estaba vacía.
+2. El fix está en `main` (commit [`9419c95`](https://github.com/jupyterj0nes/masstin/commit/9419c95)) y en todas las versiones desde la 1.0.0. El commit es de una línea: quita el gate `MASSIVE_MODE` y llama a `parse_unknown` incondicionalmente.
 3. Toda la evidencia pasa por el mismo dispatch EVTX: `masstin -a parse` lee ficheros, carpetas con zips recursivos, imágenes forenses de disco (`winevt/Logs` del NTFS + VSS) y paquetes de triage de una pasada.
-4. El test canónico para la robustez de cualquier parser EVTX es una corrida contra `github.com/omerbenamram/evtx/samples/`. Vale la pena tenerlo en el bolsillo.
+4. El test canónico para la robustez de cualquier parser EVTX es una corrida contra `github.com/omerbenamram/evtx/samples/`, y vale la pena tenerlo a mano.
 
-Si estás investigando un caso ahora mismo y a masstin le pareció que no veía nada, relánzalo con una versión 1.0.0 o posterior (`masstin --version` te dice cuál tienes) — los bytes en disco son los mismos, la timeline probablemente no.
+Si estás investigando un caso ahora mismo y te pareció que masstin no veía nada, relánzalo con una versión 1.0.0 o posterior (`masstin --version` te dice cuál tienes). Los bytes en disco son los mismos, pero la timeline probablemente no lo sea.
 
 ---
 
@@ -225,7 +227,7 @@ Si estás investigando un caso ahora mismo y a masstin le pareció que no veía 
 
 | Tema | Enlace |
 |------|--------|
-| Masstin — página principal | [masstin](/es/tools/masstin-lateral-movement-rust/) |
+| Página principal de masstin | [masstin](/es/tools/masstin-lateral-movement-rust/) |
 | EVTX carving desde espacio no asignado | [EVTX carving](/es/tools/evtx-carving-unallocated/) |
 | Formato CSV y clasificación de eventos | [Formato CSV](/es/tools/masstin-csv-format/) |
 | Artefactos Security.evtx | [Security.evtx](/es/artifacts/security-evtx-lateral-movement/) |

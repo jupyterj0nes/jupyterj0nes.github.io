@@ -13,16 +13,16 @@ comments: true
 image: /assets/images/social/masstin.png
 ---
 
-## One command, any OS, any image
+## What masstin does with a forensic image
 
-A ransomware incident hits your network. You receive a folder full of forensic images — Windows domain controllers, Linux web servers, file servers — all mixed together. Traditionally, you'd need to identify each OS, mount each image, run separate tools for Windows and Linux, then manually merge the results.
+In a ransomware incident you receive a folder full of forensic images: Windows domain controllers, Linux web servers, file servers, all mixed together. The usual route is to identify the OS of each one, mount it, run one set of tools if it is Windows and another if it is Linux, and then merge the results by hand.
 
-**Masstin's `parse` does it all in one command.** It auto-detects the operating system of every partition inside every image and applies the right parser automatically:
+Masstin's `parse` does all of that in one command. It detects the operating system of every partition inside every image and applies the parser that goes with it:
 
-- **NTFS partition detected?** → Extracts EVTX + UAL from the live volume, recovers deleted logs from VSS snapshots, deduplicates
-- **ext4 partition detected?** → Extracts auth.log, secure, messages, audit.log, wtmp, btmp, lastlog, **systemd-journald binary logs** (`/var/log/journal/<machine-id>/*.journal[~]` — essential on SSSD + Active Directory hosts), infers hostname and year
+- On an NTFS partition it extracts EVTX and UAL from the live volume, recovers deleted logs from the VSS snapshots and deduplicates.
+- On an ext4 partition it extracts auth.log, secure, messages, audit.log, wtmp, btmp, lastlog and the systemd-journald binary logs (`/var/log/journal/<machine-id>/*.journal[~]`, which you need on SSSD + Active Directory hosts), and infers the hostname and the year.
 
-All results are merged into a **single chronological CSV** — Windows RDP logons and Linux SSH sessions side by side.
+All results end up merged into a single chronological CSV, with Windows RDP logons next to Linux SSH sessions.
 
 Two terms before going on:
 
@@ -42,20 +42,20 @@ masstin -a parse -d /evidence/all_machines/ -o full_timeline.csv
 
 For each image, masstin:
 
-1. **Opens the forensic image** (E01, dd/raw, VMDK or VHD/VHDX)
-2. **Finds all partitions** automatically (GPT and MBR)
-3. **Identifies the OS** per partition (NTFS signature or ext4 superblock)
-4. **Extracts Windows artifacts** from NTFS: EVTX + UAL from live volume
-5. **Recovers deleted logs** from VSS snapshots using [vshadow-rs](/en/tools/vshadow-rs/)
-6. **Extracts Linux logs** from ext4: auth.log, wtmp, audit.log, etc.
-7. **Parses each source** with its native parser
-8. **Merges and deduplicates** into a single timeline
+1. Opens the forensic image (E01, dd/raw, VMDK or VHD/VHDX).
+2. Finds all partitions on its own (GPT and MBR).
+3. Identifies the OS of each partition (NTFS signature or ext4 superblock).
+4. Extracts the Windows artifacts from NTFS: EVTX and UAL from the live volume.
+5. Recovers deleted logs from the VSS snapshots using [vshadow-rs](/en/tools/vshadow-rs/).
+6. Extracts the Linux logs from ext4: auth.log, wtmp, audit.log, etc.
+7. Parses each source with its native parser.
+8. Merges and deduplicates everything into a single timeline.
 
 ![masstin output on a forensic image](/assets/images/masstin_cli_parse_image.png){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}
 
-## Example
+## Example: a 50 GB image with cleared logs
 
-Processing a 50 GB E01 image of a Windows Server where the attacker had cleared the event logs. The table counts two different things: the "EVTX" and "Total" rows count log **files**, and the "Events" rows count the **records** inside those files.
+This is the result of processing a 50 GB E01 image of a Windows Server where the attacker had cleared the event logs. The table counts two different things: the "EVTX" and "Total" rows count log files, and the "Events" rows count the records inside those files.
 
 | Metric | Result |
 |--------|--------|
@@ -67,15 +67,15 @@ Processing a 50 GB E01 image of a Windows Server where the attacker had cleared 
 | Total | 424 EVTX files |
 | Events from live | 6,947 |
 | Events recovered from VSS | 34,586 |
-| **Total unique events** | **41,533** |
+| Total unique events | 41,533 |
 | Duplicates removed | 1,406 |
-| **Processing time** | **~5 seconds** |
+| Processing time | ~5 seconds |
 
-The VSS snapshot contained **34,586 events that were no longer on the live volume** — including the Security.evtx with full authentication history that the attacker had cleared.
+The VSS snapshot contained 34,586 events that were no longer on the live volume, among them those of the Security.evtx with the full authentication history that the attacker had cleared.
 
-## Descriptive source tracking
+## Tracking where each event came from
 
-Every event in the output CSV includes a descriptive `log_filename` that tells you exactly where it came from — for both Windows and Linux sources:
+Every event in the output CSV carries a descriptive `log_filename` that tells you exactly where it came from, for Windows and Linux sources alike:
 
 ```
 HRServer_Disk0.e01:live:Security.evtx                    ← Windows: live volume
@@ -85,11 +85,11 @@ kali-linux.vmdk:partition_0:/var/log/auth.log             ← Linux: auth.log fr
 ubuntu-server.e01:partition_0:/var/log/wtmp               ← Linux: wtmp login records
 ```
 
-This allows the analyst to immediately distinguish between current evidence, recovered evidence, and the operating system of origin.
+With that the analyst can tell current evidence from recovered evidence at a glance, and see which operating system each row comes from.
 
-## Multiple images, mixed operating systems
+## Several images with mixed operating systems
 
-For large-scale incidents, point masstin at any combination of Windows and Linux forensic images:
+In large incidents you can point masstin at any combination of Windows and Linux forensic images:
 
 ```bash
 masstin -a parse \
@@ -100,19 +100,19 @@ masstin -a parse \
   -o full-incident-timeline.csv
 ```
 
-Each image is processed independently: partitions detected, OS identified per partition, appropriate artifacts extracted (EVTX + UAL + VSS for Windows, auth.log + wtmp for Linux), and everything merged into a single timeline spanning all machines and operating systems.
+Each image is processed on its own: its partitions are detected, the OS of each one is identified and the artifacts that go with it are extracted (EVTX, UAL and VSS for Windows; auth.log and wtmp for Linux). Then everything is merged into a single timeline spanning all machines and operating systems.
 
-Or simply point at an evidence folder:
+You can also point it at an evidence folder:
 
 ```bash
 masstin -a parse -d /evidence/ -o timeline.csv
 ```
 
-Masstin recursively finds all E01, VMDK, VHD/VHDX and dd/raw images in the folder, auto-detects the OS of each, and produces one unified CSV.
+Masstin searches the folder recursively for all E01, VMDK, VHD/VHDX and dd/raw images, detects the OS of each one and produces a single CSV.
 
 ## Failed logon details
 
-When masstin encounters a failed logon (Event 4625), the `detail` column now shows a human-readable description:
+When masstin encounters a failed logon (Event 4625), the `detail` column shows a human-readable description:
 
 | detail | Meaning |
 |--------|---------|
@@ -124,39 +124,39 @@ When masstin encounters a failed logon (Event 4625), the `detail` column now sho
 
 ## BitLocker detection
 
-Masstin automatically detects BitLocker-encrypted partitions by reading the Volume Boot Record signature. BitLocker replaces the standard `NTFS    ` signature at VBR offset 3 with `-FVE-FS-`. When detected, masstin:
+Masstin detects BitLocker-encrypted partitions by reading the Volume Boot Record signature. BitLocker replaces the standard `NTFS    ` signature at VBR offset 3 with `-FVE-FS-`. When it finds one, masstin:
 
-- Shows a **yellow warning** with the exact partition offset
-- **Skips** the encrypted partition (artifacts cannot be read without the recovery key)
-- Reports the **BitLocker count** in the partition summary (e.g., `Partitions: 1 NTFS, 1 BitLocker`)
-- If **all** partitions are encrypted, shows a clear error: `All NTFS partitions are BitLocker-encrypted — recovery key required`
+- Shows a warning in yellow with the exact partition offset.
+- Skips the encrypted partition, because its artifacts cannot be read without the recovery key.
+- Reports the BitLocker count in the partition summary (for example `Partitions: 1 NTFS, 1 BitLocker`).
+- If all partitions are encrypted, shows a clear error: `All NTFS partitions are BitLocker-encrypted — recovery key required`
 
-This prevents the confusing scenario where thousands of EVTX files are extracted with correct sizes but zero events — the analyst immediately knows why.
+This avoids the confusing situation where thousands of EVTX files are extracted with correct sizes but zero events: the analyst knows why straight away.
 
 ## VMDK format support
 
 Reference section. A VMDK is the disk of a VMware virtual machine, and there are several ways of storing it. You do not need to know which one yours is: give masstin the `.vmdk` and it recognises it. Come back here only if an image does not open.
 
-Masstin's custom VMDK parser handles all common formats found in forensic evidence:
+Masstin's own VMDK parser handles all the formats that commonly turn up in forensic evidence:
 
 | Format | Source | How it works |
 |--------|--------|-------------|
-| **Monolithic sparse** | VMware Workstation default | Single `.vmdk` with sparse grain tables |
-| **Split sparse** | VMware Workstation (split) | Descriptor `.vmdk` + `-s001.vmdk`, `-s002.vmdk` extents — auto-assembled |
-| **Flat (monolithic)** | VMware ESXi / vSphere | Descriptor `.vmdk` + `-flat.vmdk` data file |
-| **streamOptimized** | OVA exports, cloud templates, vSphere backups | Compressed grains with zlib — decompressed on-the-fly with grain caching |
+| Monolithic sparse | VMware Workstation default | Single `.vmdk` with sparse grain tables |
+| Split sparse | VMware Workstation (split) | Descriptor `.vmdk` + `-s001.vmdk`, `-s002.vmdk` extents, which masstin assembles by itself |
+| Flat (monolithic) | VMware ESXi / vSphere | Descriptor `.vmdk` + `-flat.vmdk` data file |
+| streamOptimized | OVA exports, cloud templates, vSphere backups | Grains compressed with zlib, decompressed on the fly with grain caching |
 
-**Incomplete SFTP uploads:** When a flat VMDK's data file is missing (e.g., `server-flat.vmdk`), masstin automatically tries the `.filepart` extension (`server-flat.vmdk.filepart`) — common when SFTP transfers were interrupted during evidence collection.
+If the data file of a flat VMDK is missing (for example `server-flat.vmdk`), masstin tries the `.filepart` extension on its own (`server-flat.vmdk.filepart`). That case is common when an SFTP transfer was interrupted during evidence collection.
 
 ## LVM2 support
 
 LVM is the layer many Linux systems use to split the disk into logical volumes, instead of using the partitions directly. masstin handles it by itself, with nothing for you to do. The detail, in case you need it:
 
-For Linux forensic images using Logical Volume Management (LVM2), masstin detects LVM partitions (GPT type GUID or MBR type `0x8E`), reads the LVM metadata, and extracts log files from each logical volume. This covers enterprise Linux servers that commonly use LVM for disk management.
+On Linux forensic images that use Logical Volume Management (LVM2), masstin detects the LVM partitions (GPT type GUID or MBR type `0x8E`), reads the LVM metadata and extracts the log files from each logical volume. That covers enterprise Linux servers, which commonly use LVM for disk management.
 
 ## Per-image artifact grouping
 
-When processing multiple images, the summary groups artifacts by image name — showing exactly which image produced lateral movement events:
+When several images are processed, the summary groups artifacts by image name, so you can see exactly which image produced lateral movement events:
 
 ```
 [+] Artifacts with lateral movement events (9 of 10 images):
@@ -176,35 +176,35 @@ When processing multiple images, the summary groups artifacts by image name — 
 
 This section is for anyone who wants to know what happens inside. You do not need it to use masstin: you can skip it.
 
-Masstin does it all inside its own binary — no external tools, no mounting, no FUSE:
+Masstin does it all inside its own binary, with no external tools, no mounting and no FUSE:
 
-1. **Image access**: E01 via `ewf` crate, VMDK via custom parser (sparse, split, flat, streamOptimized), dd/raw via direct file I/O
-2. **Partition detection**: GPT and MBR tables parsed to find all partitions, including LVM2
-3. **Encryption detection**: BitLocker signature check (`-FVE-FS-`) at VBR offset 3 — encrypted partitions are reported and skipped
-4. **OS identification**: NTFS boot sector signature (`NTFS    `) or ext4 superblock magic (`0xEF53`) — each partition is classified independently
-5. **Windows extraction** (NTFS partitions):
+1. It opens the image: E01 with the `ewf` crate, VMDK with its own parser (sparse, split, flat, streamOptimized) and dd/raw with direct file I/O.
+2. It parses the GPT and MBR tables to find all partitions, including LVM2 ones.
+3. It checks for the BitLocker signature (`-FVE-FS-`) at VBR offset 3. Encrypted partitions are reported and skipped.
+4. It identifies the OS by the NTFS boot sector signature (`NTFS    `) or the ext4 superblock magic (`0xEF53`). Each partition is classified on its own.
+5. From NTFS partitions (Windows) it extracts:
    - EVTX from `Windows\System32\winevt\Logs\`
    - UAL databases from `Windows\System32\LogFiles\Sum\`
    - Scheduled Tasks XML from `Windows\System32\Tasks\`
    - NTUSER.DAT from each user profile, for [MountPoints2](/en/artifacts/mountpoints2-lateral-movement/)
    - VSS detection at offset `0x1E00`, block descriptor mapping, snapshot reconstruction via [vshadow-rs](https://github.com/jupyterj0nes/vshadow-rs)
-6. **Linux extraction** (ext4 partitions):
+6. From ext4 partitions (Linux) it extracts:
    - auth.log, secure, messages, audit.log from `/var/log/`
    - wtmp, btmp, utmp, lastlog, hostname
    - systemd-journald binary logs from `/var/log/journal/`
    - Year inference from `dpkg.log`, hostname from `/etc/hostname`
-7. **Dual parsing**: Windows artifacts → `parse_events`, Linux artifacts → `parse_linux`
-8. **Merge and deduplication**: both timelines merged chronologically, duplicates removed
+7. It parses each group with its own function: Windows artifacts go to `parse_events` and Linux artifacts to `parse_linux`.
+8. It merges the two timelines in chronological order and removes the duplicates.
 
-Works on Windows, Linux, and macOS. Single binary, zero dependencies.
+It works on Windows, Linux and macOS, as a single binary with zero dependencies.
 
 ---
 
-## Related documentation
+## Read next
 
 | Topic | Link |
 |-------|------|
-| Masstin — main page | [masstin](/en/tools/masstin-lateral-movement-rust/) |
-| vshadow-rs — VSS parser | [vshadow-rs](/en/tools/vshadow-rs/) |
+| Masstin: main page | [masstin](/en/tools/masstin-lateral-movement-rust/) |
+| vshadow-rs: VSS parser | [vshadow-rs](/en/tools/vshadow-rs/) |
 | CSV format and event classification | [CSV format](/en/tools/masstin-csv-format/) |
 | Security.evtx artifacts | [Security.evtx](/en/artifacts/security-evtx-lateral-movement/) |
