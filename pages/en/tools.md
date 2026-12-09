@@ -31,7 +31,7 @@ groups:
     section: family
     anchor: start
     text: "What happens when the four tools are put on the same evidence."
-  - title: "masstin — who logged in where"
+  - title: "masstin: who logged in where"
     section: masstin
     anchor: masstin
     text: "Every login of a network (Windows, Linux, macOS, EDR) in one timeline, a statistical hunt on top and a window of its own to look at it. [Everything about masstin →](/en/tools/masstin/)"
@@ -59,28 +59,28 @@ groups:
     section: masstin-ref
     anchor: ref
     sub: true
-  - title: "caarea — what ran"
+  - title: "caarea: what ran"
     section: caarea
     anchor: caarea
     text: "Every program execution on Windows and Linux, from more than 60 sources, with the process tree rebuilt."
     links:
       - title: "Code and documentation, on GitHub"
         url: "https://github.com/jupyterj0nes/caarea"
-  - title: "faramir — what persists"
+  - title: "faramir: what persists"
     section: faramir
     anchor: faramir
     text: "Every autostart, hijack and backdoor, live or deleted: 52 techniques on Windows plus the Linux ones."
     links:
       - title: "Code and documentation, on GitHub"
         url: "https://github.com/jupyterj0nes/faramir"
-  - title: "allymacb — what the file system did"
+  - title: "allymacb: what the file system did"
     section: allymacb
     anchor: allymacb
     text: "The MACB timeline of NTFS, ext4 and XFS, with timestomping detection and recovery of deleted records."
     links:
       - title: "Code and documentation, on GitHub"
         url: "https://github.com/jupyterj0nes/allymacb"
-  - title: "etcdump — how a Linux box was configured"
+  - title: "etcdump: how a Linux box was configured"
     section: etcdump
     anchor: etcdump
     text: "The configuration of every Linux root in an image or a triage, as text and as a timeline, with 51 rules."
@@ -105,13 +105,13 @@ groups:
     anchor: soon
     text: "Tools that are finished or nearly so, not published yet."
     soon:
-      - title: "agentc00pr — the case workbench"
-      - title: "opentrail — what was opened"
-      - title: "leaktrail — what left the machine"
-      - title: "webfoot — what happened in the browser"
-      - title: "hivedump — the whole registry as a timeline"
-      - title: "hostsweep — YARA, IOC and Sigma over the evidence"
-      - title: "lunarrust — Unix triage by CVE"
+      - title: "agentc00pr: the case workbench"
+      - title: "opentrail: what was opened"
+      - title: "leaktrail: what left the machine"
+      - title: "webfoot: what happened in the browser"
+      - title: "hivedump: the whole registry as a timeline"
+      - title: "hostsweep: YARA, IOC and Sigma over the evidence"
+      - title: "lunarrust: Unix triage by CVE"
   - title: "Earlier and contributed"
     section: legacy
     anchor: legacy

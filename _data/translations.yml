@@ -36,7 +36,7 @@ en:
     cases: "Cases"
     leon: "León"
   meta:
-    description: "DFIR knowledge base — artifacts, tools, cases and investigations"
+    description: "DFIR knowledge base: artifacts, tools, cases and investigations"
 
 es:
   nav:
@@ -76,4 +76,4 @@ es:
     cases: "Casos"
     leon: "León"
   meta:
-    description: "Base de conocimiento DFIR — artefactos, herramientas, casos e investigaciones"
+    description: "Base de conocimiento DFIR: artefactos, herramientas, casos e investigaciones"
