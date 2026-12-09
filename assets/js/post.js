@@ -179,6 +179,25 @@
     });
   }
 
+  /* ---- step clips: play while on screen, loaded only when reached ---- */
+  function clips(root) {
+    var vids = root.querySelectorAll('video.step-clip');
+    if (!vids.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
+  }
+
   /* ---- navigation: mark the section we are in ---- */
   function activeNav() {
     var seg = location.pathname.split('/').filter(Boolean)[1] || '';
@@ -207,7 +226,7 @@
     var page = document.querySelector('.page-content');
     var body = post || page;
     if (body) codeBlocks(document);
-    if (post) { callouts(post); lightbox(post); toc(post); progress(post); }
+    if (post) { callouts(post); lightbox(post); toc(post); progress(post); clips(post); }
     else if (page) { lightbox(page); }
     reveal();
     activeNav();

@@ -40,6 +40,14 @@ In the window each of these places is a tile on its host, with its entries writt
 
 [![A domain controller in faramir's explorer: one tile per technique, with the services that echo into a named pipe, coreupdater.exe and a Run key that starts a hidden PowerShell at the top of theirs](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
 
+A click on the name of a tile opens the technique as a list of everything the host has for it:
+
+{% include clip.html tool="faramir" name="s407-technique" %}
+
+The Linux techniques further down are tiles of the same kind. The arrow keys go from host to host:
+
+{% include clip.html tool="faramir" name="s408-next-host" %}
+
 ## Autostart
 
 What runs at power-on or at logon, with no further conditions.

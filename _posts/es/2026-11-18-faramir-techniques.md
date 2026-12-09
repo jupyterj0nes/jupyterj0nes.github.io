@@ -40,6 +40,14 @@ En la ventana cada uno de estos sitios es una tesela de su máquina, con sus ent
 
 [![Un controlador de dominio en el explorador de faramir: una tesela por técnica, con los servicios que hacen echo a una tubería con nombre, coreupdater.exe y una clave Run que arranca un PowerShell oculto arriba de las suyas](/assets/images/faramir/explorer-host.webp){: style="display:block; margin: 1rem auto; max-width: 100%;" loading="lazy"}](/assets/images/faramir/explorer-host.webp)
 
+Un clic en el nombre de una tesela abre la técnica como lista de todo lo que la máquina tiene de ella:
+
+{% include clip.html tool="faramir" name="s407-technique" %}
+
+Las técnicas de Linux de más abajo son teselas del mismo tipo. Las flechas pasan de máquina en máquina:
+
+{% include clip.html tool="faramir" name="s408-next-host" %}
+
 ## Arranque automático
 
 Lo que se ejecuta al encender o al iniciar sesión, sin más condiciones.
