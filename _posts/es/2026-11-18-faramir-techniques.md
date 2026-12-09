@@ -35,7 +35,7 @@ Antes, una cifra para situarse. En el caso de nuestro laboratorio (siete máquin
 
 Casi el 60 % de las entradas son servicios y sus DLL. Las claves Run, que es por donde empieza cualquiera que busque a mano, son seis entradas entre seis mil. Lo que plantó el laboratorio estaba en una de esas seis y en una de las 900 tareas.
 
-<figure class="diagram"><img src="/assets/images/diagrams/persistence-es.svg" alt="Cada grupo de esta página es una variante de la columna central: un sitio donde enganchar algo a un momento." loading="lazy"><figcaption>Cada grupo de esta página es una variante de la columna central: un sitio donde enganchar algo a un momento.</figcaption></figure>
+{% include faramir-atlas.html %}
 
 En la ventana cada uno de estos sitios es una tesela de su máquina, con sus entradas escritas y lo que marcó el hunt lo primero. Este es el controlador de dominio de un caso público, The Stolen Szechuan Sauce; cómo se llega ahí está en [la ventana, paso a paso](/es/tools/faramir-window/).
 

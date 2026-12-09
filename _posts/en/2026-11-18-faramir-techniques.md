@@ -35,7 +35,7 @@ First, a figure to get your bearings. In our lab's case (seven machines) 6,162 e
 
 Nearly 60 % of the entries are services and their DLLs. Run keys, which is where anyone looking by hand starts, are six entries in six thousand. What the lab planted was in one of those six and in one of the 900 tasks.
 
-<figure class="diagram"><img src="/assets/images/diagrams/persistence-en.svg" alt="Every group on this page is a variant of the middle column: a place to hook something to a moment." loading="lazy"><figcaption>Every group on this page is a variant of the middle column: a place to hook something to a moment.</figcaption></figure>
+{% include faramir-atlas.html %}
 
 In the window each of these places is a tile on its host, with its entries written out and what the hunt flagged first. This is the domain controller of a public case, The Stolen Szechuan Sauce; how to get there is in [the window, step by step](/en/tools/faramir-window/).
 

@@ -1,0 +1,1797 @@
+{
+ "groups": [
+  {
+   "key": "autostart",
+   "os": "windows",
+   "en": {
+    "title": "Autostart",
+    "intro": "What runs at power-on or at logon, with no further conditions."
+   },
+   "es": {
+    "title": "Arranque automático",
+    "intro": "Lo que se ejecuta al encender o al iniciar sesión, sin más condiciones."
+   }
+  },
+  {
+   "key": "logon",
+   "os": "windows",
+   "en": {
+    "title": "Logon and credentials",
+    "intro": "Places loaded inside the logon process. Whoever settles here usually sees passwords."
+   },
+   "es": {
+    "title": "Inicio de sesión y credenciales",
+    "intro": "Sitios que se cargan dentro del proceso de inicio de sesión. Quien se instala aquí suele ver contraseñas."
+   }
+  },
+  {
+   "key": "services",
+   "os": "windows",
+   "en": {
+    "title": "Services, tasks and events",
+    "intro": "What the system itself starts: at boot, at a time, or when something happens."
+   },
+   "es": {
+    "title": "Servicios, tareas y eventos",
+    "intro": "Lo que arranca el propio sistema: al encender, a una hora o cuando pasa algo."
+   }
+  },
+  {
+   "key": "dll",
+   "os": "windows",
+   "en": {
+    "title": "DLLs someone else loads for you",
+    "intro": "They run nothing by themselves: they get a legitimate process to load a DLL."
+   },
+   "es": {
+    "title": "DLL que alguien carga por ti",
+    "intro": "No ejecutan nada por sí mismos: consiguen que un proceso legítimo cargue una DLL."
+   }
+  },
+  {
+   "key": "debug",
+   "os": "windows",
+   "en": {
+    "title": "Debuggers and shims",
+    "intro": "Windows lets you say \"when this program starts, or dies, launch this other one\". Meant for debugging and compatibility."
+   },
+   "es": {
+    "title": "Depuradores y shims",
+    "intro": "Windows permite decir «cuando arranque este programa, o cuando muera, lanza este otro». Pensado para depurar y para compatibilidad."
+   }
+  },
+  {
+   "key": "shell",
+   "os": "windows",
+   "en": {
+    "title": "Explorer and file types",
+    "intro": "What Explorer loads, and what opening a file runs."
+   },
+   "es": {
+    "title": "Explorador y tipos de fichero",
+    "intro": "Lo que carga el Explorador, y lo que se ejecuta al abrir un fichero."
+   }
+  },
+  {
+   "key": "apps",
+   "os": "windows",
+   "en": {
+    "title": "Applications",
+    "intro": "Programs that load code of their own every time they start: Office and browsers."
+   },
+   "es": {
+    "title": "Aplicaciones",
+    "intro": "Programas que cargan código propio cada vez que arrancan: Office y los navegadores."
+   }
+  },
+  {
+   "key": "lboot",
+   "os": "linux",
+   "en": {
+    "title": "Boot and services",
+    "intro": "What a Linux system starts by itself, from the boot loader up."
+   },
+   "es": {
+    "title": "Arranque y servicios",
+    "intro": "Lo que un Linux arranca solo, desde el cargador de arranque hacia arriba."
+   }
+  },
+  {
+   "key": "lsched",
+   "os": "linux",
+   "en": {
+    "title": "Scheduled",
+    "intro": "What runs at a time."
+   },
+   "es": {
+    "title": "Programado",
+    "intro": "Lo que se ejecuta a una hora."
+   }
+  },
+  {
+   "key": "laccess",
+   "os": "linux",
+   "en": {
+    "title": "Sessions and access",
+    "intro": "What runs when somebody logs in, and what lets somebody back in."
+   },
+   "es": {
+    "title": "Sesiones y acceso",
+    "intro": "Lo que se ejecuta cuando alguien entra, y lo que deja volver a entrar."
+   }
+  },
+  {
+   "key": "ltools",
+   "os": "linux",
+   "en": {
+    "title": "Programs that run code for you",
+    "intro": "Everyday tools that run a script of yours each time they are used."
+   },
+   "es": {
+    "title": "Programas que ejecutan por ti",
+    "intro": "Herramientas de todos los días que ejecutan un script tuyo cada vez que se usan."
+   }
+  },
+  {
+   "key": "gone",
+   "os": "both",
+   "en": {
+    "title": "What is no longer there",
+    "intro": "Every place above is also looked for in what was deleted."
+   },
+   "es": {
+    "title": "Lo que ya no está",
+    "intro": "Cada sitio de arriba se busca también en lo borrado."
+   }
+  }
+ ],
+ "items": [
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-run",
+    "get-run-once",
+    "get-run-ex",
+    "get-run-once-ex"
+   ],
+   "attack": [
+    "T1547.001"
+   ],
+   "en": {
+    "name": "Run, RunOnce, RunEx and RunOnceEx keys",
+    "where": "HKLM + Wow6432Node + every HKCU / DEFAULT profile"
+   },
+   "es": {
+    "name": "Claves Run, RunOnce, RunEx y RunOnceEx",
+    "where": "HKLM, la vista de 32 bits y cada perfil de usuario"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-startup-programs"
+   ],
+   "attack": [
+    "T1547.001"
+   ],
+   "en": {
+    "name": "Startup folders",
+    "where": "Files in Startup folders"
+   },
+   "es": {
+    "name": "Carpetas de Inicio",
+    "where": "Los ficheros de cada carpeta Startup"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-active-setup"
+   ],
+   "attack": [
+    "T1547.014"
+   ],
+   "en": {
+    "name": "Active Setup",
+    "where": "Active Setup `StubPath` (HKLM, Wow6432Node, HKCU)"
+   },
+   "es": {
+    "name": "Active Setup",
+    "where": "`StubPath` de Active Setup (HKLM, la vista de 32 bits y HKCU)"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-screensaver"
+   ],
+   "attack": [
+    "T1546.002"
+   ],
+   "en": {
+    "name": "Screensaver",
+    "where": "`SCRNSAVE.EXE` per user"
+   },
+   "es": {
+    "name": "Salvapantallas",
+    "where": "`SCRNSAVE.EXE` de cada usuario"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-explorer-load"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "`Windows\\Load` and `Windows\\Run`",
+    "where": "`Windows\\Load` and `Windows\\Run`"
+   },
+   "es": {
+    "name": "`Windows\\Load` y `Windows\\Run`",
+    "where": "Las claves heredadas del Explorador"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-cmd-autorun"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "`cmd.exe` AutoRun",
+    "where": "Command Processor `AutoRun`"
+   },
+   "es": {
+    "name": "AutoRun de `cmd.exe`",
+    "where": "El valor `AutoRun` del intérprete de comandos: se ejecuta cada vez que se abre una consola"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-terminal-profile-start-on-user-login"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "Windows Terminal",
+    "where": "Windows Terminal `startOnUserLogin`"
+   },
+   "es": {
+    "name": "Windows Terminal",
+    "where": "`startOnUserLogin` de Windows Terminal"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-power-shell-profiles"
+   ],
+   "attack": [
+    "T1546.013"
+   ],
+   "en": {
+    "name": "PowerShell profiles",
+    "where": "Every `*profile.ps1`"
+   },
+   "es": {
+    "name": "Perfiles de PowerShell",
+    "where": "Cada `*profile.ps1`"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-policies-run"
+   ],
+   "attack": [
+    "T1547.001"
+   ],
+   "en": {
+    "name": "`Policies\\Explorer\\Run`",
+    "where": "`Policies\\Explorer\\Run` (HKLM, Wow6432Node, HKCU)"
+   },
+   "es": {
+    "name": "`Policies\\Explorer\\Run`",
+    "where": "La clave Run de las directivas (HKLM, la vista de 32 bits y HKCU)"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-startup-folder-redirect"
+   ],
+   "attack": [
+    "T1547.001"
+   ],
+   "en": {
+    "name": "Redirected Startup folder",
+    "where": "`Shell Folders` / `User Shell Folders` pointing the Startup folder somewhere else"
+   },
+   "es": {
+    "name": "Carpeta de Inicio redirigida",
+    "where": "`Shell Folders` y `User Shell Folders` apuntando la carpeta de Inicio a otro sitio"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-terminal-server-programs"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "Remote Desktop start programs",
+    "where": "RDP `InitialProgram`, `StartupPrograms`"
+   },
+   "es": {
+    "name": "Programas de inicio de Escritorio remoto",
+    "where": "`InitialProgram` y `StartupPrograms` de RDP"
+   }
+  },
+  {
+   "g": "autostart",
+   "os": "windows",
+   "actions": [
+    "get-safe-boot-alternate-shell"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "Safe mode shell",
+    "where": "SafeBoot `AlternateShell`"
+   },
+   "es": {
+    "name": "Shell del modo seguro",
+    "where": "`AlternateShell` de SafeBoot"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-winlogon-userinit",
+    "get-winlogon-shell",
+    "get-winlogon-mp-notify"
+   ],
+   "attack": [
+    "T1547.004"
+   ],
+   "en": {
+    "name": "Winlogon: Userinit, Shell, mpnotify",
+    "where": "Winlogon in HKLM and HKCU"
+   },
+   "es": {
+    "name": "Winlogon: Userinit, Shell, mpnotify",
+    "where": "Winlogon en HKLM y HKCU"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-user-init-mpr-script"
+   ],
+   "attack": [
+    "T1037.001"
+   ],
+   "en": {
+    "name": "Logon script",
+    "where": "`UserInitMprLogonScript`"
+   },
+   "es": {
+    "name": "Script de inicio de sesión",
+    "where": "`UserInitMprLogonScript`"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-lsa-packages"
+   ],
+   "attack": [
+    "T1547.002",
+    "T1556.002"
+   ],
+   "en": {
+    "name": "LSA packages",
+    "where": "Authentication / Security / Notification packages, OSConfig; defaults filtered"
+   },
+   "es": {
+    "name": "Paquetes de LSA",
+    "where": "Paquetes de autenticación, de seguridad y de notificación, y OSConfig; los de serie se filtran"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-gpo-scripts"
+   ],
+   "attack": [
+    "T1037.001"
+   ],
+   "en": {
+    "name": "Group Policy scripts",
+    "where": "Group Policy startup / shutdown / logon / logoff scripts in the registry and in `scripts.ini` / `psscripts.ini`"
+   },
+   "es": {
+    "name": "Scripts de directiva de grupo",
+    "where": "Los scripts de arranque, apagado, inicio y cierre de sesión, en el registro y en `scripts.ini` / `psscripts.ini`"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-security-providers"
+   ],
+   "attack": [
+    "T1547.005"
+   ],
+   "en": {
+    "name": "Security providers (SSP)",
+    "where": "`SecurityProviders` SSP DLLs beyond the defaults"
+   },
+   "es": {
+    "name": "Proveedores de seguridad (SSP)",
+    "where": "Las DLL de `SecurityProviders` que no son las de serie"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-winlogon-notify"
+   ],
+   "attack": [
+    "T1547.004"
+   ],
+   "en": {
+    "name": "Winlogon Notify",
+    "where": "`Winlogon\\Notify` packages"
+   },
+   "es": {
+    "name": "Winlogon Notify",
+    "where": "Los paquetes de `Winlogon\\Notify`"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-network-providers"
+   ],
+   "attack": [
+    "T1556.008"
+   ],
+   "en": {
+    "name": "Network providers",
+    "where": "`NetworkProvider\\Order` and each provider's DLL (credential interception)"
+   },
+   "es": {
+    "name": "Proveedores de red",
+    "where": "`NetworkProvider\\Order` y la DLL de cada proveedor (interceptan credenciales)"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-credential-providers"
+   ],
+   "attack": [
+    "T1556"
+   ],
+   "en": {
+    "name": "Credential providers",
+    "where": "Credential providers, filters and PLAP providers whose DLL is not a Microsoft one"
+   },
+   "es": {
+    "name": "Proveedores de credenciales",
+    "where": "Proveedores, filtros y proveedores PLAP cuya DLL no es de Microsoft"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-accessibility-tools"
+   ],
+   "attack": [
+    "T1546.008"
+   ],
+   "en": {
+    "name": "Accessibility tools of the logon screen",
+    "where": "What each accessibility tool of the logon screen starts (`Accessibility\\ATs\\*\\StartExe`)"
+   },
+   "es": {
+    "name": "Herramientas de accesibilidad de la pantalla de inicio",
+    "where": "Lo que arranca cada herramienta de accesibilidad (`Accessibility\\ATs\\*\\StartExe`)"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-winlogon-extras"
+   ],
+   "attack": [
+    "T1547.004"
+   ],
+   "en": {
+    "name": "Winlogon: the other values",
+    "where": "Winlogon `Taskman`, `VMApplet`, `AppSetup`, `GinaDLL`, `System`, `UIHost` in HKLM and HKCU (the stock `VMApplet` and `UIHost` filtered)"
+   },
+   "es": {
+    "name": "Winlogon: los demás valores",
+    "where": "`Taskman`, `VMApplet`, `AppSetup`, `GinaDLL`, `System` y `UIHost` en HKLM y HKCU (los de serie se filtran)"
+   }
+  },
+  {
+   "g": "logon",
+   "os": "windows",
+   "actions": [
+    "get-server-plugin-dlls"
+   ],
+   "attack": [
+    "T1547.008",
+    "T1574"
+   ],
+   "en": {
+    "name": "Plugins of a domain controller, DNS and lsass",
+    "where": "DLLs loaded as plugins by a domain controller, a DNS server or lsass: NTDS `DirectoryServiceExtPt` and `LsaDbExtPt`, DNS `ServerLevelPluginDll`, `LsaExtensionConfig\\LsaSrv\\Extensions` (stock ones filtered)"
+   },
+   "es": {
+    "name": "Plugins de un controlador de dominio, de DNS y de lsass",
+    "where": "`DirectoryServiceExtPt` y `LsaDbExtPt` de NTDS, `ServerLevelPluginDll` de DNS y las extensiones de `LsaSrv` (los de serie se filtran)"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-windows-services"
+   ],
+   "attack": [
+    "T1543.003"
+   ],
+   "en": {
+    "name": "Windows services",
+    "where": "`ImagePath` of every service in the active ControlSet"
+   },
+   "es": {
+    "name": "Servicios de Windows",
+    "where": "El `ImagePath` de cada servicio del ControlSet activo"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-service-dlls"
+   ],
+   "attack": [
+    "T1543.003"
+   ],
+   "en": {
+    "name": "Service DLLs",
+    "where": "`ServiceDll` on the service and its `Parameters`"
+   },
+   "es": {
+    "name": "DLL de servicios",
+    "where": "`ServiceDll` en el servicio y en su clave `Parameters`"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-scheduled-tasks"
+   ],
+   "attack": [
+    "T1053.005"
+   ],
+   "en": {
+    "name": "Scheduled tasks",
+    "where": "TaskCache registry + task XML on disk"
+   },
+   "es": {
+    "name": "Tareas programadas",
+    "where": "El registro TaskCache y el XML de cada tarea en disco"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-bits-jobs"
+   ],
+   "attack": [
+    "T1197"
+   ],
+   "en": {
+    "name": "BITS jobs",
+    "where": "The BITS queue (`qmgr.db`, or `qmgr0.dat` and `qmgr1.dat`, and the transaction logs beside them): the program a job runs when it ends, with its owner and its files; a job that only fetches, with where from and where to; jobs no longer in the queue and still in a page"
+   },
+   "es": {
+    "name": "Trabajos de BITS",
+    "where": "La cola de BITS (`qmgr.db`, o `qmgr0.dat` y `qmgr1.dat`, con sus registros de transacciones): el programa que un trabajo lanza al terminar, los que solo descargan y los que ya no están en la cola y siguen en una página"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-wmi-subscriptions"
+   ],
+   "attack": [
+    "T1546.003"
+   ],
+   "en": {
+    "name": "WMI event subscriptions",
+    "where": "WMI repository (`OBJECTS.DATA`): what a `CommandLineEventConsumer` or an `ActiveScriptEventConsumer` runs and the query that starts it; consumers nothing binds; subscriptions deleted and still in an old page"
+   },
+   "es": {
+    "name": "Suscripciones a eventos de WMI",
+    "where": "El repositorio WMI (`OBJECTS.DATA`): lo que ejecuta un consumidor y la consulta que lo dispara; consumidores sin enlazar y suscripciones borradas que siguen en una página antigua"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-boot-execute"
+   ],
+   "attack": [
+    "T1542.003"
+   ],
+   "en": {
+    "name": "BootExecute",
+    "where": "`BootExecute`, `SetupExecute` (defaults filtered)"
+   },
+   "es": {
+    "name": "BootExecute",
+    "where": "`BootExecute` y `SetupExecute` (los valores de serie se filtran)"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-service-failure-command"
+   ],
+   "attack": [
+    "T1543.003"
+   ],
+   "en": {
+    "name": "Service failure command",
+    "where": "`FailureCommand` of every service"
+   },
+   "es": {
+    "name": "Comando de fallo de un servicio",
+    "where": "El `FailureCommand` de cada servicio"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-telemetry-controller"
+   ],
+   "attack": [
+    "T1053.005"
+   ],
+   "en": {
+    "name": "Telemetry controller",
+    "where": "The command each entry of `AppCompatFlags\\TelemetryController` makes the Compatibility Appraiser run, as SYSTEM"
+   },
+   "es": {
+    "name": "Controlador de telemetría",
+    "where": "El comando que cada entrada de `AppCompatFlags\\TelemetryController` hace ejecutar al Compatibility Appraiser, como SYSTEM"
+   }
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-boot-verification-program"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "Boot verification program",
+    "where": "`BootVerificationProgram\\ImagePath`, and `ServiceControlManagerExtension` when it is not the system's `scext.dll`"
+   },
+   "es": {
+    "name": "Programa de verificación de arranque",
+    "where": "`BootVerificationProgram\\ImagePath`, y `ServiceControlManagerExtension` cuando no es la del sistema"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-app-init-dlls"
+   ],
+   "attack": [
+    "T1546.010"
+   ],
+   "en": {
+    "name": "AppInit_DLLs",
+    "where": "`AppInit_DLLs` honouring `LoadAppInit_DLLs`, Wow6432Node"
+   },
+   "es": {
+    "name": "AppInit_DLLs",
+    "where": "`AppInit_DLLs`, teniendo en cuenta `LoadAppInit_DLLs`, y la vista de 32 bits"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-app-cert-dlls"
+   ],
+   "attack": [
+    "T1546.009"
+   ],
+   "en": {
+    "name": "AppCertDlls",
+    "where": "`AppCertDlls`"
+   },
+   "es": {
+    "name": "AppCertDlls",
+    "where": "`AppCertDlls`"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-app-paths"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "App Paths",
+    "where": "App Paths default values (HKLM, Wow6432Node, HKCU)"
+   },
+   "es": {
+    "name": "App Paths",
+    "where": "Los valores por defecto de App Paths (HKLM, la vista de 32 bits y HKCU)"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-gp-extension-dlls"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "Group Policy extension DLLs",
+    "where": "Group Policy extension `DllName`"
+   },
+   "es": {
+    "name": "DLL de extensiones de directiva de grupo",
+    "where": "El `DllName` de cada extensión"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-chm-helper-dll"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "HTML Help author DLL",
+    "where": "HtmlHelp Author `Location`"
+   },
+   "es": {
+    "name": "DLL de autor de HTML Help",
+    "where": "`Location` de HtmlHelp Author"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-hh-ctrl-hijacking"
+   ],
+   "attack": [
+    "T1546.015"
+   ],
+   "en": {
+    "name": "hhctrl.ocx hijack",
+    "where": "hhctrl.ocx CLSID in SOFTWARE, Wow6432Node, NTUSER, UsrClass"
+   },
+   "es": {
+    "name": "Secuestro de hhctrl.ocx",
+    "where": "El CLSID de hhctrl.ocx en SOFTWARE, la vista de 32 bits, NTUSER y UsrClass"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-com-hijacking"
+   ],
+   "attack": [
+    "T1546.015"
+   ],
+   "en": {
+    "name": "COM hijacking",
+    "where": "`InprocServer32` / `LocalServer32` under HKCU Classes and UsrClass"
+   },
+   "es": {
+    "name": "Secuestro de COM",
+    "where": "`InprocServer32` y `LocalServer32` bajo las clases de HKCU y UsrClass"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-nldp-dll-override-path"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "Natural language DLL override",
+    "where": "NLDP stemmer / word-breaker override"
+   },
+   "es": {
+    "name": "DLL de lenguaje natural sustituida",
+    "where": "La ruta alternativa del lematizador y del separador de palabras de NLDP"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-print-monitors"
+   ],
+   "attack": [
+    "T1547.010"
+   ],
+   "en": {
+    "name": "Print monitors",
+    "where": "Print monitor DLLs (standard ones filtered)"
+   },
+   "es": {
+    "name": "Monitores de impresión",
+    "where": "Las DLL de los monitores de impresión (los estándar se filtran)"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-time-providers"
+   ],
+   "attack": [
+    "T1547.003"
+   ],
+   "en": {
+    "name": "Time providers",
+    "where": "W32Time providers (standard ones filtered)"
+   },
+   "es": {
+    "name": "Proveedores de hora",
+    "where": "Los proveedores de W32Time (los estándar se filtran)"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-netsh-helper-dlls"
+   ],
+   "attack": [
+    "T1546.007"
+   ],
+   "en": {
+    "name": "netsh helpers",
+    "where": "Netsh helpers, Wow6432Node"
+   },
+   "es": {
+    "name": "Ayudantes de netsh",
+    "where": "Los ayudantes de netsh, y la vista de 32 bits"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-com-treat-as"
+   ],
+   "attack": [
+    "T1546.015"
+   ],
+   "en": {
+    "name": "COM TreatAs",
+    "where": "`CLSID\\…\\TreatAs` redirects"
+   },
+   "es": {
+    "name": "TreatAs de COM",
+    "where": "Las redirecciones `CLSID\\…\\TreatAs`"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-cor-profiler"
+   ],
+   "attack": [
+    "T1574.012",
+    "T1574.014"
+   ],
+   "en": {
+    "name": ".NET profiler and AppDomain manager",
+    "where": "`COR_PROFILER` / `CORECLR_PROFILER` and `APPDOMAIN_MANAGER_ASM` / `APPDOMAIN_MANAGER_TYPE` in the user and machine environment"
+   },
+   "es": {
+    "name": "Perfilador de .NET y gestor de AppDomain",
+    "where": "`COR_PROFILER` / `CORECLR_PROFILER` y `APPDOMAIN_MANAGER_ASM` / `APPDOMAIN_MANAGER_TYPE` en el entorno del usuario y de la máquina"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-autodial-dll"
+   ],
+   "attack": [
+    "T1574"
+   ],
+   "en": {
+    "name": "Winsock autodial DLL",
+    "where": "`WinSock2\\Parameters\\AutodialDLL` when it is not the system's `rasadhlp.dll`"
+   },
+   "es": {
+    "name": "DLL de marcado automático de Winsock",
+    "where": "`WinSock2\\Parameters\\AutodialDLL` cuando no es la del sistema"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-print-processors"
+   ],
+   "attack": [
+    "T1547.012"
+   ],
+   "en": {
+    "name": "Print processors",
+    "where": "Print processor DLLs of every print environment, other than `winprint.dll`"
+   },
+   "es": {
+    "name": "Procesadores de impresión",
+    "where": "Las DLL de los procesadores de impresión de cada entorno, salvo `winprint.dll`"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-amsi-providers"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "AMSI providers",
+    "where": "AMSI providers other than Windows Defender, each resolved to its DLL"
+   },
+   "es": {
+    "name": "Proveedores de AMSI",
+    "where": "Los proveedores de AMSI que no son Windows Defender, cada uno resuelto a su DLL"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-winsock-providers"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "Winsock providers",
+    "where": "Winsock providers that are not Windows' own: transport providers (`Protocol_Catalog9`, the path at the start of each `PackedCatalogItem`) and namespace providers (`NameSpace_Catalog5`, `LibraryPath`), 32 and 64 bit"
+   },
+   "es": {
+    "name": "Proveedores de Winsock",
+    "where": "Los proveedores de transporte y de espacio de nombres de Winsock que no son los de Windows"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-codec-drivers"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "Codecs and media drivers",
+    "where": "Codecs and media drivers of `Drivers32` a stock Windows does not have, or has in another folder; Wow6432Node"
+   },
+   "es": {
+    "name": "Códecs y drivers multimedia",
+    "where": "Los códecs y drivers de `Drivers32` que un Windows de serie no tiene, o tiene en otra carpeta"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-font-drivers"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "Font drivers",
+    "where": "`Font Drivers` other than the Adobe Type Manager driver"
+   },
+   "es": {
+    "name": "Drivers de fuentes",
+    "where": "Los `Font Drivers` que no son el de Adobe Type Manager"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-performance-counter-dlls"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "Performance counter DLLs",
+    "where": "`Services\\<name>\\Performance\\Library` outside the Windows folder, with its `Open` function"
+   },
+   "es": {
+    "name": "DLL de contadores de rendimiento",
+    "where": "`Services\\<nombre>\\Performance\\Library` fuera de la carpeta de Windows, con su función `Open`"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-msdtc-libraries"
+   ],
+   "attack": [
+    "T1574.001"
+   ],
+   "en": {
+    "name": "MSDTC libraries",
+    "where": "The Oracle libraries MSDTC loads (`MSDTC\\MTxOCI`), when a name is not the one Windows puts or a folder is given"
+   },
+   "es": {
+    "name": "Bibliotecas de MSDTC",
+    "where": "Las bibliotecas de Oracle que carga MSDTC (`MSDTC\\MTxOCI`), cuando el nombre no es el que pone Windows o se da una carpeta"
+   }
+  },
+  {
+   "g": "dll",
+   "os": "windows",
+   "actions": [
+    "get-disk-cleanup-handlers"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "Disk Cleanup handlers",
+    "where": "Disk Cleanup handlers (`Explorer\\VolumeCaches`) whose DLL is outside the Windows folder, and their `PreCleanupString` and `CleanupString` commands; Wow6432Node"
+   },
+   "es": {
+    "name": "Manejadores del Liberador de espacio",
+    "where": "Los manejadores de `Explorer\\VolumeCaches` cuya DLL está fuera de la carpeta de Windows, y sus comandos `PreCleanupString` y `CleanupString`"
+   }
+  },
+  {
+   "g": "debug",
+   "os": "windows",
+   "actions": [
+    "get-image-file-execution-options"
+   ],
+   "attack": [
+    "T1546.012"
+   ],
+   "en": {
+    "name": "Image File Execution Options",
+    "where": "IFEO `Debugger`, Wow6432Node"
+   },
+   "es": {
+    "name": "Image File Execution Options",
+    "where": "El valor `Debugger` de IFEO, y la vista de 32 bits"
+   }
+  },
+  {
+   "g": "debug",
+   "os": "windows",
+   "actions": [
+    "get-aedebug"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "AeDebug",
+    "where": "AeDebug `Debugger` / `ReflectDebugger`"
+   },
+   "es": {
+    "name": "AeDebug",
+    "where": "`Debugger` y `ReflectDebugger` de AeDebug"
+   }
+  },
+  {
+   "g": "debug",
+   "os": "windows",
+   "actions": [
+    "get-wer-fault-hangs"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": "Windows Error Reporting debugger",
+    "where": "WER Hangs debugger (HKLM and HKCU)"
+   },
+   "es": {
+    "name": "Depurador de Windows Error Reporting",
+    "where": "El depurador de `Hangs` de WER (HKLM y HKCU)"
+   }
+  },
+  {
+   "g": "debug",
+   "os": "windows",
+   "actions": [
+    "get-silent-process-exit"
+   ],
+   "attack": [
+    "T1546.012"
+   ],
+   "en": {
+    "name": "Silent process exit",
+    "where": "`MonitorProcess`"
+   },
+   "es": {
+    "name": "Salida silenciosa de proceso",
+    "where": "`MonitorProcess`"
+   }
+  },
+  {
+   "g": "debug",
+   "os": "windows",
+   "actions": [
+    "get-application-shims"
+   ],
+   "attack": [
+    "T1546.011"
+   ],
+   "en": {
+    "name": "Application shims",
+    "where": "Shim databases installed on the system (`AppCompatFlags\\InstalledSDB`) and the programs each is applied to (`AppCompatFlags\\Custom`), Wow6432Node"
+   },
+   "es": {
+    "name": "Shims de aplicación",
+    "where": "Las bases de datos de shims instaladas (`AppCompatFlags\\InstalledSDB`) y los programas a los que se aplica cada una (`AppCompatFlags\\Custom`)"
+   }
+  },
+  {
+   "g": "debug",
+   "os": "windows",
+   "actions": [
+    "get-dot-net-debugger"
+   ],
+   "attack": [
+    "T1546"
+   ],
+   "en": {
+    "name": ".NET managed debugger",
+    "where": "`.NETFramework\\DbgManagedDebugger`, Wow6432Node"
+   },
+   "es": {
+    "name": "Depurador administrado de .NET",
+    "where": "`.NETFramework\\DbgManagedDebugger`, y la vista de 32 bits"
+   }
+  },
+  {
+   "g": "shell",
+   "os": "windows",
+   "actions": [
+    "get-shell-service-object-delay-load"
+   ],
+   "attack": [
+    "T1547"
+   ],
+   "en": {
+    "name": "ShellServiceObjectDelayLoad",
+    "where": "`ShellServiceObjectDelayLoad` CLSIDs, resolved to their DLL"
+   },
+   "es": {
+    "name": "ShellServiceObjectDelayLoad",
+    "where": "Los CLSID de `ShellServiceObjectDelayLoad`, resueltos a su DLL"
+   }
+  },
+  {
+   "g": "shell",
+   "os": "windows",
+   "actions": [
+    "get-shell-extensions"
+   ],
+   "attack": [
+    "T1546.015"
+   ],
+   "en": {
+    "name": "Shell extensions",
+    "where": "Browser Helper Objects, ShellExecuteHooks, icon overlays, `shellex` context-menu / property-sheet / copy-hook / drag-drop / column handlers, CLSIDs resolved"
+   },
+   "es": {
+    "name": "Extensiones del shell",
+    "where": "Browser Helper Objects, ShellExecuteHooks, iconos superpuestos y los manejadores `shellex` de menú contextual, hoja de propiedades, copia, arrastre y columnas, con el CLSID resuelto"
+   }
+  },
+  {
+   "g": "shell",
+   "os": "windows",
+   "actions": [
+    "get-file-associations"
+   ],
+   "attack": [
+    "T1546.001"
+   ],
+   "en": {
+    "name": "File associations",
+    "where": "`exefile`, `batfile`, `txtfile`, `regfile`, `mscfile`, `ms-settings`, `Folder`… `shell\\open\\command` that is not the Windows default"
+   },
+   "es": {
+    "name": "Asociaciones de ficheros",
+    "where": "El `shell\\open\\command` de `exefile`, `batfile`, `txtfile`, `regfile`, `mscfile`, `ms-settings`, `Folder`… cuando no es el de Windows"
+   }
+  },
+  {
+   "g": "apps",
+   "os": "windows",
+   "actions": [
+    "get-office-addins"
+   ],
+   "attack": [
+    "T1137.006"
+   ],
+   "en": {
+    "name": "Office add-ins",
+    "where": "Office add-ins with `LoadBehavior`, Outlook add-ins, Excel `OPEN` XLL/XLA entries; ProgID resolved to its DLL"
+   },
+   "es": {
+    "name": "Complementos de Office",
+    "where": "Complementos con `LoadBehavior`, complementos de Outlook y entradas `OPEN` de Excel (XLL/XLA); el ProgID resuelto a su DLL"
+   }
+  },
+  {
+   "g": "apps",
+   "os": "windows",
+   "actions": [
+    "get-browser-extensions"
+   ],
+   "attack": [
+    "T1176"
+   ],
+   "en": {
+    "name": "Browser extensions",
+    "where": "Force-installed and external extensions from the registry (Chrome, Edge, Brave, Chromium, Firefox), and every extension in Chromium `Preferences` / `Secure Preferences` / manifests and Firefox `extensions.json`, with origin (store, policy, unpacked, sideloaded), install time and risky permissions"
+   },
+   "es": {
+    "name": "Extensiones del navegador",
+    "where": "Las extensiones forzadas y externas del registro (Chrome, Edge, Brave, Chromium, Firefox) y todas las de cada perfil, con su origen, cuándo se instalaron y sus permisos de riesgo"
+   }
+  },
+  {
+   "g": "apps",
+   "os": "windows",
+   "actions": [
+    "get-office-test"
+   ],
+   "attack": [
+    "T1137.002"
+   ],
+   "en": {
+    "name": "Office test DLL",
+    "where": "The DLL of `Office test\\Special\\Perf`, loaded by every Office program (HKCU and HKLM)"
+   },
+   "es": {
+    "name": "DLL de prueba de Office",
+    "where": "La DLL de `Office test\\Special\\Perf`, que carga cada programa de Office (HKCU y HKLM)"
+   }
+  },
+  {
+   "g": "apps",
+   "os": "windows",
+   "actions": [
+    "get-outlook-persistence"
+   ],
+   "attack": [
+    "T1137.004",
+    "T1137"
+   ],
+   "en": {
+    "name": "Outlook home pages and macros",
+    "where": "Outlook home pages (`WebView\\<folder>\\URL`, `Today\\UserDefinedUrl`) and `LoadMacroProviderOnBoot`"
+   },
+   "es": {
+    "name": "Páginas de inicio y macros de Outlook",
+    "where": "Las páginas de inicio de carpeta (`WebView\\<carpeta>\\URL`, `Today\\UserDefinedUrl`) y `LoadMacroProviderOnBoot`"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "systemd",
+    "where": "services, timers, sockets, paths, generators"
+   },
+   "es": {
+    "name": "systemd",
+    "where": "Servicios, timers, sockets, paths y generadores"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Kernel and libraries",
+    "where": "`ld.so.preload`, `modules-load.d`, `modprobe.d` `install` commands, udev `RUN` actions"
+   },
+   "es": {
+    "name": "Núcleo y bibliotecas",
+    "where": "`ld.so.preload`, `modules-load.d`, los comandos `install` de `modprobe.d` y las acciones `RUN` de udev"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Boot, login and network scripts",
+    "where": "SysV init scripts (`/etc/init.d`, `/etc/rc.d/init.d`), `update-motd.d`, NetworkManager dispatcher, ifupdown and dhclient hooks, `/etc/ssh/sshrc` and `~/.ssh/rc`, X session scripts (`Xsession.d`, `.xprofile`, `.xsession`, `.xinitrc`). A short script is quoted in its row"
+   },
+   "es": {
+    "name": "Scripts de arranque, de inicio de sesión y de red",
+    "where": "Scripts de init SysV (`/etc/init.d`), `update-motd.d`, el dispatcher de NetworkManager, los hooks de ifupdown y de dhclient, `/etc/ssh/sshrc` y `~/.ssh/rc`, y los scripts de sesión X"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Linker and kernel helpers",
+    "where": "Folders added to the dynamic linker (`ld.so.conf`, `ld.so.conf.d`) that are not the system's; `kernel.core_pattern` piped to a program, `kernel.modprobe` and `kernel.hotplug` set in a sysctl file"
+   },
+   "es": {
+    "name": "Enlazador y ayudantes del núcleo",
+    "where": "Carpetas añadidas al enlazador dinámico (`ld.so.conf`, `ld.so.conf.d`) que no son las del sistema; `kernel.core_pattern` enviado a un programa, y `kernel.modprobe` y `kernel.hotplug` puestos en un fichero de sysctl"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Boot loader",
+    "where": "`init=` and `rdinit=` on the kernel command lines of `/etc/default/grub` and `grub.cfg`, when they name something other than the system's init"
+   },
+   "es": {
+    "name": "Cargador de arranque",
+    "where": "`init=` y `rdinit=` en las líneas de comandos del núcleo de `/etc/default/grub` y `grub.cfg`, cuando nombran algo que no es el init del sistema"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "initramfs",
+    "where": "What `/boot/initrd.img-*` and `/boot/initramfs-*.img` hold, unpacked in memory (cpio, alone or packed with gzip, zstd, xz, lzma or LZ4): each script it runs on its own (the hooks of initramfs-tools and of dracut), a library its `ld.so.preload` forces into every program, and a file given more than once with different contents (an archive added at the end replaces a file without the initramfs being built again)"
+   },
+   "es": {
+    "name": "initramfs",
+    "where": "Lo que llevan dentro `/boot/initrd.img-*` e `/boot/initramfs-*.img`, desempaquetado en memoria: cada script que ejecuta por su cuenta, una biblioteca que su `ld.so.preload` mete en todos los programas y un fichero dado más de una vez con contenido distinto"
+   }
+  },
+  {
+   "g": "lboot",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Live state",
+    "where": "processes running a deleted binary, execution from `/tmp`"
+   },
+   "es": {
+    "name": "Estado vivo",
+    "where": "Procesos que ejecutan un binario borrado, y ejecución desde `/tmp`"
+   }
+  },
+  {
+   "g": "lsched",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "cron and anacron",
+    "where": "`/etc/crontab`, `cron.d`, user spools, `cron.{hourly,daily,weekly,monthly}`, anacron"
+   },
+   "es": {
+    "name": "cron y anacron",
+    "where": "`/etc/crontab`, `cron.d`, los crontabs de usuario, `cron.hourly` a `cron.monthly` y anacron"
+   }
+  },
+  {
+   "g": "lsched",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "`at` jobs",
+    "where": "Jobs in the spool of `at` (`/var/spool/at`, `/var/spool/cron/atjobs`), each with what it runs, for whom and when"
+   },
+   "es": {
+    "name": "Trabajos de `at`",
+    "where": "Los trabajos de la cola de `at` (`/var/spool/at`, `/var/spool/cron/atjobs`), cada uno con lo que ejecuta, para quién y cuándo"
+   }
+  },
+  {
+   "g": "lsched",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "logrotate",
+    "where": "Each script (`postrotate`, `prerotate`, `firstaction`, `lastaction`, `preremove`) of `/etc/logrotate.conf` and `/etc/logrotate.d`"
+   },
+   "es": {
+    "name": "logrotate",
+    "where": "Cada script (`postrotate`, `prerotate`, `firstaction`, `lastaction`, `preremove`) de `/etc/logrotate.conf` y `/etc/logrotate.d`"
+   }
+  },
+  {
+   "g": "laccess",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Shell and session",
+    "where": "`/etc/profile`, `profile.d`, `bashrc` / `zshrc` / `.profile`, `rc.local`, XDG autostart"
+   },
+   "es": {
+    "name": "Shell y sesión",
+    "where": "`/etc/profile`, `profile.d`, `bashrc` / `zshrc` / `.profile`, `rc.local` y el autoarranque XDG"
+   }
+  },
+  {
+   "g": "laccess",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Credentials and access",
+    "where": "`authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers `NOPASSWD` and `Defaults` overrides, PAM `pam_exec` backdoors, `pam_permit` placed first in a stack or with a stack-ending control (Debian's stock closers are not reported), custom module paths"
+   },
+   "es": {
+    "name": "Credenciales y acceso",
+    "where": "`authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers con `NOPASSWD` o con `Defaults` cambiados, `pam_exec` y un `pam_permit` mal colocado"
+   }
+  },
+  {
+   "g": "laccess",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Accounts with UID 0",
+    "where": "Accounts of `/etc/passwd` with UID 0 that are not root"
+   },
+   "es": {
+    "name": "Cuentas con UID 0",
+    "where": "Las cuentas de `/etc/passwd` con UID 0 que no son root"
+   }
+  },
+  {
+   "g": "laccess",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "polkit",
+    "where": "Rules that answer yes: a `.rules` file that returns `polkit.Result.YES`, a `.pkla` section with a `Result…=yes`"
+   },
+   "es": {
+    "name": "polkit",
+    "where": "Las reglas que responden que sí: un `.rules` que devuelve `polkit.Result.YES`, una sección `.pkla` con un `Result…=yes`"
+   }
+  },
+  {
+   "g": "ltools",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "APT hooks",
+    "where": "APT hooks"
+   },
+   "es": {
+    "name": "Hooks de APT",
+    "where": "Los hooks de APT"
+   }
+  },
+  {
+   "g": "ltools",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "dnf and yum plugins",
+    "where": "The Python plugins of dnf (`dnf-plugins`) and yum (`yum-plugins`)"
+   },
+   "es": {
+    "name": "Plugins de dnf y yum",
+    "where": "Los plugins en Python de dnf (`dnf-plugins`) y de yum (`yum-plugins`)"
+   }
+  },
+  {
+   "g": "ltools",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "git",
+    "where": "Hooks of a repository that are not git's samples; the keys of `.gitconfig`, `/etc/gitconfig` and `.git/config` that make git run a program (`core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, an alias that starts with `!`, filters, a credential helper that is a command)"
+   },
+   "es": {
+    "name": "git",
+    "where": "Los hooks de un repositorio que no son los de ejemplo, y las claves de la configuración de git que le hacen ejecutar un programa (`core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, un alias que empieza por `!`, filtros…)"
+   }
+  },
+  {
+   "g": "ltools",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Python `.pth` files",
+    "where": "The lines of a `.pth` file of `site-packages` or `dist-packages` that start with `import` (Python runs them in every interpreter); the ones setuptools and namespace packages leave are not said"
+   },
+   "es": {
+    "name": "Ficheros `.pth` de Python",
+    "where": "Las líneas de un `.pth` de `site-packages` o `dist-packages` que empiezan por `import`: Python las ejecuta en cada intérprete"
+   }
+  },
+  {
+   "g": "ltools",
+   "os": "linux",
+   "actions": [
+    "get-linux-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Browser extensions",
+    "where": "Chromium and Firefox extensions per profile (origin, install time, risky permissions), policy force-installs"
+   },
+   "es": {
+    "name": "Extensiones del navegador",
+    "where": "Las extensiones de Chromium y de Firefox de cada perfil (origen, cuándo se instalaron, permisos de riesgo) y las forzadas por directiva"
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "get-deleted-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Freed cells of the registry hives",
+    "where": "Keys and values recovered from freed hive cells, placed back on their path and matched against the registry places above."
+   },
+   "es": {
+    "name": "Celdas libres de los hives del registro",
+    "where": "Claves y valores recuperados de celdas libres, recolocados en su ruta y pasados por los mismos sitios del registro de arriba."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "get-deleted-persistence"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Registry transaction logs",
+    "where": "What the transaction logs still carry and the hive no longer has: the earlier data of a value, and values and keys that are gone."
+   },
+   "es": {
+    "name": "Registros de transacciones del registro",
+    "where": "Lo que los registros de transacciones conservan y el hive ya no tiene: el dato anterior de un valor, y valores y claves que ya no están."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "automatic on images"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Files deleted from an NTFS volume",
+    "where": "Scheduled tasks, Startup entries and Group Policy scripts that were deleted: read from the `$MFT` record when its content is still there, named from the slack of the folder index, dated from the change journal and from `$LogFile`."
+   },
+   "es": {
+    "name": "Ficheros borrados de un volumen NTFS",
+    "where": "Tareas programadas, entradas de Inicio y scripts de directiva de grupo borrados: leídos del registro de `$MFT` cuando su contenido sigue ahí, con el nombre sacado del índice de la carpeta y la fecha del diario de cambios y de `$LogFile`."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "automatic on images"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Volume Shadow Copies",
+    "where": "What is in a Volume Shadow Copy and gone from the live volume."
+   },
+   "es": {
+    "name": "Copias de sombra",
+    "where": "Lo que está en una copia de sombra y ya no está en el volumen vivo."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "--carve"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Carved registry hives",
+    "where": "Every registry place above, run on hives carved from the raw bytes of the image and absent from the live registry."
+   },
+   "es": {
+    "name": "Hives recuperados por carving",
+    "where": "Todos los sitios del registro de arriba, pasados por hives recuperados de los bytes de la imagen que no están en el registro vivo."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "automatic"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Event logs",
+    "where": "Services installed (7045, 4697), tasks created, updated or deleted (4698, 4702, 4699; 106, 140, 141) and WMI consumers bound to a filter (5861; Sysmon 19, 20, 21) that the system no longer has."
+   },
+   "es": {
+    "name": "Registros de eventos",
+    "where": "Servicios instalados (7045, 4697), tareas creadas, cambiadas o borradas (4698, 4702, 4699; 106, 140, 141) y consumidores de WMI enlazados a un filtro (5861; Sysmon 19, 20, 21) que el sistema ya no tiene."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "--carve"
+   ],
+   "attack": [],
+   "en": {
+    "name": "Carved event log chunks",
+    "where": "The same events, read from event log chunks that are in no log any more: a log that was cleared, a log file that was deleted."
+   },
+   "es": {
+    "name": "Trozos de registros de eventos recuperados por carving",
+    "where": "Los mismos eventos, leídos de trozos de registro que ya no están en ningún log: un registro que se vació, un fichero de registro que se borró."
+   }
+  },
+  {
+   "g": "gone",
+   "os": "both",
+   "actions": [
+    "automatic on ext4 images"
+   ],
+   "attack": [],
+   "en": {
+    "name": "The ext4 journal",
+    "where": "Linux files deleted or rewritten under the persistence places, recovered through the jbd2 journal and run through the Linux checks."
+   },
+   "es": {
+    "name": "El diario de ext4",
+    "where": "Ficheros de Linux borrados o reescritos en los sitios de persistencia, recuperados del diario jbd2 y pasados por las comprobaciones de Linux."
+   }
+  }
+ ]
+}

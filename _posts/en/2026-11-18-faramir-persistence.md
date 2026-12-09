@@ -33,7 +33,7 @@ It also has a window. This is evidence dropped on it: every technique lights up 
 
 The rest of this article is the command line. The window has [its own walkthrough](/en/tools/faramir-window/), step by step.
 
-<figure class="diagram"><img src="/assets/images/diagrams/persistence-en.svg" alt="Three ways for the machine to run something by itself. It is what the lab planted, and what faramir finds." loading="lazy"><figcaption>Three ways for the machine to run something by itself. It is what the lab planted, and what faramir finds.</figcaption></figure>
+{% include faramir-atlas.html %}
 
 ## What it reads
 
