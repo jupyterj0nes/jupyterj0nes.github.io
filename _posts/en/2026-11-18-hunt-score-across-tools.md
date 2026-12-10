@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "How the hunt score is calculated"
+title: "How the hunt score is calculated: the same scale in every tool"
 short: "The hunt columns: the same states and the same scale"
 date: 2026-11-18 23:52:00 +0100
 category: tools
