@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "What a 78 means: the same scale in every tool"
+title: "How the hunt score is calculated"
 short: "The hunt columns: the same states and the same scale"
 date: 2026-11-18 23:52:00 +0100
 category: tools
@@ -13,7 +13,44 @@ description: "The three hunt columns mean the same in masstin, caarea, faramir, 
 comments: true
 image: /assets/images/social/tools.png
 ---
-Every tool on this page ends its timelines with the same columns: `hunt`, `hunt_score` and `hunt_why`. And they mean the same in all of them. This article explains what, because without knowing it a `significant 78` says little, and knowing it you can compare a login row with a persistence row.
+Every tool on this page ends its timelines with the same columns: `hunt`, `hunt_score` and `hunt_why`. And they mean the same in all of them. This article explains what, because without knowing it a `significant` with 66 points says little, and knowing it you can compare a login row with a persistence row.
+
+## In short
+
+Every row carries three things: a state (`hunt`), a number from 0 to 100 (`hunt_score`) and the reason in words (`hunt_why`).
+
+**The number says how rare the row is, not how malicious.** Ten points are ten times rarer: 10 is one clean row in ten, 20 one in a hundred, 30 one in a thousand.
+
+```
+hunt_score = the larger of    A) the rules that fired, added up
+                              B) the statistical test
+                              (never both added; 100 at most)
+```
+
+**A) The rules.** Each rule reads one fact of the row: its command, its folder, its name. What a rule is worth is not chosen by whoever writes it: it is measured by counting how often it fires on clean machines.
+
+| Level of the rule | Examples | Points | State it gives |
+|---|---|---|---|
+| high | encoded PowerShell, `mshta http://…`, a system name outside its folder, a reverse shell | The most the clean reference allows when it never fired there: 33 in faramir, 39 in caarea, 56 in allymacb | `significant` |
+| medium | PowerShell with a hidden window, a remote-management tool, a cron job every minute | The same when it never fired; less when a few clean rows show it | `candidate` |
+| low | no longer on the system, a random-looking name | Measured the same way | By itself it changes no state a test or another rule gave |
+
+Two rules that read different facts add: in faramir, a hidden PowerShell (33) that runs a script from a folder nothing is installed in (33) is 66. Rules that read the same fact count once: three rules that say "it is in AppData" are worth the heaviest of the three.
+
+**B) The statistical test.** It needs something to compare with: a start date or several machines. Without either it is off and everything comes from the rules. It compares each investigated row with the reference rows and gives 13 points if one reference row in twenty is as unusual, 20 if one in a hundred, 30 if one in a thousand. With N reference rows it can never say more than "one in N + 1".
+
+**What takes a row out.** These are worth 0 points, whatever fired:
+
+| The row | State |
+|---|---|
+| is on the clean reference machines, or in your list of known entries | `habitual` |
+| ships with the system (and no high rule fired) | `habitual` |
+| is on several machines of the case | `habitual` |
+| is from before the start date | `baseline` |
+
+**Reading the number.** 0 to 21: like any other. 22 to 47: something strong spoke: in faramir, a rule that never fires on a clean machine. 48 to 73: two different things agree. 74 and up: three or more, or two rules in a tool with a large reference. The decision stays with a person, in `verdict`.
+
+The rest of the article is the same, in detail.
 
 ## The states
 
@@ -57,13 +94,13 @@ This is the least usual part. In almost any tool, whoever writes a rule also set
 
 A rule's author states only its **level** (high, medium or low), which decides the state. The **points** are measured: the rule is run over clean machines and the hits are counted.
 
-- A rule that fired 19 times on 2,003 clean rows is worth 20 points: one in a hundred.
-- A rule that never fired is not worth "infinity". It is worth what the size of the reference allows you to claim: one in 2,004, which is 33 points.
+- A rule that fired 21 times on 2,148 clean rows is worth 20 points: one in a hundred.
+- A rule that never fired is not worth "infinity". It is worth what the size of the reference allows you to claim: one in 2,149, which is 33 points.
 - A rule that fires on more than one clean row in ten is noise: it gives no state and no points, it is only noted.
 
 That last line is the one that changes things most. The classic timestomping rule, `$SI` earlier than `$FN`, fires on one file in four of a clean modern Windows. In [allymacb](/en/tools/allymacb-timestomping-rules/) it stays at 6 points, below the minimum, so it does not score.
 
-And it explains an oddity: the ceiling of a single rule depends on how large the clean reference is. That is why a rule that never fails is worth 33 in faramir (2,003 reference rows), 39 in caarea (8,671), 40 in etcdump (10,017) and 56 in allymacb (431,153). allymacb is not more certain. It has more clean files to compare with than faramir has persistence entries.
+And it explains an oddity: the ceiling of a single rule depends on how large the clean reference is. That is why a rule that never fails is worth 33 in faramir (2,148 reference rows), 39 in caarea (8,671), 40 in etcdump (10,017) and 56 in allymacb (431,153). allymacb is not more certain. It has more clean files to compare with than faramir has persistence entries.
 
 ## Who vouches
 
