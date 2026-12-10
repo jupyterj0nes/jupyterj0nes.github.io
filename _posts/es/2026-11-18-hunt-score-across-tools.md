@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Cómo se calcula la puntuación del hunt"
+title: "Cómo se calcula la puntuación del hunt: la misma escala en todas las herramientas"
 short: "Las columnas hunt: los mismos estados y la misma escala"
 date: 2026-11-18 23:52:00 +0100
 category: tools
