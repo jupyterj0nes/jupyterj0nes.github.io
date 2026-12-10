@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Qué significa un 78: la misma escala en todas las herramientas"
+title: "Cómo se calcula la puntuación del hunt"
 short: "Las columnas hunt: los mismos estados y la misma escala"
 date: 2026-11-18 23:52:00 +0100
 category: tools
@@ -13,7 +13,44 @@ description: "Las tres columnas del hunt significan lo mismo en masstin, caarea,
 comments: true
 image: /assets/images/social/tools.png
 ---
-Todas las herramientas de esta página acaban sus timelines con las mismas columnas: `hunt`, `hunt_score` y `hunt_why`. Y en todas significan lo mismo. Este artículo explica qué, porque sin saberlo un `significant 78` no dice mucho, y sabiéndolo se puede comparar una fila de logins con una de persistencia.
+Todas las herramientas de esta página acaban sus timelines con las mismas columnas: `hunt`, `hunt_score` y `hunt_why`. Y en todas significan lo mismo. Este artículo explica qué, porque sin saberlo un `significant` con 66 puntos no dice mucho, y sabiéndolo se puede comparar una fila de logins con una de persistencia.
+
+## En corto
+
+Cada fila lleva tres cosas: un estado (`hunt`), un número de 0 a 100 (`hunt_score`) y el motivo escrito (`hunt_why`).
+
+**El número mide lo rara que es la fila, no lo maliciosa que es.** Cada diez puntos, diez veces más rara: 10 es una fila limpia de cada diez, 20 una de cada cien, 30 una de cada mil.
+
+```
+hunt_score = el mayor de    A) las reglas que saltaron, sumadas
+                            B) el test estadístico
+                            (nunca los dos sumados; 100 como mucho)
+```
+
+**A) Las reglas.** Cada regla mira un hecho de la fila: su comando, su carpeta, su nombre. Lo que vale una regla no lo elige quien la escribe: se mide contando cuántas veces salta en máquinas limpias.
+
+| Nivel de la regla | Ejemplos | Puntos | Estado que da |
+|---|---|---|---|
+| alto | PowerShell codificado, `mshta http://…`, un nombre del sistema fuera de su carpeta, un shell inverso | El máximo que permite la referencia limpia si nunca saltó en ella: 33 en faramir, 39 en caarea, 56 en allymacb | `significant` |
+| medio | PowerShell con ventana oculta, una herramienta de acceso remoto, un cron cada minuto | Lo mismo si nunca saltó; menos si algunas filas limpias la muestran | `candidate` |
+| bajo | Ya no está en el sistema, nombre con pinta de aleatorio | Medidos igual | Por sí sola no cambia el estado que dio un test u otra regla |
+
+Dos reglas que miran hechos distintos se suman: en faramir, un PowerShell oculto (33) que ejecuta un script desde una carpeta donde no se instala nada (33) son 66. Las que miran el mismo hecho cuentan una vez: tres reglas que dicen «está en AppData» valen lo que la más fuerte de las tres.
+
+**B) El test estadístico.** Necesita algo con lo que comparar: una fecha de inicio o varias máquinas. Sin ninguna de las dos está apagado y todo sale de las reglas. Compara cada fila investigada con las de referencia y da 13 puntos si una de cada veinte filas de referencia es igual de rara, 20 si una de cada cien, 30 si una de cada mil. Con N filas de referencia nunca puede decir más que «una entre N + 1».
+
+**Lo que saca una fila del examen.** Estas valen 0 puntos, salte lo que salte:
+
+| La fila | Estado |
+|---|---|
+| está en las máquinas limpias de referencia, o en tu lista de conocidos | `habitual` |
+| viene de fábrica con el sistema (y no saltó una regla alta) | `habitual` |
+| está en varias máquinas del caso | `habitual` |
+| es anterior a la fecha de inicio | `baseline` |
+
+**Cómo leer el número.** De 0 a 21, como cualquier otra. De 22 a 47, algo fuerte habló: en faramir, una regla que nunca salta en limpio. De 48 a 73, dos cosas distintas coinciden. De 74 para arriba, tres o más, o dos reglas en una herramienta con mucha referencia. La decisión sigue siendo de una persona, en `verdict`.
+
+El resto del artículo es lo mismo, con el detalle.
 
 ## Los estados
 
@@ -57,13 +94,13 @@ Esta es la parte menos habitual. En casi cualquier herramienta, quien escribe un
 
 El autor de una regla dice solo su **nivel** (alto, medio o bajo), que decide el estado. Los **puntos** se miden: se pasa la regla por máquinas limpias y se cuenta cuántas veces salta.
 
-- Una regla que saltó 19 veces en 2 003 filas limpias vale 20 puntos: una de cada cien.
-- Una regla que no saltó nunca no vale «infinito». Vale lo que el tamaño de la referencia permite afirmar: una entre 2 004, que son 33 puntos.
+- Una regla que saltó 21 veces en 2 148 filas limpias vale 20 puntos: una de cada cien.
+- Una regla que no saltó nunca no vale «infinito». Vale lo que el tamaño de la referencia permite afirmar: una entre 2 149, que son 33 puntos.
 - Una regla que salta en más de una fila limpia de cada diez es ruido: no da estado ni puntos, solo queda anotada.
 
 Esa última línea es la que más cambia las cosas. La regla clásica del timestomping, `$SI` anterior a `$FN`, salta en un fichero de cada cuatro de un Windows moderno limpio. En [allymacb](/es/tools/allymacb-timestomping-rules/) se queda en 6 puntos, por debajo del mínimo, así que no puntúa.
 
-Y explica una rareza: el techo de una regla sola depende de lo grande que sea la referencia limpia. Por eso una regla que nunca falla vale 33 en faramir (2 003 filas de referencia), 39 en caarea (8 671), 40 en etcdump (10 017) y 56 en allymacb (431 153). No es que allymacb esté más seguro. Es que tiene más ficheros limpios con los que comparar que faramir entradas de persistencia.
+Y explica una rareza: el techo de una regla sola depende de lo grande que sea la referencia limpia. Por eso una regla que nunca falla vale 33 en faramir (2 148 filas de referencia), 39 en caarea (8 671), 40 en etcdump (10 017) y 56 en allymacb (431 153). No es que allymacb esté más seguro. Es que tiene más ficheros limpios con los que comparar que faramir entradas de persistencia.
 
 ## Quién avala
 
