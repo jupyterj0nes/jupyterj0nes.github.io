@@ -80,6 +80,9 @@ Places loaded inside the logon process. Whoever settles here usually sees passwo
 | Credential providers | Those that are not Microsoft's | T1556 |
 | Remote desktop | `InitialProgram`, `StartupPrograms` | T1547 |
 | Safe mode | `AlternateShell` | T1547 |
+| Winlogon, the other values | `Taskman`, `VMApplet`, `AppSetup`, `GinaDLL`, `System`, `UIHost` | T1547.004 |
+| Accessibility tools of the logon screen | `Accessibility\ATs`: what each tool starts (`StartExe`) | T1546.008 |
+| Plugins of a domain controller, DNS and lsass | `DirectoryServiceExtPt`, `LsaDbExtPt`, `ServerLevelPluginDll`, `LsaExtensionConfig` | T1547.008, T1574 |
 
 ## Services and tasks
 
@@ -91,6 +94,11 @@ Places loaded inside the logon process. Whoever settles here usually sees passwo
 | Scheduled tasks | The registry cache and the XML on disk | T1053.005 |
 | `BootExecute` | What runs before Windows starts | T1542.003 |
 | Group Policy scripts | Startup, shutdown, logon and logoff | T1037.001 |
+| BITS jobs | The BITS queue (`qmgr.db`): the program a job runs when it ends, and the jobs that only download | T1197 |
+| WMI event subscriptions | The WMI repository (`OBJECTS.DATA`): what a consumer runs and the query that starts it | T1546.003 |
+| Telemetry controller | `AppCompatFlags\TelemetryController`: commands the Compatibility Appraiser runs as SYSTEM | T1053.005 |
+| Boot verification program | `BootVerificationProgram\ImagePath` and `ServiceControlManagerExtension` | T1547 |
+| IIS modules | Native modules (`globalModules`, a DLL loaded into every `w3wp.exe`) and managed modules of `applicationHost.config`, dated from IIS's configuration history | T1505.004 |
 
 ## DLLs someone else loads for you
 
@@ -100,7 +108,7 @@ They run nothing by themselves: they get a legitimate process to load a DLL.
 |---|---|
 | `AppInit_DLLs` (honouring whether it is enabled) | T1546.010 |
 | `AppCertDlls` | T1546.009 |
-| COM hijacking: `InprocServer32` in the user's classes | T1546.015 |
+| COM hijacking: `InprocServer32` and `LocalServer32` in the user's classes | T1546.015 |
 | COM `TreatAs` redirects | T1546.015 |
 | Shell extensions: BHOs, context menus, icon overlays | T1546.015 |
 | netsh helpers | T1546.007 |
@@ -108,8 +116,19 @@ They run nothing by themselves: they get a legitimate process to load a DLL.
 | W32Time time providers | T1547.003 |
 | Group Policy extensions | T1547 |
 | `hhctrl.ocx` and the CHM helper | T1546.015 |
-| .NET `COR_PROFILER` | T1574.012 |
+| .NET `COR_PROFILER`, `CORECLR_PROFILER` and `APPDOMAIN_MANAGER_ASM` / `APPDOMAIN_MANAGER_TYPE` | T1574.012, T1574.014 |
 | App Paths | T1546 |
+| `ShellServiceObjectDelayLoad` | T1547 |
+| Natural language DLL override: `StemmerDLLPathOverride`, `WBDLLPathOverride` | T1546 |
+| Print processors other than `winprint.dll` | T1547.012 |
+| Winsock `AutodialDLL` | T1574 |
+| Winsock providers: `Protocol_Catalog9`, `NameSpace_Catalog5` | T1546 |
+| AMSI providers other than Windows Defender | T1546 |
+| Codecs and media drivers: `Drivers32` | T1546 |
+| `Font Drivers` | T1547 |
+| Performance counter DLLs: `Performance\Library` | T1546 |
+| MSDTC Oracle libraries: `MSDTC\MTxOCI` | T1574.001 |
+| Disk Cleanup handlers: `Explorer\VolumeCaches` | T1546 |
 
 ## Debuggers
 
@@ -121,6 +140,8 @@ Windows lets you say "when this program starts, launch this other one first". Me
 | `SilentProcessExit`: `MonitorProcess` | T1546.012 |
 | `AeDebug` | T1546 |
 | WER hang debugger | T1546 |
+| Application shims: `AppCompatFlags\InstalledSDB` and `Custom` | T1546.011 |
+| .NET managed debugger: `DbgManagedDebugger` | T1546 |
 
 The classic case is a `Debugger` on `sethc.exe`: five presses of Shift at the logon screen and a console opens as SYSTEM.
 
@@ -131,6 +152,8 @@ The classic case is a `Debugger` on `sethc.exe`: five presses of Shift at the lo
 | File associations that are not the stock ones (`exefile`, `batfile`, `txtfile`…) | T1546.001 |
 | Office and Outlook add-ins, Excel XLLs | T1137.006 |
 | Browser extensions: forced by policy and those of each Chromium and Firefox profile, with their origin and risky permissions | T1176 |
+| Office test DLL: `Office test\Special\Perf` | T1137.002 |
+| Outlook home pages (`WebView`, `Today`) and `LoadMacroProviderOnBoot` | T1137.004, T1137 |
 
 ## Linux
 
@@ -141,11 +164,22 @@ On an image with ext4 or XFS, a mounted root or a UAC triage.
 | Scheduled | `crontab`, `cron.d`, user crontabs, `cron.hourly` to `cron.monthly`, anacron |
 | systemd | Services, timers, sockets, paths, generators |
 | Shell and session | `/etc/profile`, `profile.d`, `bashrc`, `zshrc`, `rc.local`, XDG autostart |
-| Access | `authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers with `NOPASSWD`, `pam_exec`, a misplaced `pam_permit` |
+| Access | `authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers with `NOPASSWD` and `Defaults` overrides, `pam_exec`, a misplaced `pam_permit`, PAM modules loaded from a custom path |
 | Kernel and libraries | `ld.so.preload`, modules loaded at boot, modprobe `install` commands, udev `RUN` actions |
 | Packages | APT hooks |
+| `at` | Jobs in the spool of `at` (`/var/spool/at`), each with what it runs, for whom and when |
+| Boot, login and network scripts | SysV init scripts (`/etc/init.d`), `update-motd.d`, NetworkManager dispatcher, ifupdown and dhclient hooks, `/etc/ssh/sshrc` and `~/.ssh/rc`, X session scripts (`.xprofile`, `.xsession`, `.xinitrc`) |
+| Accounts | Accounts of `/etc/passwd` with UID 0 that are not root |
+| Linker and kernel helpers | Folders added in `ld.so.conf`; `kernel.core_pattern` piped to a program, `kernel.modprobe` and `kernel.hotplug` set in a sysctl file |
+| logrotate | The scripts (`postrotate`, `prerotate`…) of `/etc/logrotate.conf` and `/etc/logrotate.d` |
+| polkit | Rules that answer yes: `.rules` files that return `polkit.Result.YES`, `.pkla` sections with `Result…=yes` |
+| Package plugins | The Python plugins of dnf and yum |
+| git | Hooks that are not git's samples; configuration keys that make git run a program (`core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, aliases that start with `!`) |
+| Python | Lines of a `.pth` file in `site-packages` that start with `import` |
+| Boot loader | `init=` and `rdinit=` on the kernel command lines of GRUB |
+| initramfs | What `/boot/initrd.img-*` holds: the scripts it runs, an `ld.so.preload` inside it, a file given twice with different contents |
 | Live state | Processes running a deleted binary, execution from `/tmp` |
-| Browsers | Chromium and Firefox extensions |
+| Browsers | Chromium and Firefox extensions of each profile, and those a policy forces |
 
 To read a Linux machine's whole configuration, and not only what persists, there is [etcdump](/en/tools/etcdump-linux-configuration/).
 
@@ -157,6 +191,9 @@ Every technique above is also looked for in what was deleted:
 - **Shadow copies.** What was in a snapshot and is not on the live volume.
 - **The ext4 journal.** Files deleted or rewritten in Linux's persistence locations.
 - **`--carve`.** Whole hives recovered from the bytes of the image.
+- **Registry transaction logs.** The earlier data of a value, and keys and values the hive no longer has.
+- **Files deleted from NTFS.** Scheduled tasks, Startup entries and Group Policy scripts: read from the `$MFT` record, named from the folder index, dated from the change journal and `$LogFile`.
+- **Event logs.** Services installed (7045, 4697), tasks created, updated or deleted (4698, 4702, 4699) and WMI consumers bound to a filter (5861) that the system no longer has; with `--carve`, also from event log chunks that are in no log any more.
 
 In the lab's case that was 44 deleted persistence entries and 3 that were only in the shadow copy. That is far fewer than the deleted keys recovered from a hive, because most of those keys are not persistence locations.
 
@@ -169,12 +206,11 @@ faramir -f disk.E01 -o tasks.csv get-scheduled-tasks
 faramir -d triage/ -o linux.csv get-linux-persistence
 ```
 
-With no action, it runs them all. Every action starts with `get-` and is named after what it checks: `get-run`, `get-windows-services`, `get-com-hijacking`. `faramir --help` gives the full list, and the table that pairs each technique with its action is in the README on GitHub.
+With no action, it runs them all. Every action starts with `get-` and is named after what it checks: `get-run`, `get-windows-services`, `get-com-hijacking`. `faramir --help` gives the full list, and the table that pairs each technique with its action is in [`docs/techniques.md`](https://github.com/jupyterj0nes/faramir/blob/main/docs/techniques.md) on GitHub.
 
 ## What it does not check
 
-- **WMI event consumers.** This is the most important gap: faramir does not read the WMI repository yet. [caarea](/en/tools/caarea-execution/) does, and it also sees what the consumer launches.
-- **Firmware and boot.** Nothing below the operating system: neither UEFI nor the boot sector.
+- **Firmware and boot.** Nothing below the operating system: neither UEFI nor the boot sector. On Linux it does read `init=` in GRUB's kernel command lines and what the initramfs holds.
 - **macOS.**
 
 The code and the full documentation are on [GitHub](https://github.com/jupyterj0nes/faramir).
