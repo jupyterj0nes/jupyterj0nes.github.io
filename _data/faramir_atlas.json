@@ -730,6 +730,24 @@
    }
   },
   {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-iis-modules"
+   ],
+   "attack": [
+    "T1505.004"
+   ],
+   "en": {
+    "name": "IIS modules",
+    "where": "Native modules (`globalModules`, a DLL loaded into every `w3wp.exe`) and managed modules of `applicationHost.config`, dated from IIS's configuration history"
+   },
+   "es": {
+    "name": "Módulos de IIS",
+    "where": "Módulos nativos (`globalModules`, una DLL que se carga en cada `w3wp.exe`) y módulos administrados de `applicationHost.config`, fechados con el historial de configuración de IIS"
+   }
+  },
+  {
    "g": "dll",
    "os": "windows",
    "actions": [

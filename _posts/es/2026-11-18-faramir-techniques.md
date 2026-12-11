@@ -80,6 +80,9 @@ Sitios que se cargan dentro del proceso de inicio de sesión. Quien se instala a
 | Proveedores de credenciales | Los que no son de Microsoft | T1556 |
 | Escritorio remoto | `InitialProgram`, `StartupPrograms` | T1547 |
 | Modo seguro | `AlternateShell` | T1547 |
+| Winlogon, los demás valores | `Taskman`, `VMApplet`, `AppSetup`, `GinaDLL`, `System`, `UIHost` | T1547.004 |
+| Herramientas de accesibilidad de la pantalla de inicio de sesión | `Accessibility\ATs`: lo que arranca cada herramienta (`StartExe`) | T1546.008 |
+| Plugins de un controlador de dominio, de DNS y de lsass | `DirectoryServiceExtPt`, `LsaDbExtPt`, `ServerLevelPluginDll`, `LsaExtensionConfig` | T1547.008, T1574 |
 
 ## Servicios y tareas
 
@@ -91,6 +94,11 @@ Sitios que se cargan dentro del proceso de inicio de sesión. Quien se instala a
 | Tareas programadas | La caché del registro y el XML del disco | T1053.005 |
 | `BootExecute` | Lo que se ejecuta antes de que arranque Windows | T1542.003 |
 | Scripts de directiva de grupo | Arranque, apagado, logon y logoff | T1037.001 |
+| Trabajos de BITS | La cola de BITS (`qmgr.db`): el programa que un trabajo lanza al terminar, y los trabajos que solo descargan | T1197 |
+| Suscripciones a eventos de WMI | El repositorio WMI (`OBJECTS.DATA`): lo que ejecuta un consumidor y la consulta que lo dispara | T1546.003 |
+| Controlador de telemetría | `AppCompatFlags\TelemetryController`: comandos que el Compatibility Appraiser ejecuta como SYSTEM | T1053.005 |
+| Programa de verificación de arranque | `BootVerificationProgram\ImagePath` y `ServiceControlManagerExtension` | T1547 |
+| Módulos de IIS | Módulos nativos (`globalModules`, una DLL que se carga en cada `w3wp.exe`) y módulos administrados de `applicationHost.config`, fechados con el historial de configuración de IIS | T1505.004 |
 
 ## DLL que alguien carga por ti
 
@@ -100,7 +108,7 @@ No ejecutan nada por sí mismos: consiguen que un proceso legítimo cargue una D
 |---|---|
 | `AppInit_DLLs` (respetando si está activado) | T1546.010 |
 | `AppCertDlls` | T1546.009 |
-| Secuestro de COM: `InprocServer32` en las clases del usuario | T1546.015 |
+| Secuestro de COM: `InprocServer32` y `LocalServer32` en las clases del usuario | T1546.015 |
 | Redirecciones `TreatAs` de COM | T1546.015 |
 | Extensiones del shell: BHO, menús contextuales, iconos superpuestos | T1546.015 |
 | Ayudantes de netsh | T1546.007 |
@@ -108,8 +116,19 @@ No ejecutan nada por sí mismos: consiguen que un proceso legítimo cargue una D
 | Proveedores de hora de W32Time | T1547.003 |
 | Extensiones de directiva de grupo | T1547 |
 | `hhctrl.ocx` y el ayudante de CHM | T1546.015 |
-| `COR_PROFILER` de .NET | T1574.012 |
+| `COR_PROFILER`, `CORECLR_PROFILER` y `APPDOMAIN_MANAGER_ASM` / `APPDOMAIN_MANAGER_TYPE` de .NET | T1574.012, T1574.014 |
 | App Paths | T1546 |
+| `ShellServiceObjectDelayLoad` | T1547 |
+| DLL de lenguaje natural sustituida: `StemmerDLLPathOverride`, `WBDLLPathOverride` | T1546 |
+| Procesadores de impresión que no son `winprint.dll` | T1547.012 |
+| `AutodialDLL` de Winsock | T1574 |
+| Proveedores de Winsock: `Protocol_Catalog9`, `NameSpace_Catalog5` | T1546 |
+| Proveedores de AMSI que no son Windows Defender | T1546 |
+| Códecs y drivers multimedia: `Drivers32` | T1546 |
+| `Font Drivers` | T1547 |
+| DLL de contadores de rendimiento: `Performance\Library` | T1546 |
+| Bibliotecas de Oracle de MSDTC: `MSDTC\MTxOCI` | T1574.001 |
+| Manejadores del Liberador de espacio en disco: `Explorer\VolumeCaches` | T1546 |
 
 ## Depuradores
 
@@ -121,6 +140,8 @@ Windows permite decir «cuando arranque este programa, lanza antes este otro». 
 | `SilentProcessExit`: `MonitorProcess` | T1546.012 |
 | `AeDebug` | T1546 |
 | Depurador de cuelgues de WER | T1546 |
+| Shims de aplicación: `AppCompatFlags\InstalledSDB` y `Custom` | T1546.011 |
+| Depurador administrado de .NET: `DbgManagedDebugger` | T1546 |
 
 El caso clásico es un `Debugger` sobre `sethc.exe`: cinco pulsaciones de Mayús en la pantalla de inicio de sesión y se abre una consola como SYSTEM.
 
@@ -131,6 +152,8 @@ El caso clásico es un `Debugger` sobre `sethc.exe`: cinco pulsaciones de Mayús
 | Asociaciones de fichero que no son las de fábrica (`exefile`, `batfile`, `txtfile`…) | T1546.001 |
 | Complementos de Office y de Outlook, XLL de Excel | T1137.006 |
 | Extensiones de navegador: forzadas por directiva y las de cada perfil de Chromium y Firefox, con su origen y sus permisos de riesgo | T1176 |
+| DLL de prueba de Office: `Office test\Special\Perf` | T1137.002 |
+| Páginas de inicio de Outlook (`WebView`, `Today`) y `LoadMacroProviderOnBoot` | T1137.004, T1137 |
 
 ## Linux
 
@@ -141,11 +164,22 @@ Sobre una imagen con ext4 o XFS, una raíz montada o un triage de UAC.
 | Programado | `crontab`, `cron.d`, crontabs de usuario, `cron.hourly` a `cron.monthly`, anacron |
 | systemd | Servicios, timers, sockets, paths, generadores |
 | Shell y sesión | `/etc/profile`, `profile.d`, `bashrc`, `zshrc`, `rc.local`, autoarranque XDG |
-| Acceso | `authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers con `NOPASSWD`, `pam_exec`, `pam_permit` mal colocado |
+| Acceso | `authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers con `NOPASSWD` y cambios de `Defaults`, `pam_exec`, `pam_permit` mal colocado, módulos de PAM cargados desde una ruta propia |
 | Núcleo y bibliotecas | `ld.so.preload`, módulos cargados al arrancar, comandos `install` de modprobe, acciones `RUN` de udev |
 | Paquetes | Hooks de APT |
+| `at` | Trabajos en la cola de `at` (`/var/spool/at`), cada uno con lo que ejecuta, para quién y cuándo |
+| Scripts de arranque, de inicio de sesión y de red | Scripts de init de SysV (`/etc/init.d`), `update-motd.d`, dispatcher de NetworkManager, hooks de ifupdown y dhclient, `/etc/ssh/sshrc` y `~/.ssh/rc`, scripts de sesión X (`.xprofile`, `.xsession`, `.xinitrc`) |
+| Cuentas | Cuentas de `/etc/passwd` con UID 0 que no son root |
+| Enlazador y programas auxiliares del núcleo | Carpetas añadidas en `ld.so.conf`; `kernel.core_pattern` enviado a un programa, `kernel.modprobe` y `kernel.hotplug` fijados en un fichero de sysctl |
+| logrotate | Los scripts (`postrotate`, `prerotate`…) de `/etc/logrotate.conf` y `/etc/logrotate.d` |
+| polkit | Reglas que responden sí: ficheros `.rules` que devuelven `polkit.Result.YES`, secciones `.pkla` con `Result…=yes` |
+| Plugins de paquetes | Los plugins en Python de dnf y yum |
+| git | Hooks que no son los de ejemplo de git; claves de configuración que hacen que git ejecute un programa (`core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, alias que empiezan por `!`) |
+| Python | Líneas de un fichero `.pth` de `site-packages` que empiezan por `import` |
+| Cargador de arranque | `init=` y `rdinit=` en las líneas de comandos del núcleo de GRUB |
+| initramfs | Lo que contiene `/boot/initrd.img-*`: los scripts que ejecuta, un `ld.so.preload` dentro, un fichero que aparece dos veces con contenidos distintos |
 | Estado vivo | Procesos ejecutando un binario borrado, ejecución desde `/tmp` |
-| Navegadores | Extensiones de Chromium y Firefox |
+| Navegadores | Extensiones de Chromium y Firefox de cada perfil, y las que fuerza una directiva |
 
 Para leer la configuración entera de un Linux, y no solo lo que persiste, está [etcdump](/es/tools/etcdump-linux-configuration/).
 
@@ -157,6 +191,9 @@ Cada técnica de arriba se busca también en lo borrado:
 - **Copias de sombra.** Lo que estaba en una instantánea y no está en el volumen vivo.
 - **El diario de ext4.** Ficheros borrados o reescritos en los sitios de persistencia de Linux.
 - **`--carve`.** Hives enteros recuperados de los bytes de la imagen.
+- **Registros de transacciones del registro.** El dato anterior de un valor, y claves y valores que el hive ya no tiene.
+- **Ficheros borrados de NTFS.** Tareas programadas, entradas de Inicio y scripts de directiva de grupo: leídos del registro de `$MFT`, con el nombre sacado del índice de la carpeta y la fecha del diario de cambios y de `$LogFile`.
+- **Registros de eventos.** Servicios instalados (7045, 4697), tareas creadas, modificadas o borradas (4698, 4702, 4699) y consumidores de WMI enlazados a un filtro (5861) que el sistema ya no tiene; con `--carve`, también de trozos de registros de eventos que ya no están en ningún log.
 
 En el caso del laboratorio fueron 44 entradas de persistencia borradas y 3 que solo estaban en la copia de sombra. Son muchas menos que las claves borradas que se recuperan de un hive, porque la mayoría de esas claves no son sitios de persistencia.
 
@@ -169,12 +206,11 @@ faramir -f disco.E01 -o tareas.csv get-scheduled-tasks
 faramir -d triage/ -o linux.csv get-linux-persistence
 ```
 
-Sin acción, las ejecuta todas. Todas las acciones empiezan por `get-` y se llaman como lo que revisan: `get-run`, `get-windows-services`, `get-com-hijacking`. La lista completa la da `faramir --help`, y la tabla que empareja cada técnica con su acción está en el README de GitHub.
+Sin acción, las ejecuta todas. Todas las acciones empiezan por `get-` y se llaman como lo que revisan: `get-run`, `get-windows-services`, `get-com-hijacking`. La lista completa la da `faramir --help`, y la tabla que empareja cada técnica con su acción está en [`docs/techniques.md`](https://github.com/jupyterj0nes/faramir/blob/main/docs/techniques.md), en GitHub.
 
 ## Lo que no revisa
 
-- **Consumidores de eventos de WMI.** Es la ausencia más importante: faramir no lee el repositorio WMI todavía. [caarea](/es/tools/caarea-execution/) sí lo lee, y además ve lo que el consumidor lanza.
-- **Firmware y arranque.** Nada por debajo del sistema operativo: ni UEFI ni el sector de arranque.
+- **Firmware y arranque.** Nada por debajo del sistema operativo: ni UEFI ni el sector de arranque. En Linux sí lee `init=` en las líneas de comandos del núcleo de GRUB y lo que contiene el initramfs.
 - **macOS.**
 
 El código y la documentación completa están en [GitHub](https://github.com/jupyterj0nes/faramir).
