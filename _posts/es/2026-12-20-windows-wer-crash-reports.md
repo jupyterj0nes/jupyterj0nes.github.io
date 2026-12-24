@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Error Reporting: un fallo demuestra que el programa se ejecutó"
+title: "Windows Error Reporting y la aplicación que falló"
 date: 2026-12-20 10:00:00 +0100
 category: artifacts
 section: execution
@@ -8,11 +8,12 @@ order: 200
 lang: es
 ref: windows-wer-crash-reports
 tags: [windows, wer, ejecucion, artefactos]
-description: "Los ficheros Report.wer y los eventos Application Error 1000 y Windows Error Reporting 1001: qué registra un informe de fallo, qué demuestra sobre la ejecución y cómo lo lee caarea."
+description: "Campos de Report.wer que identifican la aplicación, el módulo y las circunstancias de un fallo."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Cuando un programa falla o deja de responder, Windows Error Reporting (WER) escribe un fichero de informe y dos eventos en el log Application. Para fallar, un proceso tiene que estar en ejecución. Por eso cada informe responde a una pregunta: **qué programa estaba en ejecución en ese momento y desde qué ruta**. Las herramientas escritas con prisa, los exploits y el código inyectado fallan a menudo, y el informe sigue en disco cuando el proceso ya no existe.
+El módulo que aparece en el informe de fallo puede ser una biblioteca compartida. En Report.wer busco antes la aplicación, la ruta y el identificador del informe.
 
 ## Dónde está
 
@@ -52,7 +53,7 @@ Los eventos llevan los mismos datos en campos posicionales:
 
 La hora de un evento es su `TimeCreated`, en UTC.
 
-## Qué se puede afirmar y qué no
+## Cuál fue el proceso que falló
 
 Se puede afirmar:
 
@@ -117,7 +118,7 @@ Cómo leerla:
 - `parentprocessname` vale `WerFault.exe`. Es el componente que escribió el informe, no el padre del proceso que falló.
 - `subject_username` está vacío porque el informe está bajo `ProgramData`. Un informe bajo `C:\Users\alice\AppData\...` da `alice`.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 caarea lee todos los ficheros llamados `Report.wer`, en `ReportArchive` y `ReportQueue`, del sistema y de cada usuario, y los dos eventos del log Application.
 
@@ -135,7 +136,7 @@ Un fallo suele dar tres filas: una `wer`, una `evtx:1000` y una `evtx:1001`, pr�
 caarea -d <carpeta> -o timeline.csv
 ```
 
-El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+El resto de fuentes y opciones está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -147,3 +148,5 @@ El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquin
 | **No registra** | El arranque del proceso, la línea de comandos, los programas que no fallaron |
 | **Desactivación** | `HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\Disabled = 1` |
 | **`artifact` en caarea** | `wer`, `evtx:1000`, `evtx:1001` |
+
+**Referencias** · [WER](https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting)

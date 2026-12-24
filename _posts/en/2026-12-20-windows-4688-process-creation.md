@@ -8,11 +8,12 @@ order: 110
 lang: en
 ref: windows-4688-process-creation
 tags: [windows, event-4688, execution, artifacts]
-description: "Reference page for Security events 4688 and 4689: what has to be enabled, which fields matter, what they prove and how caarea writes them to a timeline."
+description: "Creator PID, command line, identities and gaps in Windows process auditing."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Event 4688 of the Security log records each process that is created on a Windows host: the executable, the account, the new PID and the PID of the process that created it. Event 4689 records the exit of a process. They answer one question: **what ran on this host, when, under which account and started by which process**.
+A Security event with PID 0xF48 and a Sysmon record with PID 3912 may describe the same process. Convert the numbers first, then verify the host and time.
 
 ## Where it lives
 
@@ -40,7 +41,7 @@ How to read the 4688 fields:
 
 Windows reuses PIDs. A PID identifies a process only between its 4688 and its 4689, and never across a boot. 4608 is the boot marker: every PID seen before it belongs to processes that no longer exist.
 
-## What you can state and what you cannot
+## Resolving the creator PID
 
 You can state:
 
@@ -75,7 +76,7 @@ Three real rows from public sample collections (DeepBlueCLI, EVTX-to-MITRE-Attac
 
 A 4689 row has the same `processname` and `pid`, and its `commandline` is `Process exited (status 0x0)`.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea reads every `.evtx` in the evidence and keeps these events by provider and event id. It writes three `artifact` values: `evtx:4688`, `evtx:4689` and `evtx:4608`.
 
@@ -87,7 +88,7 @@ caarea reads every `.evtx` in the evidence and keeps these events by provider an
 caarea -d <folder> -o timeline.csv --hunt
 ```
 
-`--hunt` applies the command-line and parent-child rules to these rows. The details are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+`--hunt` applies the command-line and parent-child rules to these rows. The details are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -102,3 +103,5 @@ caarea -d <folder> -o timeline.csv --hunt
 | No hash | The file is identified by path only |
 | Cleared | Event 1102 |
 | caarea `artifact` | `evtx:4688`, `evtx:4689`, `evtx:4608` |
+
+**References** · [4688](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688) · [4689](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4689)

@@ -8,11 +8,12 @@ order: 190
 lang: es
 ref: windows-mft-usnjrnl-executables
 tags: [windows, mft, usnjrnl, ejecucion, artefactos]
-description: "Qué dicen la $MFT de NTFS y el diario USN sobre los ejecutables y scripts creados fuera de las carpetas del sistema, qué significa cada fecha y cómo los convierte caarea en filas de la línea de tiempo."
+description: "Cómo reconstruir la vida de un fichero con la MFT, los cambios de nombre y el diario USN."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-La `$MFT` es la tabla donde NTFS guarda un registro por cada fichero y carpeta. El diario USN (`$UsnJrnl:$J`) es el log donde NTFS anota cada cambio sobre un fichero. Ninguno de los dos registra el arranque de un proceso. Responden a otra pregunta: **qué ejecutable o script se escribió en este volumen, cuándo, y qué pasó después con él**. Ese es el contexto que necesita una ejecución: el binario llegó a las 21:40, se ejecutó a las 21:41 y se borró a las 21:52.
+El carving del vídeo recuperó 1.118 entradas de creación del diario USN. La primera pregunta es cuántas puedo asociar con seguridad a una ruta. Para eso conservo la referencia y el número de secuencia.
 
 ## Dónde está
 
@@ -46,7 +47,7 @@ Un registro USN contiene un cambio:
 
 Todas estas fechas son valores FILETIME en **UTC**.
 
-## Qué se puede afirmar y qué no
+## Cuándo se puede asociar la ruta a un proceso
 
 Se puede afirmar:
 
@@ -96,7 +97,7 @@ Cómo leerlas:
 - `state` vale `deleted`: el registro estaba libre. El script ocupaba 212 bytes, así que su contenido seguía dentro del registro y aparece citado.
 - La fila `prefetch_updated` dice que PowerShell se ejecutó catorce segundos después de escribirse el script. No dice que PowerShell ejecutara ese script. La cercanía es una pista que hay que confirmar con otras fuentes.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 caarea no escribe una fila por fichero. De la `$MFT` se queda con:
 
@@ -121,7 +122,7 @@ El diario tiene nombres sin carpeta. caarea toma las carpetas de la `$MFT` del m
 caarea -d <carpeta> -o timeline.csv
 ```
 
-El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+El resto de fuentes y opciones está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -133,3 +134,7 @@ El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquin
 | **No registra** | Arranques de proceso ni cuentas |
 | **Retención** | Registros de la `$MFT` hasta que se reutilizan; diario hasta su tamaño máximo |
 | **`artifact` en caarea** | `ntfs:mft:*`, `ntfs:usn:*` |
+
+En la [segunda pasada de la demo](/es/tools/caarea-carving/), el primer registro recuperado de creación del diario USN lleva el offset `0x20fd03910`. Conservo el desplazamiento junto a la imagen para repetir la comprobación.
+
+**Referencias** · [USN](https://learn.microsoft.com/en-us/windows/win32/fileio/change-journals) · [MFT](https://learn.microsoft.com/en-us/windows/win32/fileio/master-file-table)

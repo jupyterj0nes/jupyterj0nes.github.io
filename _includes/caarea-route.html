@@ -1,0 +1,7 @@
+{% assign stops = site.posts | where: 'lang', page.lang | where: 'section', 'caarea' | sort: 'order' %}
+<nav class="ca-route" aria-label="CAAREA">
+  <strong>{% if page.lang == "es" %}Guías de CAAREA{% else %}CAAREA guides{% endif %}</strong>
+  {% for stop in stops %}{% if stop.url != page.url %}<a href="{{ stop.url }}">{{ stop.short }}</a>{% endif %}{% endfor %}
+  <a href="/{{ page.lang }}/artifacts/#execution">{% if page.lang == "es" %}Artefactos de ejecución{% else %}Execution artifacts{% endif %}</a>
+  <a href="https://github.com/jupyterj0nes/caarea">GitHub ↗</a>
+</nav>

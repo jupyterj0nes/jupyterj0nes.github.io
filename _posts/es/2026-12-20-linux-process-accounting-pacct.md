@@ -8,11 +8,12 @@ order: 330
 lang: es
 ref: linux-process-accounting-pacct
 tags: [linux, pacct, ejecucion, artefactos]
-description: "La contabilidad de procesos de Linux: dónde está el fichero pacct, los campos de un registro acct_v3, qué significan los indicadores AFORK, ASU, ACORE y AXSIG, por qué no hay argumentos ni ruta y cómo lo lee caarea."
+description: "Cómo leer el usuario, el nombre corto, los tiempos y el parentesco en los registros de contabilidad de Linux."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-La contabilidad de procesos (process accounting) es una función del kernel. Cuando está activa, el kernel añade un registro de tamaño fijo a un fichero cada vez que termina un proceso. Responde a una pregunta: **qué comandos se ejecutaron en este equipo, con qué identificador de usuario, con qué PID y PID del padre, y cuándo empezaron**. Cubre todos los procesos, incluidos los que lanzan scripts, cron y servicios. Solo da el nombre del comando: sin argumentos y sin ruta.
+Un servidor que lleva semanas activo puede no tener todavía una entrada propia en pacct. El kernel escribe el registro al finalizar el proceso. Para los que siguen en marcha consulto también la recogida de procesos de UAC.
 
 ## Dónde está
 
@@ -56,7 +57,7 @@ Dos hechos sobre la hora y el nombre:
 - El registro se escribe cuando el proceso **termina**, pero `ac_btime` es cuándo **empezó**. En el fichero los registros están en orden de finalización; una línea de tiempo los ordena por inicio. La precisión es de un segundo.
 - `ac_comm` es el nombre de comando que el kernel guarda del proceso. El kernel conserva como mucho 15 caracteres, así que un nombre más largo queda cortado. Un proceso puede cambiar su propio nombre.
 
-## Qué se puede afirmar y qué no
+## Qué procesos siguen fuera de la contabilidad
 
 Se puede afirmar:
 
@@ -113,7 +114,7 @@ Cómo leerla:
 - `parentprocessname` es el PID del padre. Si el registro del PID 2101 también está en la línea de tiempo, caarea le añade ahí el nombre del comando.
 - `ForkNoExec: false` indica que el proceso sí llamó a exec: `curl` es el programa que se ejecutó, no un nombre heredado.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 caarea lee los ficheros llamados `pacct` o `acct` y sus copias rotadas (`pacct.1`, también comprimidas con gzip, xz o bzip2). Corta el fichero en registros de 64 bytes y decodifica cada uno según `ac_version`:
 
@@ -130,7 +131,7 @@ Se leen los dos órdenes de bytes. Un registro con hora de inicio cero o con el 
 caarea -d <carpeta> -o timeline.csv
 ```
 
-El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+El resto de fuentes y opciones está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -144,3 +145,5 @@ El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquin
 | **Indicadores** | `AFORK` 0x01, `ASU` 0x02, `ACORE` 0x08, `AXSIG` 0x10 |
 | **Herramientas en vivo** | `lastcomm`, `sa`, `dump-acct` |
 | **`artifact` en caarea** | `linux:process:pacct` |
+
+**Referencias** · [acct(5)](https://man7.org/linux/man-pages/man5/acct.5.html)

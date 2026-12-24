@@ -8,11 +8,12 @@ order: 320
 lang: en
 ref: linux-journald-syslog-execution
 tags: [linux, journald, syslog, execution, artifacts]
-description: "What the systemd journal and the text logs auth.log, secure, syslog, messages and cron record about execution: sudo commands and refusals, su, cron jobs, started units, the trusted journal fields and the missing year of classic syslog."
+description: "Correlating sudo, su, cron, unit starts and crashes between the journal and text logs."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Linux does not log every process start by default. A few programs do write a log line when they run something for someone: `sudo`, `su`, `cron` and `systemd`. Those lines go to the systemd journal, to text files under `/var/log`, or to both. They answer one question: **which commands were run with changed privileges or on a schedule, by whom, and when**. On a server without auditd this is usually the best execution evidence there is.
+A daemon can stay silent for hours. Its first surviving message at 09:00 gives us an observation. Dating the start takes another record.
 
 ## Where it lives
 
@@ -51,7 +52,7 @@ A journal entry adds fields to the message. The ones that start with `_` are wri
 
 **Time.** A journal entry has a timestamp in microseconds since 1970, UTC. A classic syslog line starts with `Dec  2 22:43:10`: no year, no time zone, local time of the host. Two things have to be supplied from outside: the year and the zone. Newer syslog configurations write `2026-12-02T22:43:10.412034+01:00`, which has both.
 
-## What you can state and what you cannot
+## First message versus actual start
 
 You can state:
 
@@ -114,7 +115,7 @@ How to read them:
 - `subject_username` is who asked, `target_username` is who it ran as: `alice` ran `tee` as `root`.
 - The second row starts with `[sudo refused: ...]`. `bob` tried to read `/etc/shadow` and sudo did not run it.
 - The `linux:journal:process` row is not a process start. It is the first time PID 2244 with that command line wrote to the journal. The process existed at 21:45:03 at the latest. Its `subject_username` is the numeric `_UID`.
-## How caarea reads it
+## Reading the CAAREA rows
 
 | `artifact` | Source |
 |------------|--------|
@@ -131,7 +132,7 @@ For classic timestamps caarea takes the year from the last write time of the fil
 caarea -d <folder> -o timeline.csv
 ```
 
-The rest of the sources and options are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+The rest of the sources and options are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -143,3 +144,5 @@ The rest of the sources and options are in [caarea: what ran on that machine](/e
 | **Does not record** | Commands inside a root shell, exit codes, processes that log nothing |
 | **Retention** | Journal by size; text logs by logrotate |
 | **caarea `artifact`** | `linux:syslog:*`, `linux:journal:*` |
+
+**References** · [systemd.journal-fields(7)](https://man7.org/linux/man-pages/man7/systemd.journal-fields.7.html)

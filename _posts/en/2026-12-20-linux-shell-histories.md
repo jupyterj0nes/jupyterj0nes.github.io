@@ -8,11 +8,12 @@ order: 310
 lang: en
 ref: linux-shell-histories
 tags: [linux, history, execution, artifacts]
-description: "The history files of bash, zsh, fish, tcsh, interpreters and vim: where they are, which ones carry a time per command, what the row time is when they do not, and how attackers avoid them."
+description: "What survives in Bash, Zsh, Fish, interpreter, editor and database client histories."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-An interactive shell saves the commands a user types into a file in the user's home. The file answers one question: **which commands did this account type in a terminal**. It is the only common Linux source that holds the exact text of the command, with its pipes and redirections, without any audit configuration. Its weak point is time: many history files have no time per command.
+Two terminals sharing a history file can save commands in reverse order when they close. Before reading from the bottom up, check the shell settings and available timestamps.
 
 ## Where it lives
 
@@ -45,7 +46,7 @@ Interpreter histories hold statements of that program, not shell commands. A lin
 
 **When there is no time per command**, the only time available is the last write time of the file. For bash that is normally when the last session that saved history ended. Every command in the file is then older than or equal to that time, and nothing more precise can be said.
 
-## What you can state and what you cannot
+## Dating a history entry
 
 You can state:
 
@@ -110,7 +111,7 @@ How to read them:
 - `subject_username` comes from the path: `home/alice`. A history outside a `home/<user>` or `root` folder gives `unknown`.
 - `pid` is 0 and `parentprocessname` is the shell. A history has no process identifiers.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea finds the files by name anywhere in the evidence.
 
@@ -129,7 +130,7 @@ Rows without a stamp take the last write time of the file. That time is only as 
 caarea -d <folder> -o timeline.csv
 ```
 
-The rest of the sources and options are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+The rest of the sources and options are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -141,3 +142,5 @@ The rest of the sources and options are in [caarea: what ran on that machine](/e
 | **Does not record** | Exit code, working directory, non-interactive commands |
 | **Avoided with** | `unset HISTFILE`, `HISTFILE=/dev/null`, `HISTSIZE=0`, `set +o history`, a leading space with `ignorespace` |
 | **caarea `artifact`** | `linux:shell:*`, `linux:repl:*`, `linux:pager:*`, `linux:editor:*` |
+
+**References** · [bash(1)](https://man7.org/linux/man-pages/man1/bash.1.html)

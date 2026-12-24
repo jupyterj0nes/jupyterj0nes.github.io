@@ -8,11 +8,12 @@ order: 100
 lang: en
 ref: windows-timeline-activitiescache
 tags: [windows, timeline, execution, artifacts]
-description: "Reference page for the Windows Timeline database ActivitiesCache.db: where it is, the columns that matter, the activity types, what the times mean and what a row proves."
+description: "Reading activities, foreground time and clipboard records from ActivitiesCache.db."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Windows Timeline is the activity history of a user account. Windows records which application the user opened, with which document or address, and how long the application was in the foreground. It keeps this in a SQLite database. The question it answers is: **which applications did this account use interactively, with which content, and for how long?**
+A browser can stay open for hours while spending seconds in the foreground. In ActivitiesCache.db I need the activity type and device before interpreting a duration.
 
 ## Where it lives
 
@@ -50,7 +51,7 @@ Activity types used here:
 
 The path in `AppId` often starts with a known-folder GUID instead of a drive letter. `{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\notepad.exe` is `notepad.exe` in `System32`.
 
-## What you can state and what you cannot
+## Foreground time and process lifetime
 
 You can state:
 
@@ -89,7 +90,7 @@ How to read them:
 - `account L.alice` is the name of the folder that holds the database. `L.` means a local account.
 - `subject_username` comes from the profile path. The times have no fraction: the database stores whole seconds.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) recognises the file by its name, `ActivitiesCache.db`. It copies the database and its `-wal` file to a temporary folder and opens the copy, so the evidence is not modified. It reads `Activity` and `ActivityOperation` and writes:
 
@@ -119,3 +120,5 @@ caarea -d <folder> -o timeline.csv
 | Proves | Interactive use of an application by the account |
 | Does not see | Services, tasks, programs with no window |
 | caarea `artifact` | `timeline:activity`, `timeline:focus`, `timeline:clipboard` |
+
+**References** · [WxTCmd](https://github.com/EricZimmerman/WxTCmd)

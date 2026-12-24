@@ -13,7 +13,7 @@ tools:
   - name: caarea
     img: caarea.webp
     q: "¿Qué se ejecutó?"
-    text: "Cada ejecución de programa, de más de 60 fuentes, con el árbol de procesos."
+    text: "Evidencias de ejecución, timeline y árboles de procesos en Windows y Linux."
   - name: faramir
     img: faramir.svg
     q: "¿Qué persiste?"
@@ -62,7 +62,7 @@ groups:
   - title: "caarea: qué se ejecutó"
     section: caarea
     anchor: caarea
-    text: "Cada ejecución de programa en Windows y Linux, de más de 60 fuentes, con la genealogía de procesos reconstruida."
+    text: "De una imagen de disco al árbol de procesos. [Demostración](/es/tools/caarea-execution/) · [Fichas de ejecución](/es/artifacts/#execution)"
     links:
       - title: "El código y la documentación, en GitHub"
         url: "https://github.com/jupyterj0nes/caarea"

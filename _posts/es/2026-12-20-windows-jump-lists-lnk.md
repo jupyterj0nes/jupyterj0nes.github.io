@@ -8,11 +8,12 @@ order: 70
 lang: es
 ref: windows-jump-lists-lnk
 tags: [windows, jumplists, ejecucion, artefactos]
-description: "Página de referencia de las Jump Lists (destinos automáticos y personalizados) y los accesos directos LNK: dónde están, qué guarda cada uno, qué significa cada timestamp y qué prueba una fila."
+description: "Cómo seguir un documento desde la aplicación que lo abrió hasta la ruta que conserva un LNK."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Un fichero LNK es un acceso directo: un fichero pequeño que apunta a un destino (un fichero, una carpeta, un programa) y guarda datos sobre él. Una Jump List es la lista de elementos recientes y anclados que Windows muestra para una aplicación en la barra de tareas; por dentro es un conjunto de estructuras LNK. La pregunta que responden es: **¿con qué aplicación abrió este usuario qué fichero o carpeta, y cuándo?**
+El documento desapareció, pero su ruta sigue dentro de un acceso directo. Antes de fechar la apertura miro si el LNK era independiente o estaba dentro de una Jump List y quién mantenía la lista.
 
 ## Dónde está
 
@@ -58,7 +59,7 @@ Qué significa cada timestamp:
 - Fecha de modificación de un `.lnk` de `Recent`: cuándo se reescribió el acceso directo por última vez, es decir, la última vez que se abrió el destino desde el entorno gráfico.
 - Fechas dentro del LNK: son del fichero de destino, no de la apertura.
 
-## Qué puedes afirmar y qué no
+## El destino y el acceso directo tienen relojes distintos
 
 Puedes afirmar:
 
@@ -94,7 +95,7 @@ Cómo leerlas:
 - Segunda fila. El acceso directo de `Recent` del mismo fichero. Su fecha coincide con la primera fila: describen la misma apertura.
 - Tercera fila. Un acceso directo en el escritorio de alice llamado `Invoice.pdf.lnk`. Su destino no es un PDF: es `cmd.exe` con argumentos que lanzan un script de PowerShell oculto. `machine: desktop-7k2q` no es WS01: se construyó en otra máquina. La hora de la fila es la del fichero `.lnk`. Esta fila no prueba que alice lo pulsara; busca `cmd.exe` y `powershell.exe` justo después de las 09:31:47 en los demás artefactos.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) lee todos los ficheros `*.automaticDestinations-ms`, `*.customDestinations-ms` y `*.lnk` que encuentra en la carpeta. Escribe:
 
@@ -122,3 +123,5 @@ caarea -d <carpeta> -o timeline.csv
 | Prueba | El usuario abrió el destino con esa aplicación |
 | Usuario | Dueño del perfil |
 | `artifact` en caarea | `jumplist:automatic`, `jumplist:custom`, `lnk` |
+
+**Referencias** · [JLECmd](https://github.com/EricZimmerman/JLECmd)

@@ -8,11 +8,12 @@ order: 300
 lang: es
 ref: linux-auditd-execve
 tags: [linux, auditd, ejecucion, artefactos]
-description: "Cómo registra el log de auditoría de Linux las ejecuciones de programas: los registros SYSCALL, EXECVE, CWD y PROCTITLE de un evento, auid frente a uid, argumentos en hexadecimal, la regla que tiene que existir y cómo lo lee caarea."
+description: "Cómo enlazar SYSCALL, EXECVE, CWD y PROCTITLE para recuperar los argumentos y el resultado de la llamada."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-El subsistema de auditoría de Linux escribe un registro cuando un proceso hace una llamada al sistema que una regla pide anotar. Con una regla sobre `execve`, cada arranque de programa queda anotado con su lista completa de argumentos. Responde a una pregunta: **qué programa se ejecutó, con qué argumentos, lanzado por qué usuario de login y en qué milisegundo**. Ninguna otra fuente estándar de Linux da las cuatro cosas.
+Para reconstruir una llamada a execve agrupo los registros de auditd por su identificador de evento. Ordenar solo por segundo puede mezclar los argumentos de dos procesos simultáneos.
 
 ## Dónde está
 
@@ -58,7 +59,7 @@ Dos variantes del formato:
 
 `sudo` escribe un registro más, `USER_CMD`, con el directorio de trabajo y el comando que se le pidió ejecutar. Existe aunque no haya ninguna regla sobre `execve`.
 
-## Qué se puede afirmar y qué no
+## Cómo comprobar el resultado de execve
 
 Se puede afirmar:
 
@@ -103,7 +104,7 @@ Cómo leerlas:
 - `processname` es `exe`, la ruta real del binario. `parentprocessname` es el PID del padre. Si la fila de ese PID está en la línea de tiempo, caarea le añade el nombre.
 - La fila `user_cmd` es lo que se le pidió ejecutar a `sudo`, con el comando decodificado desde hexadecimal.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 caarea lee `audit.log` y sus copias rotadas (`audit.log.1`, también comprimidas con gzip, xz o bzip2), con o sin el prefijo `node=`. Agrupa `SYSCALL`, `EXECVE`, `CWD` y `PROCTITLE` por identificador de evento y escribe una fila por cada llamada `execve` o `execveat`. La línea de comandos son los argumentos de `EXECVE`; si el evento no los tiene, el `PROCTITLE` decodificado; si no tiene ninguno de los dos, `exe`. Una llamada fallida termina en `(FAILED)`.
 
@@ -124,7 +125,7 @@ Cuando `auditd` no está en marcha y el journal de systemd recibió los registro
 caarea -d <carpeta> -o timeline.csv
 ```
 
-El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+El resto de fuentes y opciones está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -138,3 +139,5 @@ El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquin
 | **`auid`** | Usuario de login, no cambia con `sudo` ni `su`; `4294967295` = sin sesión de login |
 | **Retención** | `max_log_file` × `num_logs` en `auditd.conf` |
 | **`artifact` en caarea** | `linux:audit:execve`, `linux:audit:user_cmd` y los demás de la tabla anterior |
+
+**Referencias** · [ausearch(8)](https://man7.org/linux/man-pages/man8/ausearch.8.html) · [execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html)

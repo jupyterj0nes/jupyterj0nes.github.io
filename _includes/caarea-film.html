@@ -1,0 +1,16 @@
+{% assign es = false %}{% if page.lang == "es" %}{% assign es = true %}{% endif %}
+<figure class="ca-film">
+  <video id="ca-film" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/images/caarea/tree.jpg" aria-label="{% if es %}Demostración de CAAREA{% else %}CAAREA walkthrough{% endif %}">
+    <source src="/assets/video/caarea/case.mp4" type="video/mp4">
+    <track kind="subtitles" src="/assets/video/caarea/es.vtt" srclang="es" label="Español"{% if es %} default{% endif %}>
+    <track kind="subtitles" src="/assets/video/caarea/en.vtt" srclang="en" label="English">
+  </video>
+  <figcaption>{% if es %}Avance de desarrollo · 1 min 58 s · Sin audio{% else %}Development preview · 1 min 58 s · Silent{% endif %} · <a href="/assets/video/caarea/case.mp4" download="caarea.mp4">MP4</a></figcaption>
+  <div class="ca-chapters">
+    <a href="/assets/video/caarea/case.mp4#t=9.5" data-at="9.5">00:09 Carving</a>
+    <a href="/assets/video/caarea/case.mp4#t=21.3" data-at="21.3">00:21 Timeline</a>
+    <a href="/assets/video/caarea/case.mp4#t=42.5" data-at="42.5">00:42 Hunting</a>
+    <a href="/assets/video/caarea/case.mp4#t=80" data-at="80">01:20 {% if es %}Estadística{% else %}Statistics{% endif %}</a>
+    <a href="/assets/video/caarea/case.mp4#t=98.1" data-at="98.1">01:38 {% if es %}Árbol{% else %}Tree{% endif %}</a>
+  </div>
+</figure>

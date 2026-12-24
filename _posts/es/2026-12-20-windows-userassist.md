@@ -8,11 +8,12 @@ order: 40
 lang: es
 ref: windows-userassist
 tags: [windows, userassist, ejecucion, artefactos]
-description: "Página de referencia de UserAssist: la clave de registro, los nombres en ROT13, el contador de ejecuciones, el tiempo de foco y la última ejecución, y qué permite afirmar una fila."
+description: "Cómo traducir una ruta ROT13 y leer los contadores de ejecución y foco en el perfil del usuario."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-UserAssist es una clave de registro donde Explorer cuenta los programas y accesos directos que un usuario abre desde el entorno gráfico. La pregunta que responde es: **¿qué programas abrió este usuario a mano desde el escritorio, cuántas veces y cuándo fue la última?**
+Una entrada de UserAssist empieza a tener sentido cuando la sitúas en su NTUSER.DAT. El mismo acceso directo puede aparecer en varios perfiles del equipo con contadores y horas diferentes.
 
 ## Dónde está
 
@@ -50,7 +51,7 @@ En Windows XP el registro ocupa 16 bytes: el contador en el offset 4 (empieza en
 
 Hay un registro por programa. Solo se conserva la hora de la **última** ejecución; las anteriores se sobrescriben.
 
-## Qué puedes afirmar y qué no
+## Qué usuario abrió el programa
 
 Puedes afirmar:
 
@@ -87,7 +88,7 @@ Cómo leerlas:
 - Tercera fila. El mismo momento visto desde el acceso directo: alice pulsó el acceso directo de Command Prompt anclado en la barra de tareas. El ejecutable y el acceso directo se cuentan en valores distintos, así que el mismo clic produce dos filas.
 - `parentprocessname` es siempre `explorer.exe`: es el componente que registró el arranque.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) abre cada `NTUSER.DAT`, aplica sus transaction logs, recorre todas las claves `{GUID}\Count`, decodifica los nombres en ROT13 y lee los registros de 72 y de 16 bytes. Escribe una fila por cada valor que tiene hora de última ejecución, con `artifact` = `registry:userassist`. Los valores sin esa hora no se escriben.
 
@@ -111,3 +112,5 @@ caarea -d <carpeta> -o timeline.csv
 | Prueba ejecución | Sí, iniciada por ese usuario a través de Explorer |
 | No ve | Línea de comandos, servicios, tareas, ejecución remota |
 | `artifact` en caarea | `registry:userassist` |
+
+**Referencias** · [RegistryPlugins](https://github.com/EricZimmerman/RegistryPlugins)

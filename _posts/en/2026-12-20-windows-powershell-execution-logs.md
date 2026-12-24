@@ -8,11 +8,12 @@ order: 130
 lang: en
 ref: windows-powershell-execution-logs
 tags: [windows, powershell, execution, artifacts]
-description: "Reference page for the PowerShell event logs (400, 403, 600, 800, 4100, 4103, 4104, 53504) and the PSReadLine console history: what each one holds, what has to be enabled and how caarea writes them."
+description: "Correlating engine logs, script blocks, console history and transcripts."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-A process-creation event shows that `powershell.exe` started. It does not show the code that ran inside it. PowerShell has its own logs for that, plus a text file with what was typed in the console. The question they answer: **which PowerShell code ran on this host, and from which host process**.
+A one-line command can end up split across several 4104 events. The same text can survive in PSReadLine without an individual timestamp. I first identify which component wrote each record.
 
 ## Where it lives
 
@@ -47,7 +48,7 @@ Four mechanisms to know:
 
 `ConsoleHost_history.txt` holds the commands typed in an interactive console, one per line, oldest first. It has **no timestamps**. By default it keeps the last 4096 commands. Each user has their own file.
 
-## What you can state and what you cannot
+## What the user typed and what the engine processed
 
 You can state:
 
@@ -88,7 +89,7 @@ A history file with three lines, with invented values (host `WS01`, user `alice`
 
 The three timestamps are the file time, not the time of each command. caarea subtracts one microsecond per earlier line so that the rows keep their order when sorted. `source_file` ends with `:line 1 of 3 (file time)` to say so.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 `artifact` values: `evtx:400`, `evtx:403`, `evtx:600`, `evtx:800`, `evtx:powershell:4100`, `evtx:powershell:4103`, `evtx:powershell:4104`, `evtx:powershell:53504` and `powershell:history`. PowerShell 7 events get the same values.
 
@@ -102,7 +103,7 @@ The three timestamps are the file time, not the time of each command. caarea sub
 caarea -d <folder> -o timeline.csv --hunt
 ```
 
-`--hunt` reads these command lines with the same rules as process command lines (encoded commands, downloads, credential dumping). More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+`--hunt` reads these command lines with the same rules as process command lines (encoded commands, downloads, credential dumping). More in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -115,3 +116,9 @@ caarea -d <folder> -o timeline.csv --hunt
 | History file | `ConsoleHost_history.txt`, per user, no timestamps, interactive only |
 | Cleared | Event 104 in System (channels); the history is a file that can be deleted |
 | caarea `artifact` | `evtx:400`, `evtx:403`, `evtx:600`, `evtx:800`, `evtx:powershell:<id>`, `powershell:history` |
+
+## When a transcript survives
+
+Look for `PowerShell_transcript.*.txt`. The header records the user, run-as identity, host application and PID. Check whether collection preserved the original mtime. The [transcript reader](/en/artifacts/caarea/windows-transcript/) uses it to estimate the UTC offset.
+
+**References** · [PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows) · [Start-Transcript](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.host/start-transcript) · [PSReadLine](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline)

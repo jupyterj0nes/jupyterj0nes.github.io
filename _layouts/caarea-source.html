@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign es = false %}{% if page.lang == 'es' %}{% assign es = true %}{% endif %}
+{% assign guide = site.posts | where: "ref", page.guide_ref | where: "lang", page.lang | first %}
+<article class="post-full ca-sheet">
+  <div class="container container-narrow">
+    <nav class="crumbs" aria-label="CAAREA">
+      <a href="/{{ page.lang }}/tools/caarea-execution/">CAAREA</a> ›
+      <a href="/{{ page.lang }}/artifacts/#execution">{% if es %}Ejecución{% else %}Execution{% endif %}</a> › {{ page.system }}
+    </nav>
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    <div class="post-content">
+      <dl class="ca-info">
+        <dt>{% if es %}Dónde buscar{% else %}Where to look{% endif %}</dt><dd><code>{{ page.source_path | escape | replace: '\', '\<wbr>' | replace: '/', '/<wbr>' }}</code></dd>
+        <dt>CSV · artifact</dt><dd>{% for field in page.artifacts %}<code>{{ field | escape }}</code> {% endfor %}</dd>
+      </dl>
+      {{ content }}
+      {% if page.samples.size > 0 %}
+      <div class="ca-observed">
+        <strong>{% if es %}Recuento en la demo{% else %}Count in the recording{% endif %} · 14 732 {% if es %}filas{% else %}rows{% endif %}</strong>
+        {% for key in page.samples %}<div><code>{{ key }}</code><b>{{ site.data.caarea_counts[key] }}</b></div>{% endfor %}
+        <small>{% if es %}Recuento por etiqueta del CSV completo, antes del filtro de equipo. Una acción puede generar varias filas.{% else %}Rows per label across the full CSV before host filtering. One action may produce several records.{% endif %}</small>
+      </div>
+      {% endif %}
+      <h2>{% if es %}Comprobar el origen{% else %}Trace the row{% endif %}</h2>
+      <p>{% if es %}En el <a href="/es/tools/caarea-timeline/">Timeline</a>, filtra por equipo y busca la etiqueta de <code>artifact</code>. Comprueba <code>source_file</code> y <code>state</code> antes de interpretar la hora.{% else %}In the <a href="/en/tools/caarea-timeline/">Timeline</a>, narrow the results to one host and find the <code>artifact</code> label. Check <code>source_file</code> and <code>state</code> before interpreting the time.{% endif %}
+      {% if page.artifacts.first contains '*' %}{% if es %}El asterisco representa varios sufijos. Usa la parte anterior al asterisco para buscar.{% else %}An asterisk stands for multiple suffixes. Search for the part before it.{% endif %}{% endif %}</p>
+      <p><a href="{{ page.parser }}">{% if es %}Código del lector{% else %}Reader source{% endif %} ↗</a> · <a href="{{ page.external }}">{{ page.reference | escape }} ↗</a></p>
+      <nav class="ca-route"><strong>{% if es %}Guía de referencia{% else %}Field guide{% endif %}</strong><a href="{{ guide.url }}">{{ guide.title | escape }}</a><a href="/{{ page.lang }}/artifacts/#execution">{% if es %}Buscar otro artefacto{% else %}Find another artifact{% endif %}</a></nav>
+    </div>
+  </div>
+</article>

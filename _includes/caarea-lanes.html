@@ -1,0 +1,11 @@
+<div class="ca-lanes" id="sources">
+  <strong>DFIR-014 · 14 732 {% if page.lang == "es" %}filas{% else %}rows{% endif %}</strong>
+  <p>{% if page.lang == "es" %}Despliega un grupo para consultar sus fuentes. Cada etiqueta abre su ficha.{% else %}Expand a group to inspect the sources. Select a label to open its field note.{% endif %}</p>
+  {% for lane in site.data.caarea_lanes %}
+  <details>
+    <summary><b>{{ lane.total }}</b>{{ lane[page.lang] }}<span class="ca-bar" style="--pct:{{ lane.total | times: 100.0 | divided_by: 14732 | round: 2 }}%"></span></summary>
+    {% for row in lane.rows %}<a href="/{{ page.lang }}/artifacts/caarea/{{ row.ref }}/"><span>{{ row.label }}</span><b>{{ row.count }}</b></a>{% endfor %}
+  </details>
+  {% endfor %}
+  <small>{% if page.lang == "es" %}La gráfica agrupa por etiqueta base. La procedencia de cada fila se consulta en state. Un inicio, un cierre y una actividad del mismo proceso pueden aportar varias filas.{% else %}The chart groups base labels. Check state for each row’s provenance. Starts, exits and activity from one process can contribute several rows.{% endif %}</small>
+</div>

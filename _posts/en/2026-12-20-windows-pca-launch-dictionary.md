@@ -8,11 +8,12 @@ order: 90
 lang: en
 ref: windows-pca-launch-dictionary
 tags: [windows, pca, execution, artifacts]
-description: "Reference page for the Program Compatibility Assistant text files of Windows 11 22H2 and later: where they are, the format of each line, what the time means and what a row proves."
+description: "Paths and timestamps retained by PcaAppLaunchDic.txt and PcaGeneralDb on Windows 11."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-The Program Compatibility Assistant (PCA) is the Windows service (`PcaSvc`) that watches programs for compatibility problems. From Windows 11 22H2 it writes what it sees in plain text files. The question they answer is: **which executable was launched, from which full path, and when was the last time?** They need no parser: you can read them with a text editor.
+On Windows 11 I check the PCA filename before sorting timestamps. A launch dictionary entry and an exit record may describe the same process.
 
 ## Where it lives
 
@@ -60,7 +61,7 @@ It is a dictionary: the path is the key. A new launch of the same path replaces 
 | Program id | Identifier of the program, the same kind of identifier Amcache uses |
 | Message | Text of the event, for example `Abnormal process exit with code 0x1` |
 
-## What you can state and what you cannot
+## Does this PCA timestamp mark a start or an exit?
 
 You can state:
 
@@ -97,7 +98,7 @@ How to read them:
 - Third row. From `PcaGeneralDb0.txt`. At 09:13:05 PCA recorded that `helper.exe` ended with exit code `0x1`. The process ran and ended in an abnormal way. The path starts with `%programfiles%` and is in lower case, as the file writes it. The text holds, in order: the label caarea gives to the record type, product name, company, version, program id and the message. The message appears a second time after `exit`.
 - `parentprocessname` is `PcaSvc` in all rows. It is the service that recorded the event, not the real parent of the process.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) recognises the files by name: `PcaAppLaunchDic.txt` and any `PcaGeneralDb*.txt`. It splits each line on the vertical bar, converts the time to the timeline format and writes one row per line. Lines without a valid time are skipped.
 
@@ -125,3 +126,5 @@ caarea -d <folder> -o timeline.csv
 | User | Not recorded |
 | History | Only the last launch per path |
 | caarea `artifact` | `pca:launch`, `pca:general` |
+
+**References** · [ForensicArtifacts](https://github.com/ForensicArtifacts/artifacts)

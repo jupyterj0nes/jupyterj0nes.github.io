@@ -8,21 +8,22 @@ order: 120
 lang: en
 ref: windows-sysmon-execution
 tags: [windows, sysmon, execution, artifacts]
-description: "Reference page for the Sysmon events that prove execution (1, 5, 6, 7, 11) and the ones that show what a running process did, with the fields that matter and how caarea writes them."
+description: "Follow a ProcessGuid from process creation to file and network activity."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Sysmon is a Sysinternals service and driver that writes process activity to its own event log. Event 1 records a process creation with the command line, the hashes of the file and the parent's command line. Other events record what a running process did next. The question it answers: **what ran, which exact file it was, who started it and what it touched afterwards**.
+The CAAREA exercise contains 617 Sysmon process starts. Of those, 31 precede the cutoff and 586 fall inside the case. Reconstructing the tree requires both groups.
 
 ## Where it lives
 
 - Channel `Microsoft-Windows-Sysmon/Operational`, file `C:\Windows\System32\winevt\Logs\Microsoft-Windows-Sysmon%4Operational.evtx`.
-- Sysmon is **not part of Windows**. Someone has to install it (`sysmon64.exe -accepteula -i config.xml`). A host without Sysmon has no such log.
+- Windows 11 offers [built-in Sysmon as an optional feature](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/overview). The standalone Sysinternals version is also available. Check which variant was enabled and when.
 - The configuration file decides which events are written and which are filtered out. Two examples: network connections (event 3) and image loads (event 7) are not logged unless the configuration turns them on. The hash algorithms of event 1 are also set there.
 
 ## What it records
 
-Events that prove that code ran:
+### Process starts, image loads and file creation
 
 | Event | Meaning | Fields that matter |
 |-------|---------|--------------------|
@@ -55,7 +56,11 @@ Three fields of event 1 are not in Security 4688:
 - **`Hashes`** identifies the file whatever its name. `OriginalFileName` comes from the version resource of the file: `Image` = `C:\Users\Public\svc.exe` with `OriginalFileName` = `PsExec.c` is a renamed PsExec.
 - **`ParentCommandLine`** gives the arguments of the parent without having to look for the parent's own event.
 
-## What you can state and what you cannot
+## File creation and process creation
+
+Event 11 identifies the process that wrote a file. To establish that the target ran, I look for its own Event 1.
+
+![A selected process start in the CAAREA demo.](/assets/images/caarea/event.jpg)
 
 You can state:
 
@@ -86,7 +91,7 @@ Real rows from the public EVTX-to-MITRE-Attack and DeepBlueCLI collections, as c
 - Row 4: the process column is always the process that acted. The process it opened is in `commandline`, with the access mask.
 - Row 5: the same rule. The connection is in `commandline` and the process that made it is in `processname`.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea reads every `.evtx` in the evidence and keeps the events whose provider is Sysmon. The `artifact` value is `evtx:sysmon:<id>`: `evtx:sysmon:1`, `evtx:sysmon:5`, `evtx:sysmon:6`, `evtx:sysmon:7`, `evtx:sysmon:11`, and `evtx:sysmon:2`, `:3`, `:8`, `:10`, `:15`, `:17`, `:19` to `:23`, `:25` to `:29`.
 
@@ -99,7 +104,7 @@ caarea reads every `.evtx` in the evidence and keeps the events whose provider i
 caarea -d <folder> -o timeline.csv --hunt
 ```
 
-More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+More in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -113,3 +118,5 @@ More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
 | File identity | `Hashes`, `OriginalFileName` |
 | On by default | No. Not part of Windows |
 | caarea `artifact` | `evtx:sysmon:<id>` |
+
+**References** · [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)

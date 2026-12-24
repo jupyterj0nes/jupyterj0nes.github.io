@@ -8,11 +8,12 @@ order: 310
 lang: es
 ref: linux-shell-histories
 tags: [linux, history, ejecucion, artefactos]
-description: "Los ficheros de historial de bash, zsh, fish, tcsh, intérpretes y vim: dónde están, cuáles llevan hora por comando, qué hora tiene la fila cuando no la llevan y cómo los evitan los atacantes."
+description: "Qué guardan Bash, Zsh, Fish y los historiales de intérpretes, editores y clientes de bases de datos."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Una shell interactiva guarda los comandos que teclea un usuario en un fichero de su home. Ese fichero responde a una pregunta: **qué comandos tecleó esta cuenta en un terminal**. Es la única fuente habitual de Linux que conserva el texto exacto del comando, con sus tuberías y redirecciones, sin configurar ninguna auditoría. Su punto débil es la hora: muchos historiales no tienen hora por comando.
+Dos terminales del mismo usuario pueden guardar sus órdenes en orden inverso al cerrarse. Antes de leer un historial de abajo arriba compruebo la shell, la configuración y las marcas de tiempo disponibles.
 
 ## Dónde está
 
@@ -45,7 +46,7 @@ Los historiales de intérpretes contienen sentencias de ese programa, no comando
 
 **Cuando no hay hora por comando**, la única hora disponible es la última escritura del fichero. En bash suele ser el momento en que terminó la última sesión que guardó historial. Todos los comandos del fichero son entonces anteriores o iguales a esa hora, y no se puede precisar más.
 
-## Qué se puede afirmar y qué no
+## Qué hora tiene una orden del historial
 
 Se puede afirmar:
 
@@ -110,7 +111,7 @@ Cómo leerlas:
 - `subject_username` sale de la ruta: `home/alice`. Un historial fuera de una carpeta `home/<usuario>` o `root` da `unknown`.
 - `pid` vale 0 y `parentprocessname` es la shell. Un historial no tiene identificadores de proceso.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 caarea localiza los ficheros por su nombre en cualquier parte de la evidencia.
 
@@ -129,7 +130,7 @@ Las filas sin marca de tiempo toman la última escritura del fichero. Esa hora v
 caarea -d <carpeta> -o timeline.csv
 ```
 
-El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+El resto de fuentes y opciones está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -141,3 +142,5 @@ El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquin
 | **No registra** | Código de salida, directorio de trabajo, comandos no interactivos |
 | **Se evita con** | `unset HISTFILE`, `HISTFILE=/dev/null`, `HISTSIZE=0`, `set +o history`, un espacio inicial con `ignorespace` |
 | **`artifact` en caarea** | `linux:shell:*`, `linux:repl:*`, `linux:pager:*`, `linux:editor:*` |
+
+**Referencias** · [bash(1)](https://man7.org/linux/man-pages/man1/bash.1.html)

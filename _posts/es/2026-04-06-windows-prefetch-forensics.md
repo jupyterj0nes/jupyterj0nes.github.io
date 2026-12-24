@@ -8,15 +8,25 @@ order: 10
 lang: es
 ref: windows-prefetch
 tags: [windows, prefetch, ejecucion, artefactos]
-description: "Análisis en profundidad de los archivos Prefetch de Windows — qué almacenan, dónde encontrarlos y qué nos dicen durante una investigación."
+description: "Cómo interpretar las últimas horas de un PF, el contador, el volumen y los ficheros que aparecen en la carga."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Los archivos Prefetch son uno de los artefactos más valiosos en forense de Windows. Proporcionan evidencia de **ejecución de programas**, incluyendo marcas de tiempo, conteos de ejecución y archivos referenciados.
+La prueba del lector de CAAREA tiene un PF con siete ejecuciones y solo dos horas disponibles. Es una buena forma de ver qué se pierde al contar filas en el CSV.
 
-## ¿Qué es Prefetch?
+## Dos horas para siete ejecuciones
 
-Prefetch es una característica de optimización del rendimiento que monitoriza los patrones de carga de las aplicaciones. Cada vez que se ejecuta un programa, Windows crea (o actualiza) un archivo `.pf` en `C:\Windows\Prefetch\`.
+Con Prefetch activo busco los `.pf` en `C:\Windows\Prefetch`. Proceso la carpeta con `caarea -d Prefetch -o pf.csv`. El lector genera una fila por hora conservada. En su [prueba de regresión](https://github.com/jupyterj0nes/caarea/blob/3fc5724d4922bde3fb68ce866e144653b2c2a3fd/src/parsers/windows/prefetch.rs#L240-L260), el primer registro del fichero de prueba contiene estos datos.
+
+~~~text
+timestamp      2024-03-18T12:52:11.000000Z
+artifact       prefetch
+processname    \VOLUME{guid}\TEMP\CAAREA-TEST.EXE
+commandline    Prefetch run 2 of 2 recorded (run count 7)…
+~~~
+
+El texto en `commandline` lo construye el lector. Los argumentos originales, la cuenta y el padre hay que buscarlos en [Sysmon](/es/artifacts/windows-sysmon-execution/) o 4688.
 
 ## Formato del archivo
 
@@ -62,15 +72,12 @@ PECmd.exe -d "C:\Windows\Prefetch" --csv "C:\output" --csvf prefetch_results.csv
 
 - **¿Se ejecutó una herramienta específica?** Busca su archivo `.pf`.
 - **¿Cuándo se ejecutó por última vez?** Revisa los últimos 8 timestamps de ejecución.
-- **¿Qué archivos accedió?** La lista de archivos referenciados puede revelar movimiento lateral, staging de datos o rutas de exfiltración.
+- **¿A qué ficheros accedió?** La lista de archivos referenciados puede revelar movimiento lateral, staging de datos o rutas de exfiltración.
 - **¿Se ejecutó desde un USB?** Los números de serie del volumen en los datos Prefetch pueden indicar medios extraíbles.
 
-## Limitaciones
+## Cobertura
 
-- En Windows 10/11 Prefetch sigue **habilitado también en SSDs**. En algunas versiones anteriores de Windows venía deshabilitado por defecto cuando el disco era un SSD.
-- Máximo de **1024 archivos Prefetch** desde Windows 8 (128 en Windows 7 y anteriores). Al llegar al límite, los más antiguos se eliminan.
-- Solo disponible en ediciones **Windows cliente** (no en Server por defecto).
-- Los timestamps pueden manipularse via timestomping, pero los metadatos de Prefetch son más difíciles de falsificar.
+Comprueba la configuración de Prefetch en el equipo. Puede estar desactivado, especialmente en servidores. La rotación también puede eliminar ficheros antiguos. Si falta un PF, compara con el diario USN y los registros de creación de proceso.
 
 ## Referencia rápida
 
@@ -79,4 +86,4 @@ PECmd.exe -d "C:\Windows\Prefetch" --csv "C:\output" --csvf prefetch_results.csv
 - **Clave de registro para verificar estado:** `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters`
   - `EnablePrefetcher = 3` → Habilitado para aplicaciones y arranque
 
-> Los archivos Prefetch son tu primera parada para responder la pregunta forense fundamental: *"¿Se ejecutó este programa en este sistema?"*
+**Referencias** · [libyal · libscca](https://github.com/libyal/libscca)

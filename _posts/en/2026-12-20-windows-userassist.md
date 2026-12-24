@@ -8,11 +8,12 @@ order: 40
 lang: en
 ref: windows-userassist
 tags: [windows, userassist, execution, artifacts]
-description: "Reference page for UserAssist: the registry key, the ROT13 names, the run count, the focus time and the last run time, and what a row lets you state."
+description: "Decoding ROT13 paths and reading run and focus counters in a user profile."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-UserAssist is a registry key where Explorer counts the programs and shortcuts that a user starts from the graphical shell. The question it answers is: **which programs did this user start by hand from the desktop, how many times, and when was the last time?**
+A UserAssist entry needs the context of its NTUSER.DAT. Several profiles on one machine can contain the same shortcut with different counts and times.
 
 ## Where it lives
 
@@ -50,7 +51,7 @@ On Windows XP the record has 16 bytes: the run count at offset 4 (it starts at 5
 
 There is one record per program. Only the **last** run time is kept; the earlier ones are overwritten.
 
-## What you can state and what you cannot
+## Which profile launched the program
 
 You can state:
 
@@ -87,7 +88,7 @@ How to read them:
 - Third row. The same moment, seen from the shortcut: alice clicked the Command Prompt shortcut pinned to the taskbar. The executable and the shortcut are counted in separate values, so the same click produces two rows.
 - `parentprocessname` is always `explorer.exe`: that is the component that recorded the start.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) opens every `NTUSER.DAT`, replays its transaction logs, walks all the `{GUID}\Count` keys, decodes the ROT13 names and reads the 72-byte and the 16-byte records. It writes one row per value that has a last run time, with `artifact` = `registry:userassist`. Values without a last run time are not written.
 
@@ -111,3 +112,5 @@ caarea -d <folder> -o timeline.csv
 | Proves execution | Yes, started by that user through Explorer |
 | Does not see | Command line, services, tasks, remote execution |
 | caarea `artifact` | `registry:userassist` |
+
+**References** · [RegistryPlugins](https://github.com/EricZimmerman/RegistryPlugins)

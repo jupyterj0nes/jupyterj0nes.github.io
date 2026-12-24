@@ -43,7 +43,7 @@ layout: default
 </script>
 {%- endif -%}
 
-<article class="post-full">
+<article class="post-full{% if page.caarea_view %} ca-guide{% endif %}">
   <div class="container container-narrow">
     {%- assign sec = page.section | default: "" -%}
     {%- assign hero_img = page.hero -%}
@@ -58,7 +58,9 @@ layout: default
       {%- elsif sec == "family" -%}{%- assign hero_img = "family.svg" -%}
       {%- endif -%}
     {%- endunless -%}
-    {%- if hero_img %}
+    {%- if page.caarea_view %}
+    <a href="/{{ lang }}/tools/caarea-execution/" class="ca-brand"><img src="/assets/images/tools/caarea.webp" alt="CAAREA"></a>
+    {%- elsif hero_img %}
     <figure class="post-hero post-hero-{{ hero_img | split: "." | first }}">
       <img src="{{ '/assets/images/tools/' | append: hero_img | relative_url }}" alt="{{ hero_img | split: "." | first }}">
     </figure>
@@ -82,6 +84,7 @@ layout: default
           {{ t.post.published }}: {{ page.date | date: "%Y-%m-%d %H:%M" }}
         </time>
         <span class="post-category">{{ page.category }}</span>
+        {% if page.last_modified_at and page.last_modified_at != page.date %}<span>{% if lang == 'es' %}Revisado{% else %}Updated{% endif %} {{ page.last_modified_at | date: "%Y-%m-%d" }}</span>{% endif %}
         {% assign words = content | number_of_words %}
         {% assign read_time = words | divided_by: 200 | plus: 1 %}
         <span class="read-time">{{ read_time }} {{ t.post.read_time }}</span>
@@ -103,6 +106,7 @@ layout: default
 
     <div class="post-content">
       {{ content }}
+      {% if sec == 'execution' %}{% include caarea-related.html %}{% endif %}
     </div>
 
     {% include guide-end.html %}

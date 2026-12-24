@@ -8,11 +8,12 @@ order: 50
 lang: en
 ref: windows-bam-dam
 tags: [windows, bam, execution, artifacts]
-description: "Reference page for BAM and DAM: the registry keys by Windows 10 build, the content of each value, the meaning of the timestamp and how to turn the SID into a user."
+description: "Connect a device path, SID and last recorded time in the SYSTEM hive."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-BAM (Background Activity Moderator) and DAM (Desktop Activity Moderator) are two Windows services that control the activity of applications. To do it they keep, per user, the list of programs that ran and the time of the last run. The question they answer is: **which executable did this user run, from which full path, and when was the last time?**
+I pull the SID out of BAM and DAM first. Starting with an executable name can merge two profiles and assign the last launch to the wrong user.
 
 ## Where it lives
 
@@ -45,7 +46,7 @@ The path uses the volume device (`\Device\HarddiskVolumeN`) instead of a drive l
 
 There is one value per program and user. A new run overwrites the time. BAM has no run count and no history of earlier runs.
 
-## What you can state and what you cannot
+## How much history survives in BAM
 
 You can state:
 
@@ -83,7 +84,7 @@ How to read them:
 
 If the same path appears in UserAssist at 09:12:51, both artifacts describe the same start: UserAssist says it was started from Explorer, BAM gives the full device path.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) opens the SYSTEM hive, replays its transaction logs, finds the current control set and reads the four possible locations (`bam` and `dam`, with and without `State`). It writes one row per value whose data starts with a valid FILETIME. The `artifact` value is `registry:bam` or `registry:dam`.
 
@@ -109,3 +110,5 @@ caarea -d <folder> -o timeline.csv
 | Proves execution | Yes |
 | User | SID in the key name |
 | caarea `artifact` | `registry:bam`, `registry:dam` |
+
+**References** · [RegistryPlugins](https://github.com/EricZimmerman/RegistryPlugins)

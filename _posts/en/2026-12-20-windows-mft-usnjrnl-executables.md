@@ -8,11 +8,12 @@ order: 190
 lang: en
 ref: windows-mft-usnjrnl-executables
 tags: [windows, mft, usnjrnl, execution, artifacts]
-description: "What the NTFS $MFT and the USN journal say about executables and scripts created outside the system folders, which timestamp means what, and how caarea turns them into timeline rows."
+description: "Reconstruct a file’s history using MFT records, rename pairs and USN reason flags."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-The `$MFT` is the table where NTFS keeps one record per file and folder. The USN journal (`$UsnJrnl:$J`) is the log where NTFS notes every change to a file. Neither records a process start. They answer a different question: **which executable or script was written to this volume, when, and what happened to it afterwards**. That is the context an execution needs: the binary arrived at 21:40, ran at 21:41, was deleted at 21:52.
+The carving pass in the film recovered 1,118 USN file creation entries. How many still resolve to a reliable path? That depends on the file reference and sequence number.
 
 ## Where it lives
 
@@ -46,7 +47,7 @@ A USN record holds one change:
 
 All these times are FILETIME values in **UTC**.
 
-## What you can state and what you cannot
+## Connecting a file reference to a process
 
 You can state:
 
@@ -96,7 +97,7 @@ How to read them:
 - `state` is `deleted`: the record was free. The script was 212 bytes, so its content was still inside the record and is quoted.
 - The `prefetch_updated` row says PowerShell ran fourteen seconds after the script was written. It does not say PowerShell ran that script. The proximity is a lead to confirm with other sources.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea does not write a row per file. From the `$MFT` it keeps:
 
@@ -121,7 +122,7 @@ The journal has names without folders. caarea takes the folders from the `$MFT` 
 caarea -d <folder> -o timeline.csv
 ```
 
-The rest of the sources and options are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+The rest of the sources and options are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -133,3 +134,7 @@ The rest of the sources and options are in [caarea: what ran on that machine](/e
 | **Does not record** | Process starts, accounts |
 | **Retention** | `$MFT` records until reused; journal until its size limit |
 | **caarea `artifact`** | `ntfs:mft:*`, `ntfs:usn:*` |
+
+In the [second pass of the recording](/en/tools/caarea-carving/), the first recovered USN file creation row carries offset `0x20fd03910`. Keep the offset with the image so someone else can repeat the check.
+
+**References** · [USN](https://learn.microsoft.com/en-us/windows/win32/fileio/change-journals) · [MFT](https://learn.microsoft.com/en-us/windows/win32/fileio/master-file-table)

@@ -8,11 +8,12 @@ order: 50
 lang: es
 ref: windows-bam-dam
 tags: [windows, bam, ejecucion, artefactos]
-description: "Página de referencia de BAM y DAM: las claves de registro según la versión de Windows 10, el contenido de cada valor, el significado del timestamp y cómo pasar del SID al usuario."
+description: "Relación entre la ruta de dispositivo, el SID y la última hora conservada en SYSTEM."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-BAM (Background Activity Moderator) y DAM (Desktop Activity Moderator) son dos servicios de Windows que controlan la actividad de las aplicaciones. Para hacerlo guardan, por usuario, la lista de programas que se ejecutaron y la hora de la última ejecución. La pregunta que responden es: **¿qué ejecutable lanzó este usuario, desde qué ruta completa y cuándo fue la última vez?**
+De BAM y DAM suelo extraer primero el SID. Si empiezo por el nombre del ejecutable puedo mezclar dos perfiles y terminar asignando la última ejecución al usuario equivocado.
 
 ## Dónde está
 
@@ -45,7 +46,7 @@ La ruta usa el dispositivo del volumen (`\Device\HarddiskVolumeN`) en lugar de l
 
 Hay un valor por programa y usuario. Una ejecución nueva sobrescribe la hora. BAM no tiene contador ni historial de ejecuciones anteriores.
 
-## Qué puedes afirmar y qué no
+## Hasta dónde llega la última ejecución
 
 Puedes afirmar:
 
@@ -83,7 +84,7 @@ Cómo leerlas:
 
 Si la misma ruta aparece en UserAssist a las 09:12:51, los dos artefactos describen el mismo arranque: UserAssist dice que se abrió desde Explorer y BAM da la ruta completa de dispositivo.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) abre el hive SYSTEM, aplica sus transaction logs, localiza el control set actual y lee las cuatro ubicaciones posibles (`bam` y `dam`, con y sin `State`). Escribe una fila por cada valor cuyo dato empieza por un FILETIME válido. El valor de `artifact` es `registry:bam` o `registry:dam`.
 
@@ -109,3 +110,5 @@ caarea -d <carpeta> -o timeline.csv
 | Prueba ejecución | Sí |
 | Usuario | SID en el nombre de la clave |
 | `artifact` en caarea | `registry:bam`, `registry:dam` |
+
+**Referencias** · [RegistryPlugins](https://github.com/EricZimmerman/RegistryPlugins)

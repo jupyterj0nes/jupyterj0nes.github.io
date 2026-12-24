@@ -24,7 +24,7 @@ groups:
   - title: "Ejecución"
     section: execution
     anchor: execution
-    text: "Qué programas corrieron, cuándo y lanzados por quién."
+    text: "Busca una fuente por nombre, ruta o identificador de evento. [Abrir la demo de CAAREA](/es/tools/caarea-execution/)."
   - title: "Recuperar lo borrado (carving)"
     section: recovery
     anchor: recovery

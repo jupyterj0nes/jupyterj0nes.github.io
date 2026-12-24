@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.065 line:5%
+Two disk images and five Sysmon logs.
+
+00:00:06.100 --> 00:00:09.465 line:5%
+Drop the evidence folder into one case.
+
+00:00:09.500 --> 00:00:13.565 line:5%
+Enable carving to recover deleted records.
+
+00:00:13.600 --> 00:00:16.865 line:5%
+Gold marks orphan EVTX records. Pink marks freed MFT entries.
+
+00:00:16.900 --> 00:00:21.265 line:5%
+Windows and Linux records join the same timeline.
+
+00:00:21.300 --> 00:00:24.465 line:5%
+14,732 events, including 6,688 recovered by carving.
+
+00:00:24.500 --> 00:00:28.565 line:5%
+Expand 75 record types across eight evidence groups.
+
+00:00:28.600 --> 00:00:32.965 line:5%
+Each row shows when one source recorded activity.
+
+00:00:33.000 --> 00:00:37.365 line:5%
+Follow the rows down to the last Registry entry.
+
+00:00:37.400 --> 00:00:42.465 line:5%
+Scroll across to the command line. UTC stays pinned.
+
+00:00:42.500 --> 00:00:45.065 line:5%
+Focus the hunt on the training host.
+
+00:00:45.100 --> 00:00:47.965 line:5%
+Switch individual rules on or off.
+
+00:00:48.000 --> 00:00:50.065 line:5%
+Open VSS-DELETE to inspect its conditions.
+
+00:00:50.100 --> 00:00:53.315 line:5%
+Narrow the command filter from “delete” to “delete shadows”.
+
+00:00:53.350 --> 00:00:56.965 line:5%
+Review checks for services, scripts and scheduled jobs.
+
+00:00:57.000 --> 00:00:59.765 line:5%
+Windows normally starts LSASS through wininit.exe.
+
+00:00:59.800 --> 00:01:02.515 line:5%
+On Linux, follow systemd and the SSH session.
+
+00:01:02.550 --> 00:01:05.215 line:5%
+Edit the expected parent or the list of allowed children.
+
+00:01:05.250 --> 00:01:08.665 line:5%
+Flag a web server launching a shell on either platform.
+
+00:01:08.700 --> 00:01:11.815 line:5%
+Set the case start. Leave the end date open.
+
+00:01:11.850 --> 00:01:14.815 line:5%
+Compare process starts and parent–child pairs.
+
+00:01:14.850 --> 00:01:17.465 line:5%
+Scan ten days of Sysmon evidence on TRAINING-01.
+
+00:01:17.500 --> 00:01:19.965 line:5%
+Five events matched five rules.
+
+00:01:20.000 --> 00:01:22.715 line:5%
+Before the cutoff, 0 of 31 starts were PING.EXE.
+
+00:01:22.750 --> 00:01:25.365 line:5%
+In the case, PING.EXE rose to 254 of 586 starts (43.3%).
+
+00:01:25.400 --> 00:01:28.315 line:5%
+Both rows describe the same 254 launches by cmd.exe.
+
+00:01:28.350 --> 00:01:31.415 line:5%
+A separate rule flagged a shadow copy deletion attempt.
+
+00:01:31.450 --> 00:01:34.665 line:5%
+Inspect the command recorded by Sysmon.
+
+00:01:34.700 --> 00:01:38.065 line:5%
+The command requested deletion. Its outcome is unknown.
+
+00:01:38.100 --> 00:01:41.415 line:5%
+Trace vssadmin.exe back to PowerShell.
+
+00:01:41.450 --> 00:01:44.715 line:5%
+Add a title, a logo and the original UTC clock.
+
+00:01:44.750 --> 00:01:47.495 line:5%
+Export a GIF or a Full HD MP4.
+
+00:01:47.530 --> 00:01:54.285 line:5%
+All three branches lead back to the same PowerShell.
+
+00:01:54.320 --> 00:01:57.965 line:5%
+CAAREA · weinvestigateanything.com

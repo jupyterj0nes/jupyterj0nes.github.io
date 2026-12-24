@@ -8,11 +8,12 @@ order: 180
 lang: en
 ref: windows-other-execution-events
 tags: [windows, event-logs, execution, artifacts]
-description: "Reference page for the smaller event sources that show execution: AppLocker, BITS-Client, Shell-Core, MsiInstaller, Application Error and WER, USER32 1074, Security 4648 and 5145, log clearing 1102 and 104, and SQL Server 15457."
+description: "A field guide to AppLocker, BITS, Shell-Core, Windows Installer and Security records."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Process-creation events are often missing: the audit policy was off or the log has rolled over. Other Windows components still write an event when a program is allowed to run, downloads a file, crashes, installs a package or logs on with other credentials. Each source on this page answers a small part of the same question: **what ran on this host, when nothing else recorded it**.
+A BITS download, an AppLocker block and an application crash leave different records. Start with the provider, path and outcome of each operation.
 
 ## Where it lives and what it records
 
@@ -44,7 +45,7 @@ Notes on the mechanism of three of them:
 - **5145 on `IPC$`** shows remote execution arriving. Creating a service remotely opens the pipe `svcctl`. Creating a task remotely opens `atsvc`. PsExec opens pipes whose name starts with `PSEXESVC`. The event gives the address of the client.
 - **15457 with `xp_cmdshell`** changed from 0 to 1 means that SQL Server can now run operating system commands. Those commands are children of `sqlservr.exe`.
 
-## What you can state and what you cannot
+## Checking the provider and outcome
 
 You can state:
 
@@ -80,7 +81,7 @@ Real rows from the public EVTX-to-MITRE-Attack and DeepBlueCLI collections, as c
 - Row 3: the Security log was cleared by `OFFSEC\admmig`. In a 1102 or 104 row, `processname` is the log that was cleared.
 - Row 4: `rundll32.exe` was running at 20:11:24 and crashed with an access violation (`c0000005`).
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 `artifact` values: `evtx:applocker:<id>` (8002 to 8007, 8020 to 8022), `evtx:bits:3`, `evtx:bits:4`, `evtx:bits:59`, `evtx:bits:60`, `evtx:shell:9707`, `evtx:shell:9708`, `evtx:msi:<id>` (1033, 1034, 1040, 11707, 11708, 11724), `evtx:1000`, `evtx:1001`, `evtx:1074`, `evtx:4648`, `evtx:5145`, `evtx:1102`, `evtx:104` and `evtx:mssql:15457`.
 
@@ -93,7 +94,7 @@ Real rows from the public EVTX-to-MITRE-Attack and DeepBlueCLI collections, as c
 caarea -d <folder> -o timeline.csv
 ```
 
-More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+More in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -109,3 +110,5 @@ More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
 | The origin of a remote execution | Security 5145 on `IPC$` |
 | A log cleared | Security 1102, System 104 |
 | `xp_cmdshell` enabled | SQL Server 15457 |
+
+**References** · [AppLocker](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/using-event-viewer-with-applocker) · [BITS](https://learn.microsoft.com/en-us/windows/win32/bits/about-bits) · [1102](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-1102)

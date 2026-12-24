@@ -24,7 +24,7 @@ groups:
   - title: "Execution"
     section: execution
     anchor: execution
-    text: "Which programs ran, when, and started by whom."
+    text: "Find a source by name, path or event ID. [Watch the CAAREA demo](/en/tools/caarea-execution/)."
   - title: "Recovering what was deleted (carving)"
     section: recovery
     anchor: recovery

@@ -8,11 +8,12 @@ order: 320
 lang: es
 ref: linux-journald-syslog-execution
 tags: [linux, journald, syslog, ejecucion, artefactos]
-description: "Qué registran sobre la ejecución el journal de systemd y los logs de texto auth.log, secure, syslog, messages y cron: comandos y rechazos de sudo, su, tareas de cron, unidades arrancadas, los campos de confianza del journal y el año que le falta al syslog clásico."
+description: "Cómo cruzar sudo, su, cron, arranques de unidades y fallos entre el journal y los logs de texto."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Linux no registra por defecto cada arranque de proceso. Algunos programas sí escriben una línea de log cuando ejecutan algo en nombre de alguien: `sudo`, `su`, `cron` y `systemd`. Esas líneas van al journal de systemd, a ficheros de texto bajo `/var/log`, o a los dos sitios. Responden a una pregunta: **qué comandos se ejecutaron con cambio de privilegios o de forma programada, quién los lanzó y cuándo**. En un servidor sin auditd suele ser la mejor evidencia de ejecución que hay.
+Un daemon puede pasar horas sin escribir nada. Encontrar su primer mensaje a las 09:00 solo fija el momento en que lo vemos en los registros disponibles. Para fechar el arranque hay que seguir buscando.
 
 ## Dónde está
 
@@ -51,7 +52,7 @@ Una entrada del journal añade campos al mensaje. Los que empiezan por `_` los e
 
 **La hora.** Una entrada del journal tiene una marca de tiempo en microsegundos desde 1970, en UTC. Una línea de syslog clásico empieza por `Dec  2 22:43:10`: sin año, sin zona horaria y en hora local del equipo. Hay que aportar dos datos desde fuera: el año y la zona. Las configuraciones de syslog más recientes escriben `2026-12-02T22:43:10.412034+01:00`, que lleva las dos cosas.
 
-## Qué se puede afirmar y qué no
+## El primer mensaje conservado y el inicio real
 
 Se puede afirmar:
 
@@ -114,7 +115,7 @@ Cómo leerlas:
 - `subject_username` es quién lo pidió y `target_username` es como quién se ejecutó: `alice` ejecutó `tee` como `root`.
 - La segunda fila empieza por `[sudo refused: ...]`. `bob` intentó leer `/etc/shadow` y sudo no lo ejecutó.
 - La fila `linux:journal:process` no es un arranque de proceso. Es la primera vez que el PID 2244 con esa línea de comandos escribió en el journal. El proceso existía, como muy tarde, a las 21:45:03. Su `subject_username` es el `_UID` numérico.
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 | `artifact` | Fuente |
 |------------|--------|
@@ -131,7 +132,7 @@ Para las marcas de tiempo clásicas, caarea toma el año de la última escritura
 caarea -d <carpeta> -o timeline.csv
 ```
 
-El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+El resto de fuentes y opciones está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -143,3 +144,5 @@ El resto de fuentes y opciones está en [caarea: qué se ejecutó en esa máquin
 | **No registra** | Comandos dentro de una shell de root, códigos de salida, procesos que no registran nada |
 | **Retención** | Journal por tamaño; logs de texto por logrotate |
 | **`artifact` en caarea** | `linux:syslog:*`, `linux:journal:*` |
+
+**Referencias** · [systemd.journal-fields(7)](https://man7.org/linux/man-pages/man7/systemd.journal-fields.7.html)

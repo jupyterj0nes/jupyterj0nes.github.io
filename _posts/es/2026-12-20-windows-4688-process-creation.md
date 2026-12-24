@@ -8,11 +8,12 @@ order: 110
 lang: es
 ref: windows-4688-process-creation
 tags: [windows, event-4688, ejecucion, artefactos]
-description: "Página de referencia de los eventos 4688 y 4689 del registro Security: qué hay que activar, qué campos importan, qué demuestran y cómo los escribe caarea en una línea de tiempo."
+description: "PID creador, línea de comandos, identidad de usuario y límites de la auditoría de procesos en Windows."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-El evento 4688 del registro Security anota cada proceso que se crea en un equipo Windows: el ejecutable, la cuenta, el PID nuevo y el PID del proceso que lo creó. El evento 4689 anota el fin de un proceso. Responden a una pregunta: **qué se ejecutó en este equipo, cuándo, con qué cuenta y lanzado por qué proceso**.
+El primer escollo al cruzar 4688 con Sysmon suele ser la base numérica. Un PID como 0xF48 en Security y 3912 en decimal pueden identificar el mismo proceso. Falta comprobar equipo y hora.
 
 ## Dónde está
 
@@ -40,7 +41,7 @@ Cómo se leen los campos del 4688:
 
 Windows reutiliza los PID. Un PID identifica a un proceso solo entre su 4688 y su 4689, y nunca de un arranque a otro. El 4608 es la marca de arranque: todos los PID anteriores pertenecen a procesos que ya no existen.
 
-## Qué se puede afirmar y qué no
+## Qué puedo atribuir al PID creador
 
 Se puede afirmar:
 
@@ -75,7 +76,7 @@ Tres filas reales de colecciones públicas de muestras (DeepBlueCLI, EVTX-to-MIT
 
 Una fila 4689 lleva el mismo `processname` y `pid`, y su `commandline` es `Process exited (status 0x0)`.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 caarea lee todos los `.evtx` de la evidencia y se queda con estos eventos por proveedor e id. Escribe tres valores de `artifact`: `evtx:4688`, `evtx:4689` y `evtx:4608`.
 
@@ -87,7 +88,7 @@ caarea lee todos los `.evtx` de la evidencia y se queda con estos eventos por pr
 caarea -d <carpeta> -o timeline.csv --hunt
 ```
 
-`--hunt` aplica a estas filas las reglas de línea de comandos y de relación padre-hijo. El detalle está en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+`--hunt` aplica a estas filas las reglas de línea de comandos y de relación padre-hijo. El detalle está en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -102,3 +103,5 @@ caarea -d <carpeta> -o timeline.csv --hunt
 | Sin hash | El fichero solo se identifica por la ruta |
 | Borrado | Evento 1102 |
 | `artifact` en caarea | `evtx:4688`, `evtx:4689`, `evtx:4608` |
+
+**Referencias** · [4688](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688) · [4689](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4689)

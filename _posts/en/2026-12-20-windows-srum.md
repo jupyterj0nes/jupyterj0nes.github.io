@@ -8,11 +8,12 @@ order: 60
 lang: en
 ref: windows-srum
 tags: [windows, srum, execution, artifacts]
-description: "Reference page for SRUM: where SRUDB.dat is, the tables for application resource usage, network usage and application timeline, what each timestamp means and what a row proves."
+description: "What the application timeline, CPU usage and network tables in SRUDB.dat can tell you."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-SRUM (System Resource Usage Monitor) is a Windows component that measures what each application consumes and stores it in a database. The question it answers is: **which application ran under which account, how much CPU and disk it used, and how many bytes it sent and received over the network, hour by hour?**
+The demo has 386 application resource rows. To make sense of them I need the provider table and the interval each counter covers. Counting those rows as launches would overstate what SRUM recorded.
 
 ## Where it lives
 
@@ -54,7 +55,7 @@ Times are in UTC. In the resource and network tables the time is the moment of t
 
 The application name takes several forms: a full device path (`\Device\HarddiskVolume2\Windows\System32\audiodg.exe`), a service name (`BITS`, `Dhcp`) or a package name.
 
-## What you can state and what you cannot
+## The interval behind a resource counter
 
 You can state:
 
@@ -92,7 +93,7 @@ How to read them:
 - Third row. Application timeline. The row is placed at the **start** of the interval (13:09:00) and the text gives the duration (3,600 s) and the end (14:09:00). The application name in this table comes in a compound form that starts with the executable name.
 - When the identifier has no translation in `SruDbIdMapTable`, the column shows `#` and the number, for example `#2`.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) reads `SRUDB.dat` with its own ESE reader; it does not need the database to be repaired first. It resolves applications and users with `SruDbIdMapTable` and writes:
 
@@ -120,3 +121,5 @@ caarea -d <folder> -o timeline.csv
 | User | SID, through `SruDbIdMapTable` |
 | Network | Bytes sent and received; no destination |
 | caarea `artifact` | `srum:app_resource`, `srum:network_usage`, `srum:app_timeline` |
+
+**References** · [SRUM Dump](https://github.com/MarkBaggett/srum-dump)

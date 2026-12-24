@@ -8,11 +8,12 @@ order: 60
 lang: es
 ref: windows-srum
 tags: [windows, srum, ejecucion, artefactos]
-description: "Página de referencia de SRUM: dónde está SRUDB.dat, las tablas de uso de recursos, uso de red y línea temporal de aplicaciones, qué significa cada timestamp y qué prueba una fila."
+description: "Qué permiten medir las tablas de actividad, consumo de CPU y red de SRUDB.dat."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-SRUM (System Resource Usage Monitor) es un componente de Windows que mide lo que consume cada aplicación y lo guarda en una base de datos. La pregunta que responde es: **¿qué aplicación se ejecutó con qué cuenta, cuánta CPU y disco usó y cuántos bytes envió y recibió por la red, hora a hora?**
+Las 386 filas de consumo de aplicaciones de la demo no representan 386 arranques. Para interpretarlas necesito saber qué tabla las produjo y qué intervalo resume cada contador.
 
 ## Dónde está
 
@@ -54,7 +55,7 @@ Las horas están en UTC. En las tablas de recursos y de red la hora es el moment
 
 El nombre de la aplicación tiene varias formas: una ruta completa de dispositivo (`\Device\HarddiskVolume2\Windows\System32\audiodg.exe`), un nombre de servicio (`BITS`, `Dhcp`) o un nombre de paquete.
 
-## Qué puedes afirmar y qué no
+## Cuánto tiempo abarca una fila de SRUM
 
 Puedes afirmar:
 
@@ -92,7 +93,7 @@ Cómo leerlas:
 - Tercera fila. Línea temporal de aplicaciones. La fila se coloca en el **inicio** del intervalo (13:09:00) y el texto da la duración (3.600 s) y el fin (14:09:00). En esta tabla el nombre de la aplicación viene en una forma compuesta que empieza por el nombre del ejecutable.
 - Cuando el identificador no tiene traducción en `SruDbIdMapTable`, la columna muestra `#` y el número, por ejemplo `#2`.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) lee `SRUDB.dat` con su propio lector ESE; no necesita que la base de datos se repare antes. Resuelve aplicaciones y usuarios con `SruDbIdMapTable` y escribe:
 
@@ -120,3 +121,5 @@ caarea -d <carpeta> -o timeline.csv
 | Usuario | SID, a través de `SruDbIdMapTable` |
 | Red | Bytes enviados y recibidos; sin destino |
 | `artifact` en caarea | `srum:app_resource`, `srum:network_usage`, `srum:app_timeline` |
+
+**Referencias** · [SRUM Dump](https://github.com/MarkBaggett/srum-dump)

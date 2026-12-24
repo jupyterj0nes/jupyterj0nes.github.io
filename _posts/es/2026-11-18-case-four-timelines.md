@@ -10,6 +10,7 @@ lang: es
 ref: tool-family-case
 tags: [masstin, caarea, faramir, allymacb, timeline, dfir]
 description: "Una mañana de un servidor de laboratorio vista por masstin, caarea, faramir y allymacb a la vez: qué sabe cada herramienta, qué no, y por qué todas escriben el mismo tipo de timeline."
+last_modified_at: 2026-12-24 12:00:00 +0100
 comments: true
 image: /assets/images/social/tools.png
 ---
@@ -26,7 +27,7 @@ faramir  -d caso/ -o persistencia.csv
 allymacb -f caso/images/dev-srv01.vmdk -o ficheros.csv
 ```
 
-Ninguna necesita montar la imagen ni extraer nada antes. caarea, que es la que más fuentes lee, tarda dos minutos.
+Las cuatro leen las evidencias del ejercicio sin montar la imagen. Los tiempos dependen de la versión y del equipo.
 
 <figure class="diagram"><img src="/assets/images/diagrams/one-timeline-es.svg" alt="masstin pone los inicios de sesión. Las otras tres herramientas escriben el mismo tipo de fichero para lo suyo." loading="lazy"><figcaption>masstin pone los inicios de sesión. Las otras tres herramientas escriben el mismo tipo de fichero para lo suyo.</figcaption></figure>
 
@@ -52,8 +53,8 @@ Todas escriben la hora en UTC y con el mismo formato, así que basta con filtrar
 |---|---|---|
 | 08:32:42.486 | masstin | `Administrator` inicia sesión por SSH |
 | 08:32:43.677 | allymacb | Nace `C:\Users\Public\update.bat` |
-| 08:32:43.677 | caarea, faramir | Clave Run `Updater` → `update.bat` |
-| 08:32:43.693 | caarea | `schtasks /create /tn "RF Updater" /tr C:\Users\Public\update.bat /sc daily`, tecleado por `Administrator` |
+| 08:32:43.677 | faramir | Clave Run `Updater` → `update.bat` |
+| 08:32:43.693 | caarea | `schtasks /create /tn "RF Updater" /tr C:\Users\Public\update.bat /sc daily`, bajo la cuenta de `Administrator` |
 | 08:32:43.755 | allymacb | Nace `invoice.pdf.exe`, con fecha de modificación de 2018 |
 | 08:32:43.824 | caarea | Se ejecuta `invoice.pdf.exe`, lanzado por `powershell.exe` |
 | 08:34:55.753 | masstin | `ryan.devlead` inicia sesión por RDP desde `10.10.0.37` |
@@ -64,11 +65,11 @@ Leído de arriba abajo ya no son tres pistas. Alguien entra por SSH como adminis
 
 ## Lo que sabe cada una, y lo que no
 
-Lo interesante de la tabla es que casi cada fila solo podía darla una herramienta. Solo dos coinciden: la clave Run, que ven caarea y faramir en el registro, y el borrado, que ven caarea y allymacb en el diario del disco.
+La clave Run describe la configuración que lee [Faramir](/es/tools/faramir-persistence/). Dos minutos después, CAAREA registra a `explorer.exe` lanzando el intérprete para el script. El borrado aparece en CAAREA y allymacb porque ambas leen el diario USN.
 
 - **masstin** sabe quién estaba dentro y desde dónde. No sabe qué hizo.
 - **caarea** sabe qué se ejecutó, con qué línea de comandos y quién era el padre. Sabe que el binario colgaba de `sshd.exe`. No sabe desde qué máquina se abrió esa sesión.
-- **faramir** sabe que el script va a seguir ejecutándose mañana a las 03:00 y cada vez que alguien inicie sesión. No sabe si llegó a ejecutarse.
+- **Faramir** identifica el script previsto para las 03:00 y la orden de inicio de sesión. El resultado se comprueba en otras fuentes.
 - **allymacb** sabe cuándo llegó cada fichero al disco, que uno miente sobre su fecha y que luego se borró. No sabe quién lo trajo.
 
 Las dos sesiones de masstin son las que convierten una lista de artefactos en una secuencia con autor: la de SSH explica quién plantó, y la de RDP explica por qué `update.bat` se ejecutó con una cuenta que no tenía nada que ver.
@@ -91,6 +92,6 @@ Las dos últimas columnas son del analista y ninguna herramienta escribe en ella
 
 Hoy esa tabla se hace a mano: cuatro CSV abiertos y el mismo filtro de hora en cada uno. Funciona, y es mucho mejor que cuatro formatos distintos, pero es trabajo.
 
-La herramienta que las lanza todas sobre un caso, las junta y deja saltar de una fila de ejecución a la sesión que estaba abierta en ese momento está en preparación. Hasta entonces, el visor de [masstin](/es/tools/masstin-viewer/) cubre la parte de los logins, y las demás se leen en cualquier visor de CSV.
+Para revisar el árbol uso el [Timeline de CAAREA](/es/tools/caarea-timeline/) y para las sesiones el [visor de masstin](/es/tools/masstin-viewer/).
 
 Y una advertencia sobre el ejemplo: este caso es limpio porque es un laboratorio. Un servidor de verdad tiene años de actividad alrededor de esos tres minutos, y el hunt de cada herramienta trae más ruido del que se ve aquí. Cada artículo cuenta el suyo. Lo que sí se traslada tal cual a un caso real es el método: una pista en una timeline, el mismo minuto en las otras tres.

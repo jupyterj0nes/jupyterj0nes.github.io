@@ -8,11 +8,12 @@ order: 20
 lang: es
 ref: windows-shimcache-appcompatcache
 tags: [windows, shimcache, ejecucion, artefactos]
-description: "Página de referencia de ShimCache / AppCompatCache: dónde se guarda, qué contiene cada entrada, por qué en Windows 10 una fila no prueba ejecución y cómo leer el orden de las entradas."
+description: "El tiempo guardado en AppCompatCache y las diferencias entre versiones de Windows al interpretar una entrada."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-ShimCache es la caché de compatibilidad de aplicaciones de Windows. El sistema comprueba si un fichero necesita una corrección de compatibilidad (un shim) y guarda el resultado en una lista. La pregunta que responde es: **¿estuvo este fichero, en esta ruta, presente en el equipo y lo vio Windows?** En versiones antiguas dice además si se ejecutó.
+Si la fecha que devuelve ShimCache cae dos años antes del incidente, compruebo la modificación del ejecutable. Puede que nadie usara ese equipo en la fecha que estoy viendo.
 
 ## Dónde está
 
@@ -42,7 +43,7 @@ La lista admite hasta 1.024 entradas en Windows 7 y posteriores (96 en XP). Cuan
 
 En ShimCache **no hay hora de ejecución**. La única fecha de una entrada es del fichero, no del evento.
 
-## Qué puedes afirmar y qué no
+## La fecha del fichero en ShimCache
 
 Puedes afirmar:
 
@@ -80,7 +81,7 @@ Cómo leerlas:
 - Segunda fila. Formato de Windows 7. `Executed: True` indica que el flag está activo: el fichero se ejecutó. La hora sigue siendo la de modificación de `DrvInst.exe`.
 - `subject_username` es siempre `SYSTEM` y `target_username` es `N/A`: el artefacto no conoce al usuario.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) abre el hive SYSTEM, aplica sus transaction logs (`.LOG1`, `.LOG2`), localiza el control set actual y decodifica el valor `AppCompatCache` de la clave `AppCompatCache`. Escribe una fila por entrada con `artifact` = `registry:shimcache`. La posición y el flag van en `commandline`. Las entradas sin fecha de modificación no se escriben.
 
@@ -103,3 +104,5 @@ Cuando quieras el orden de inserción, ordena las filas de ShimCache por el núm
 | Capacidad | 1.024 entradas (Windows 7 y posteriores), 96 (XP) |
 | Usuario | No se registra |
 | `artifact` en caarea | `registry:shimcache` |
+
+**Referencias** · [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)

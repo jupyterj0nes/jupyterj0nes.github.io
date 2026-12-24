@@ -8,11 +8,12 @@ order: 30
 lang: en
 ref: windows-amcache
 tags: [windows, amcache, execution, artifacts]
-description: "Reference page for Amcache.hve: the two layouts, the fields of a file entry, what the SHA-1 covers, what the timestamp means, and the legacy Syscache.hve."
+description: "Two Amcache layouts, the limits of the file hash and the link from Syscache to the MFT."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-`Amcache.hve` is a registry hive where Windows keeps an inventory of the programs, executable files, drivers and devices of the host. For each executable file it stores the path and a SHA-1. The question it answers is: **which executable was at this path, and what was its hash?** It gives you a hash of a file that may no longer exist.
+The recording contains 133 Amcache file entries and 49 program entries. I separate those inventories and check the binary size before looking up an executable hash.
 
 ## Where it lives
 
@@ -59,7 +60,7 @@ Timestamps:
 - `LinkDate`: when the binary was compiled. It comes from the file and can be forged.
 - Old layout, values `11` and `12`: times of the file on disk.
 
-## What you can state and what you cannot
+## How much of the file Amcache hashed
 
 You can state:
 
@@ -95,7 +96,7 @@ How to read them:
 
 Next step with the first row: search the SHA-1 in your intelligence sources, then look for the same path in Prefetch, BAM and the event logs to place the execution in time.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) reads both layouts and replays the transaction logs first. It writes one row per entry. The `artifact` value names the class:
 
@@ -124,3 +125,5 @@ caarea writes these rows with `artifact` = `registry:syscache`. The timestamp is
 | Proves execution | No. It proves presence |
 | User | Not recorded |
 | caarea `artifact` | `registry:amcache:<class>`, `registry:syscache` |
+
+**References** · [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)

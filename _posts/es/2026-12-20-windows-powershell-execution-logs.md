@@ -8,11 +8,12 @@ order: 130
 lang: es
 ref: windows-powershell-execution-logs
 tags: [windows, powershell, ejecucion, artefactos]
-description: "Página de referencia de los registros de eventos de PowerShell (400, 403, 600, 800, 4100, 4103, 4104, 53504) y del historial de consola de PSReadLine: qué contiene cada uno, qué hay que activar y cómo los escribe caarea."
+description: "Cómo contrastar los registros del motor, los bloques de script, el historial y las transcripciones."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Un evento de creación de procesos demuestra que `powershell.exe` arrancó. No muestra el código que se ejecutó dentro. Para eso PowerShell tiene sus propios registros, además de un fichero de texto con lo que se tecleó en la consola. La pregunta que responden: **qué código de PowerShell se ejecutó en este equipo y desde qué proceso anfitrión**.
+Una orden de una línea puede acabar repartida entre varios eventos 4104. También puedo encontrar el texto en PSReadLine sin una hora individual. Por eso empiezo identificando quién escribió cada registro.
 
 ## Dónde está
 
@@ -47,7 +48,7 @@ Cuatro mecanismos que hay que conocer:
 
 `ConsoleHost_history.txt` guarda los comandos tecleados en una consola interactiva, uno por línea, del más antiguo al más reciente. **No tiene fechas.** Por defecto conserva los últimos 4096 comandos. Cada usuario tiene su fichero.
 
-## Qué se puede afirmar y qué no
+## Lo que escribió el usuario y lo que procesó el motor
 
 Se puede afirmar:
 
@@ -88,7 +89,7 @@ Un fichero de historial de tres líneas, con valores inventados (equipo `WS01`, 
 
 Las tres fechas son la del fichero, no la de cada comando. caarea resta un microsegundo por cada línea anterior para que las filas conserven su orden al ordenar. `source_file` termina en `:line 1 of 3 (file time)` para advertirlo.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 Valores de `artifact`: `evtx:400`, `evtx:403`, `evtx:600`, `evtx:800`, `evtx:powershell:4100`, `evtx:powershell:4103`, `evtx:powershell:4104`, `evtx:powershell:53504` y `powershell:history`. Los eventos de PowerShell 7 reciben los mismos valores.
 
@@ -102,7 +103,7 @@ Valores de `artifact`: `evtx:400`, `evtx:403`, `evtx:600`, `evtx:800`, `evtx:pow
 caarea -d <carpeta> -o timeline.csv --hunt
 ```
 
-`--hunt` lee estas líneas con las mismas reglas que las líneas de comandos de procesos (comandos codificados, descargas, volcado de credenciales). Más en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+`--hunt` lee estas líneas con las mismas reglas que las líneas de comandos de procesos (comandos codificados, descargas, volcado de credenciales). Más en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -115,3 +116,9 @@ caarea -d <carpeta> -o timeline.csv --hunt
 | Historial | `ConsoleHost_history.txt`, por usuario, sin fechas, solo interactivo |
 | Borrado | Evento 104 en System (canales); el historial es un fichero que se puede borrar |
 | `artifact` en caarea | `evtx:400`, `evtx:403`, `evtx:600`, `evtx:800`, `evtx:powershell:<id>`, `powershell:history` |
+
+## Cuando hay una transcripción
+
+Busco `PowerShell_transcript.*.txt`. La cabecera distingue usuario y cuenta de ejecución, aplicación anfitriona y PID. Antes de ordenar sus comandos compruebo si el mtime original se conservó. El [lector de transcripciones](/es/artifacts/caarea/windows-transcript/) usa esa referencia para estimar la zona horaria.
+
+**Referencias** · [PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows) · [Start-Transcript](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.host/start-transcript) · [PSReadLine](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline)

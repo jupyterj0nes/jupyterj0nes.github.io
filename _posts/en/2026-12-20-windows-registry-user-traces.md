@@ -8,11 +8,12 @@ order: 80
 lang: en
 ref: windows-registry-user-traces
 tags: [windows, registry, execution, artifacts]
-description: "Reference page for ten small per-user registry traces of execution and use: where each key is, what it stores, which time it has and what you can state from it."
+description: "RunMRU, RecentDocs, MuiCache and related traces of interaction in NTUSER.DAT and UsrClass.dat."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Besides UserAssist, the hives of a user hold several small keys that Windows and Office write as the user works. Together they answer: **what did this user type, open, search for and allow?** This page covers ten of them.
+Explorer can retain a search in WordWheelQuery even when the file never existed. I separate searches, typed paths and recent documents before trying to reconstruct an open.
 
 ## Where they live
 
@@ -48,7 +49,7 @@ All paths are inside `NTUSER.DAT` (`C:\Users\<user>\NTUSER.DAT`) unless the tabl
 
 The important distinction is the last column. A registry key has a single last write time (the "key time"). When a list has ten entries and one time, **the time belongs only to the newest entry** (position 0). The other nine happened before, at an unknown moment.
 
-## What you can state and what you cannot
+## Separating searches from document activity
 
 You can state:
 
@@ -82,7 +83,7 @@ How to read them:
 - Row 3. At 09:10:22 alice pressed Enable Content on `invoice.docm` in Word. The time is the record's own. If Word starts a child process right after, this row is the cause.
 - Row 4. `update.exe`, in alice's Temp folder, used the microphone from 09:16:05 to 09:19:30. When there is no stop time, the text says `until still in use`.
 
-## How caarea reads them
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) reads every `NTUSER.DAT` and `UsrClass.dat`, replays the transaction logs and writes one row per entry:
 
@@ -112,3 +113,5 @@ caarea -d <folder> -o timeline.csv
 | Which applications were used, with counters | FeatureUsage, RecentApps | `registry:featureusage`, `registry:recentapps` |
 | Which program used microphone or camera | CapabilityAccessManager | `registry:capability_access` |
 | Did the user enable macros | TrustRecords | `registry:msoffice:trustrecords` |
+
+**References** · [RegistryPlugins](https://github.com/EricZimmerman/RegistryPlugins)

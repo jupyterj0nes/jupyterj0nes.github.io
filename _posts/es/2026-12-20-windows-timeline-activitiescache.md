@@ -8,11 +8,12 @@ order: 100
 lang: es
 ref: windows-timeline-activitiescache
 tags: [windows, timeline, ejecucion, artefactos]
-description: "Página de referencia de la base de datos de Windows Timeline, ActivitiesCache.db: dónde está, las columnas que importan, los tipos de actividad, qué significan las horas y qué prueba una fila."
+description: "Cómo leer las actividades, tiempos de foco y registros del portapapeles en ActivitiesCache.db."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Windows Timeline es el historial de actividad de una cuenta de usuario. Windows registra qué aplicación abrió el usuario, con qué documento o dirección, y cuánto tiempo estuvo la aplicación en primer plano. Lo guarda en una base de datos SQLite. La pregunta que responde es: **¿qué aplicaciones usó esta cuenta de forma interactiva, con qué contenido y durante cuánto tiempo?**
+Un navegador puede pasar horas abierto y apenas unos segundos en primer plano. En ActivitiesCache.db necesito el tipo de actividad y el dispositivo antes de interpretar una duración.
 
 ## Dónde está
 
@@ -50,7 +51,7 @@ Tipos de actividad que se usan aquí:
 
 La ruta de `AppId` empieza muchas veces por un GUID de carpeta conocida en lugar de una letra de unidad. `{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\notepad.exe` es `notepad.exe` en `System32`.
 
-## Qué puedes afirmar y qué no
+## Actividad en primer plano y duración del proceso
 
 Puedes afirmar:
 
@@ -89,7 +90,7 @@ Cómo leerlas:
 - `account L.alice` es el nombre de la carpeta que contiene la base de datos. `L.` indica una cuenta local.
 - `subject_username` sale de la ruta del perfil. Las horas no tienen fracción: la base de datos guarda segundos enteros.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) reconoce el fichero por su nombre, `ActivitiesCache.db`. Copia la base de datos y su fichero `-wal` a una carpeta temporal y abre la copia, de modo que la evidencia no se modifica. Lee `Activity` y `ActivityOperation` y escribe:
 
@@ -119,3 +120,5 @@ caarea -d <carpeta> -o timeline.csv
 | Prueba | Uso interactivo de una aplicación por la cuenta |
 | No ve | Servicios, tareas, programas sin ventana |
 | `artifact` en caarea | `timeline:activity`, `timeline:focus`, `timeline:clipboard` |
+
+**Referencias** · [WxTCmd](https://github.com/EricZimmerman/WxTCmd)

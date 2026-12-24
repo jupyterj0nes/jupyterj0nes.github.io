@@ -8,11 +8,12 @@ order: 20
 lang: en
 ref: windows-shimcache-appcompatcache
 tags: [windows, shimcache, execution, artifacts]
-description: "Reference page for ShimCache / AppCompatCache: where it is stored, what each entry holds, why a row on Windows 10 does not prove execution, and how to read the order of the entries."
+description: "AppCompatCache timestamps and the effect of Windows versions on the interpretation of a cached path."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-ShimCache is the Application Compatibility Cache of Windows. The system checks whether a file needs a compatibility fix (a shim) and keeps the result in a list. The question it answers is: **was this file, at this path, present on the host and seen by Windows?** On older versions it also says whether the file was executed.
+When a ShimCache timestamp predates an incident by two years, I check the file modification time. The machine may not even have been in use on that date.
 
 ## Where it lives
 
@@ -42,7 +43,7 @@ The list holds up to 1,024 entries on Windows 7 and later (96 on XP). When it is
 
 There is **no execution time** in ShimCache. The only time in an entry belongs to the file, not to the event.
 
-## What you can state and what you cannot
+## File time in ShimCache
 
 You can state:
 
@@ -80,7 +81,7 @@ How to read them:
 - Second row. Windows 7 layout. `Executed: True` means the flag is set: the file ran. The time is still the modification time of `DrvInst.exe`.
 - `subject_username` is always `SYSTEM` and `target_username` is `N/A`: the artifact does not know the user.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) opens the SYSTEM hive, replays its transaction logs (`.LOG1`, `.LOG2`), finds the current control set and decodes the `AppCompatCache` value of the `AppCompatCache` key. It writes one row per entry with `artifact` = `registry:shimcache`. The position and the flag go in `commandline`. Entries with no modification time are not written.
 
@@ -103,3 +104,5 @@ Sort the ShimCache rows by the number in `Position`, not by `timestamp`, when yo
 | Capacity | 1,024 entries (Windows 7 and later), 96 (XP) |
 | User | Not recorded |
 | caarea `artifact` | `registry:shimcache` |
+
+**References** · [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)

@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.065 line:5%
+Dos imágenes de disco y cinco registros de Sysmon.
+
+00:00:06.100 --> 00:00:09.465 line:5%
+Arrastramos la carpeta de evidencias al caso.
+
+00:00:09.500 --> 00:00:13.565 line:5%
+Activamos el carving para buscar registros borrados.
+
+00:00:13.600 --> 00:00:16.865 line:5%
+EVTX huérfanos en dorado y entradas MFT liberadas en rosa.
+
+00:00:16.900 --> 00:00:21.265 line:5%
+Windows y Linux comparten la misma línea temporal.
+
+00:00:21.300 --> 00:00:24.465 line:5%
+14.732 eventos, incluidos 6.688 recuperados por carving.
+
+00:00:24.500 --> 00:00:28.565 line:5%
+Desplegamos 75 tipos de registro en ocho grupos.
+
+00:00:28.600 --> 00:00:32.965 line:5%
+Cada fila muestra cuándo registró actividad una fuente.
+
+00:00:33.000 --> 00:00:37.365 line:5%
+Bajamos hasta la última entrada del registro.
+
+00:00:37.400 --> 00:00:42.465 line:5%
+La hora UTC sigue visible junto a la línea de comandos.
+
+00:00:42.500 --> 00:00:45.065 line:5%
+Limitamos la búsqueda al equipo de entrenamiento.
+
+00:00:45.100 --> 00:00:47.965 line:5%
+Activamos y desactivamos las reglas por separado.
+
+00:00:48.000 --> 00:00:50.065 line:5%
+Abrimos las condiciones de VSS-DELETE.
+
+00:00:50.100 --> 00:00:53.315 line:5%
+Precisamos el filtro con «delete shadows».
+
+00:00:53.350 --> 00:00:56.965 line:5%
+Revisamos las reglas de servicios, scripts y tareas.
+
+00:00:57.000 --> 00:00:59.765 line:5%
+En Windows, wininit.exe suele iniciar LSASS.
+
+00:00:59.800 --> 00:01:02.515 line:5%
+En Linux, seguimos systemd y la sesión SSH.
+
+00:01:02.550 --> 00:01:05.215 line:5%
+Editamos los padres previstos o los hijos permitidos.
+
+00:01:05.250 --> 00:01:08.665 line:5%
+Revisamos si un servidor web lanza un intérprete.
+
+00:01:08.700 --> 00:01:11.815 line:5%
+Fijamos el inicio del caso y dejamos abierto el final.
+
+00:01:11.850 --> 00:01:14.815 line:5%
+Comparamos los procesos y las parejas de padre e hijo.
+
+00:01:14.850 --> 00:01:17.465 line:5%
+Diez días de muestras de Sysmon en TRAINING-01.
+
+00:01:17.500 --> 00:01:19.965 line:5%
+Cinco eventos coinciden con cinco reglas.
+
+00:01:20.000 --> 00:01:22.715 line:5%
+Antes del corte, 0 de 31 inicios eran de PING.EXE.
+
+00:01:22.750 --> 00:01:25.365 line:5%
+En el caso ya son 254 de 586, un 43,3 %.
+
+00:01:25.400 --> 00:01:28.315 line:5%
+Ambas filas describen los mismos 254 inicios desde cmd.exe.
+
+00:01:28.350 --> 00:01:31.415 line:5%
+Otra regla detecta un intento de borrar copias de sombra.
+
+00:01:31.450 --> 00:01:34.665 line:5%
+Leemos la orden que registró Sysmon.
+
+00:01:34.700 --> 00:01:38.065 line:5%
+La solicitud de borrado consta en el registro. Falta verificar el resultado.
+
+00:01:38.100 --> 00:01:41.415 line:5%
+Seguimos el rastro de vssadmin.exe hasta PowerShell.
+
+00:01:41.450 --> 00:01:44.715 line:5%
+Añadimos título, logotipo y hora UTC original.
+
+00:01:44.750 --> 00:01:47.495 line:5%
+Exportamos en GIF o en MP4 Full HD.
+
+00:01:47.530 --> 00:01:54.285 line:5%
+Las tres ramas parten del mismo PowerShell.
+
+00:01:54.320 --> 00:01:57.965 line:5%
+CAAREA · weinvestigateanything.com

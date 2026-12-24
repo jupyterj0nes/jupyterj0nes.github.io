@@ -8,11 +8,12 @@ order: 330
 lang: en
 ref: linux-process-accounting-pacct
 tags: [linux, pacct, execution, artifacts]
-description: "Linux process accounting: where the pacct file is, the fields of an acct_v3 record, what the AFORK, ASU, ACORE and AXSIG flags mean, why there are no arguments and no path, and how caarea reads it."
+description: "Interpreting the user, short command name, timing and parent fields in Linux accounting records."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Process accounting is a kernel feature. When it is on, the kernel appends a fixed-size record to a file each time a process ends. It answers one question: **which commands ran on this host, as which user id, with which PID and parent PID, starting when**. It covers every process, including the ones started by scripts, cron and services. It gives the command name only: no arguments and no path.
+A server process running for weeks may still be missing from pacct. The kernel writes the accounting record on exit. I also check the UAC process listing for programs still running.
 
 ## Where it lives
 
@@ -56,7 +57,7 @@ Two facts about time and name:
 - The record is written when the process **ends**, but `ac_btime` is when it **started**. Records are in the file in order of end; a timeline orders them by start. The precision is one second.
 - `ac_comm` is the kernel's command name of the process. The kernel keeps at most 15 characters of it, so a longer name is cut. A process can change its own name.
 
-## What you can state and what you cannot
+## Which processes are missing from accounting?
 
 You can state:
 
@@ -113,7 +114,7 @@ How to read it:
 - `parentprocessname` is the parent PID. When the record of PID 2101 is in the timeline too, caarea adds its command name there.
 - `ForkNoExec: false` says the process did call exec: `curl` is the program that ran, not an inherited name.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea reads the files named `pacct` or `acct` and their rotated copies (`pacct.1`, also compressed with gzip, xz or bzip2). It cuts the file into 64-byte records and decodes each one according to `ac_version`:
 
@@ -130,7 +131,7 @@ Both byte orders are read. A record with a zero start time or an empty command n
 caarea -d <folder> -o timeline.csv
 ```
 
-The rest of the sources and options are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+The rest of the sources and options are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -144,3 +145,5 @@ The rest of the sources and options are in [caarea: what ran on that machine](/e
 | **Flags** | `AFORK` 0x01, `ASU` 0x02, `ACORE` 0x08, `AXSIG` 0x10 |
 | **Live tools** | `lastcomm`, `sa`, `dump-acct` |
 | **caarea `artifact`** | `linux:process:pacct` |
+
+**References** · [acct(5)](https://man7.org/linux/man-pages/man5/acct.5.html)

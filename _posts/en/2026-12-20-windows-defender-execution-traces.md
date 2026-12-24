@@ -8,11 +8,12 @@ order: 170
 lang: en
 ref: windows-defender-execution-traces
 tags: [windows, defender, execution, artifacts]
-description: "Reference page for Microsoft Defender as an execution source: Operational events 1006-1008, 1015, 1116-1119, 5001 and 5007, and the MPLog support logs, with what each proves and how caarea writes them."
+description: "How to identify the detected object, associated process and recorded antivirus action."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Microsoft Defender Antivirus writes down what it detects, what it does about it and when its protection is changed. It also keeps text support logs that name processes it worked for, with their PID. An analyst uses both for one question: **which file or process did Defender see on this host, when, and was Defender switched off or told to ignore a path**.
+A process name in MPLog may identify the application that triggered a scan. Before reporting a detection, I look for the object, the threat identifier and the action Defender recorded.
 
 ## Where it lives
 
@@ -47,7 +48,7 @@ The MPLog files hold many kinds of lines. Three are useful for execution:
 - **Blocks between `BEGIN BM telemetry` and `END BM telemetry`**. A behaviour-monitoring report about one process: `ImagePath`, `ProcessID`, `ProcessCreationTime`, the name of the report and its signature id.
 - **Detection lines** (they start with `DETECTION` or contain `Threat Name`), with the threat and the `file:` path.
 
-## What you can state and what you cannot
+## Scanning, detection and action
 
 You can state:
 
@@ -88,7 +89,7 @@ timestamp                    artifact                processname             pid
 
 The first row is dated with the `ProcessCreationTime` of the block: `rc.exe`, PID 4242, started at 08:59:40 UTC. The time at which Defender wrote the report is inside the text, in the local time of the host. The second row is dated with the time of its log line: the process was running at 09:01:02.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 `artifact` values: `evtx:defender:<id>` for 1006, 1007, 1008, 1015, 1116, 1117, 1118, 1119, 5001 and 5007; and from the support logs `defender:mplog:process`, `defender:mplog:bm` and `defender:detection`.
 
@@ -102,7 +103,7 @@ The first row is dated with the `ProcessCreationTime` of the block: `rc.exe`, PI
 caarea -d <folder> -o timeline.csv
 ```
 
-More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+More in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -116,3 +117,5 @@ More in [caarea: what ran on that machine](/en/tools/caarea-execution/).
 | Support logs | `C:\ProgramData\Microsoft\Windows Defender\Support\MPLog-*.log`, `MPDetection-*.log` |
 | A detection is not an execution | `Process Name` is the process that touched the file |
 | caarea `artifact` | `evtx:defender:<id>`, `defender:mplog:process`, `defender:mplog:bm`, `defender:detection` |
+
+**References** · [Defender](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)

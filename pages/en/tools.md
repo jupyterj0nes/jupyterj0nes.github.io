@@ -13,7 +13,7 @@ tools:
   - name: caarea
     img: caarea.webp
     q: "What ran?"
-    text: "Every program execution, from more than 60 sources, with the process tree."
+    text: "Execution evidence, timelines and process trees on Windows and Linux."
   - name: faramir
     img: faramir.svg
     q: "What persists?"
@@ -62,7 +62,7 @@ groups:
   - title: "caarea: what ran"
     section: caarea
     anchor: caarea
-    text: "Every program execution on Windows and Linux, from more than 60 sources, with the process tree rebuilt."
+    text: "From a disk image to a process tree. [Watch the demo](/en/tools/caarea-execution/) · [Execution reference](/en/artifacts/#execution)"
     links:
       - title: "Code and documentation, on GitHub"
         url: "https://github.com/jupyterj0nes/caarea"

@@ -8,11 +8,12 @@ order: 300
 lang: en
 ref: linux-auditd-execve
 tags: [linux, auditd, execution, artifacts]
-description: "How the Linux audit log records program executions: the SYSCALL, EXECVE, CWD and PROCTITLE records of one event, auid against uid, hex-encoded arguments, the rule that has to exist, and how caarea reads it."
+description: "Join SYSCALL, EXECVE, CWD and PROCTITLE to recover arguments and check the syscall result."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-The Linux audit subsystem writes a record when a process makes a system call that a rule asks to log. With a rule on `execve`, every program start is logged with its full argument list. It answers one question: **which program ran, with which arguments, started by which login user, at which millisecond**. No other standard Linux source gives all four.
+I group audit records by event identifier when reconstructing execve. Sorting by whole seconds can mix arguments from simultaneous calls.
 
 ## Where it lives
 
@@ -31,7 +32,7 @@ A running daemon is not enough. Executions are logged only when a rule asks for 
 -a always,exit -F arch=b32 -S execve -k exec
 ```
 
-Without these rules the log has logins, `sudo` commands and service starts, and no `EXECVE` records. Check the rules first (`auditctl -l` on a live host, the rules files in an image).
+Check the active audit policy and retention before interpreting a gap. Other rules can also cover execve.
 
 ## What it records
 
@@ -58,7 +59,7 @@ Two variants of the format:
 
 `sudo` writes one more record, `USER_CMD`, with the working directory and the command it was asked to run. It exists without any `execve` rule.
 
-## What you can state and what you cannot
+## Checking the result of execve
 
 You can state:
 
@@ -103,7 +104,7 @@ How to read them:
 - `processname` is `exe`, the real path of the binary. `parentprocessname` is the parent PID. When the row of that PID is in the timeline, caarea adds its name.
 - The `user_cmd` row is what `sudo` was asked to run, with the command decoded from hexadecimal.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea reads `audit.log` and its rotated copies (`audit.log.1`, also compressed with gzip, xz or bzip2), with or without the `node=` prefix. It groups `SYSCALL`, `EXECVE`, `CWD` and `PROCTITLE` by event identifier and writes one row per `execve` or `execveat` call. The command line is the `EXECVE` arguments; if the event has none, the decoded `PROCTITLE`; if it has neither, `exe`. A failed call ends in `(FAILED)`.
 
@@ -124,7 +125,7 @@ When `auditd` is not running and the systemd journal received the audit records,
 caarea -d <folder> -o timeline.csv
 ```
 
-The rest of the sources and options are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+The rest of the sources and options are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -138,3 +139,5 @@ The rest of the sources and options are in [caarea: what ran on that machine](/e
 | **`auid`** | Login user, unchanged by `sudo` and `su`; `4294967295` = no login session |
 | **Retention** | `max_log_file` × `num_logs` in `auditd.conf` |
 | **caarea `artifact`** | `linux:audit:execve`, `linux:audit:user_cmd` and the others in the table above |
+
+**References** · [ausearch(8)](https://man7.org/linux/man-pages/man8/ausearch.8.html) · [execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html)

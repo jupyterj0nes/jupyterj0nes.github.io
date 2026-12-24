@@ -8,11 +8,12 @@ order: 70
 lang: en
 ref: windows-jump-lists-lnk
 tags: [windows, jumplists, execution, artifacts]
-description: "Reference page for Jump Lists (automatic and custom destinations) and LNK shortcuts: where they are, what each one stores, which timestamp means what, and what a row proves."
+description: "Follow a document from its application to the target path retained in a shell link."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-A LNK file is a shortcut: a small file that points to a target (a file, a folder, a program) and keeps data about it. A Jump List is the list of recent and pinned items that Windows shows for an application on the taskbar; inside, it is a set of LNK structures. The question they answer is: **which application did this user use to open which file or folder, and when?**
+The document is gone but its path survives inside a shortcut. Before dating an open, check whether the LNK stood alone or came from a Jump List, and who maintained that list.
 
 ## Where it lives
 
@@ -58,7 +59,7 @@ Which timestamp means what:
 - Modification time of a `.lnk` file in `Recent`: when the shortcut was last rewritten, that is, the last time the target was opened through the shell.
 - Times inside the LNK: they belong to the target file, not to the opening.
 
-## What you can state and what you cannot
+## Target times and shortcut times
 
 You can state:
 
@@ -94,7 +95,7 @@ How to read them:
 - Second row. The shortcut in `Recent` for the same file. Its file time matches the first row: both describe the same opening.
 - Third row. A shortcut on alice's desktop named `Invoice.pdf.lnk`. Its target is not a PDF: it is `cmd.exe` with arguments that start a hidden PowerShell script. `machine: desktop-7k2q` is not WS01: the shortcut was built on another machine. The row time is the time of the `.lnk` file on WS01. This row does not prove that alice clicked it; look for `cmd.exe` and `powershell.exe` right after 09:31:47 in the other artifacts.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 [caarea](/en/tools/caarea-execution/) reads every `*.automaticDestinations-ms`, `*.customDestinations-ms` and `*.lnk` file it finds in the folder. It writes:
 
@@ -122,3 +123,5 @@ caarea -d <folder> -o timeline.csv
 | Proves | The user opened the target with that application |
 | User | Owner of the profile |
 | caarea `artifact` | `jumplist:automatic`, `jumplist:custom`, `lnk` |
+
+**References** · [JLECmd](https://github.com/EricZimmerman/JLECmd)

@@ -8,11 +8,12 @@ order: 170
 lang: es
 ref: windows-defender-execution-traces
 tags: [windows, defender, ejecucion, artefactos]
-description: "Página de referencia de Microsoft Defender como fuente de ejecución: los eventos Operational 1006-1008, 1015, 1116-1119, 5001 y 5007, y los registros de soporte MPLog, con lo que demuestra cada uno y cómo los escribe caarea."
+description: "Cómo distinguir el objeto detectado, el proceso asociado y la respuesta registrada por el antivirus."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Microsoft Defender Antivirus anota lo que detecta, lo que hace con ello y cuándo se cambia su protección. Además guarda unos registros de soporte en texto que nombran procesos para los que trabajó, con su PID. El analista usa las dos fuentes para una pregunta: **qué fichero o proceso vio Defender en este equipo, cuándo, y si alguien desactivó Defender o le ordenó ignorar una ruta**.
+Un nombre de proceso en MPLog puede pertenecer a la aplicación que provocó el análisis. Antes de informar de una detección busco el objeto, el identificador de amenaza y la acción que registró Defender.
 
 ## Dónde está
 
@@ -47,7 +48,7 @@ Los ficheros MPLog contienen muchos tipos de línea. Tres sirven para ejecución
 - **Bloques entre `BEGIN BM telemetry` y `END BM telemetry`**. Un informe de monitorización de comportamiento sobre un proceso: `ImagePath`, `ProcessID`, `ProcessCreationTime`, el nombre del informe y el id de su firma.
 - **Líneas de detección** (empiezan por `DETECTION` o contienen `Threat Name`), con la amenaza y la ruta `file:`.
 
-## Qué se puede afirmar y qué no
+## Análisis, detección y respuesta
 
 Se puede afirmar:
 
@@ -88,7 +89,7 @@ timestamp                    artifact                processname             pid
 
 La primera fila lleva la fecha del `ProcessCreationTime` del bloque: `rc.exe`, PID 4242, arrancó a las 08:59:40 UTC. La hora a la que Defender escribió el informe va dentro del texto, en la hora local del equipo. La segunda fila lleva la fecha de su línea de log: el proceso estaba en ejecución a las 09:01:02.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 Valores de `artifact`: `evtx:defender:<id>` para 1006, 1007, 1008, 1015, 1116, 1117, 1118, 1119, 5001 y 5007; y de los registros de soporte, `defender:mplog:process`, `defender:mplog:bm` y `defender:detection`.
 
@@ -102,7 +103,7 @@ Valores de `artifact`: `evtx:defender:<id>` para 1006, 1007, 1008, 1015, 1116, 1
 caarea -d <carpeta> -o timeline.csv
 ```
 
-Más en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+Más en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -116,3 +117,5 @@ Más en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
 | Registros de soporte | `C:\ProgramData\Microsoft\Windows Defender\Support\MPLog-*.log`, `MPDetection-*.log` |
 | Una detección no es una ejecución | `Process Name` es el proceso que tocó el fichero |
 | `artifact` en caarea | `evtx:defender:<id>`, `defender:mplog:process`, `defender:mplog:bm`, `defender:detection` |
+
+**Referencias** · [Defender](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)

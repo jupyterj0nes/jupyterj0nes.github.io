@@ -1,0 +1,17 @@
+{% assign records = site.pages | where: 'layout', 'caarea-source' | where: 'lang', page.lang | sort: 'title' %}
+<div class="ca-index" data-ca-index>
+  <fieldset hidden>
+    <legend>{% if page.lang == 'es' %}Buscar en las fichas de ejecución{% else %}Search the execution reference{% endif %}</legend>
+    <input type="search" aria-label="{% if page.lang == 'es' %}Buscar por artefacto, ruta o evento{% else %}Search by artifact, path or event{% endif %}" placeholder="4688, UserAssist, .bash_history…" autocomplete="off">
+    <button type="button" value="all" aria-pressed="true">{% if page.lang == 'es' %}Todos{% else %}All{% endif %}</button>
+    <button type="button" value="Windows" aria-pressed="false">Windows</button>
+    <button type="button" value="Linux" aria-pressed="false">Linux</button>
+    <output aria-live="polite"></output>
+  </fieldset>
+  <div class="ca-grid" tabindex="0" role="region" aria-label="{% if page.lang == 'es' %}Fichas individuales{% else %}Individual references{% endif %}">
+    {% for item in records %}
+    <a href="{{ item.url }}" data-os="{{ item.system }}" data-key="{{ item.source_path | escape }} {{ item.search_ids }} {{ item.artifacts | join: ' ' | escape }}"><small>{{ item.system }}</small>{{ item.title | escape }}</a>
+    {% endfor %}
+  </div>
+</div>
+<h3>{% if page.lang == 'es' %}Guías con ejemplos{% else %}Guides with worked examples{% endif %}</h3>

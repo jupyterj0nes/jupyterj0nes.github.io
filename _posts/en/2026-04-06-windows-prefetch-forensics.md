@@ -8,15 +8,25 @@ order: 10
 lang: en
 ref: windows-prefetch
 tags: [windows, prefetch, execution, artifacts]
-description: "A deep dive into Windows Prefetch files — what they store, where to find them, and what they tell us during an investigation."
+description: "Read the run count, retained timestamps, volume and file references in a Windows Prefetch file."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Prefetch files are one of the most valuable artifacts in Windows forensics. They provide evidence of **program execution**, including timestamps, run counts, and referenced files.
+The CAAREA reader test uses a PF with seven launches and only two retained timestamps. It illustrates how much you can miss by counting rows in a CSV.
 
-## What is Prefetch?
+## Two timestamps for seven launches
 
-Prefetch is a performance optimization feature that monitors application loading patterns. Every time an executable runs, Windows creates (or updates) a `.pf` file in `C:\Windows\Prefetch\`.
+With Prefetch enabled, I look for `.pf` files in `C:\Windows\Prefetch`. I process the directory with `caarea -d Prefetch -o pf.csv`. CAAREA writes one row per retained timestamp. Here is a projection of the first row in the reader’s [regression test](https://github.com/jupyterj0nes/caarea/blob/3fc5724d4922bde3fb68ce866e144653b2c2a3fd/src/parsers/windows/prefetch.rs#L240-L260).
+
+~~~text
+timestamp      2024-03-18T12:52:11.000000Z
+artifact       prefetch
+processname    \VOLUME{guid}\TEMP\CAAREA-TEST.EXE
+commandline    Prefetch run 2 of 2 recorded (run count 7)…
+~~~
+
+The reader composes the text in `commandline`. Look for the original arguments, account and parent in [Sysmon](/en/artifacts/windows-sysmon-execution/) or 4688.
 
 ## File Format
 
@@ -65,12 +75,9 @@ PECmd.exe -d "C:\Windows\Prefetch" --csv "C:\output" --csvf prefetch_results.csv
 - **What files did it access?** The referenced files list can reveal lateral movement, data staging, or exfiltration paths.
 - **Was it run from a USB?** Volume serial numbers in the Prefetch data can indicate removable media.
 
-## Limitations
+## Coverage
 
-- On Windows 10/11 Prefetch stays **enabled on SSDs too**. In some earlier Windows versions it was disabled by default when the disk was an SSD.
-- Maximum of **1024 Prefetch files** since Windows 8 (128 on Windows 7 and earlier). Once the limit is reached, older ones get deleted.
-- Only available on **Windows client** editions (not Server by default).
-- Timestamps can be manipulated via timestomping, but the Prefetch metadata itself is harder to forge.
+Check the host’s Prefetch settings. Collection may be disabled, particularly on servers. Older files can also rotate out. For a missing PF, check the USN journal and process creation records.
 
 ## Quick Reference
 
@@ -79,4 +86,4 @@ PECmd.exe -d "C:\Windows\Prefetch" --csv "C:\output" --csvf prefetch_results.csv
 - **Registry key to check status:** `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters`
   - `EnablePrefetcher = 3` → Enabled for both applications and boot
 
-> Prefetch files are your first stop when answering the fundamental forensic question: *"Did this program run on this system?"*
+**References** · [libyal · libscca](https://github.com/libyal/libscca)

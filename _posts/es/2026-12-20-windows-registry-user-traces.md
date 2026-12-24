@@ -8,11 +8,12 @@ order: 80
 lang: es
 ref: windows-registry-user-traces
 tags: [windows, registry, ejecucion, artefactos]
-description: "Página de referencia de diez rastros pequeños de ejecución y uso en el registro de cada usuario: dónde está cada clave, qué guarda, qué hora tiene y qué puedes afirmar con ella."
+description: "RunMRU, RecentDocs, MuiCache y otras huellas de interacción en NTUSER.DAT y UsrClass.dat."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Además de UserAssist, los hives de un usuario contienen varias claves pequeñas que Windows y Office escriben mientras el usuario trabaja. Juntas responden: **¿qué tecleó, abrió, buscó y permitió este usuario?** Esta página cubre diez.
+Un nombre escrito en el buscador del Explorador puede acabar en WordWheelQuery aunque no exista ningún fichero con ese nombre. Para seguir el rastro, separo búsquedas, rutas tecleadas y documentos recientes.
 
 ## Dónde están
 
@@ -48,7 +49,7 @@ Todas las rutas están dentro de `NTUSER.DAT` (`C:\Users\<usuario>\NTUSER.DAT`),
 
 La distinción importante es la última columna. Una clave de registro tiene una sola hora de última escritura (la «hora de la clave»). Cuando una lista tiene diez entradas y una hora, **la hora es solo de la entrada más reciente** (posición 0). Las otras nueve ocurrieron antes, en un momento desconocido.
 
-## Qué puedes afirmar y qué no
+## Buscar un fichero y abrirlo dejan huellas distintas
 
 Puedes afirmar:
 
@@ -82,7 +83,7 @@ Cómo leerlas:
 - Fila 3. A las 09:10:22 alice pulsó Habilitar contenido en `invoice.docm` en Word. La hora es la del propio registro. Si Word lanza un proceso hijo justo después, esta fila es la causa.
 - Fila 4. `update.exe`, en la carpeta Temp de alice, usó el micrófono de 09:16:05 a 09:19:30. Cuando no hay hora de fin, el texto dice `until still in use`.
 
-## Cómo los lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) lee cada `NTUSER.DAT` y `UsrClass.dat`, aplica los transaction logs y escribe una fila por entrada:
 
@@ -112,3 +113,5 @@ caarea -d <carpeta> -o timeline.csv
 | Qué aplicaciones usó, con contadores | FeatureUsage, RecentApps | `registry:featureusage`, `registry:recentapps` |
 | Qué programa usó el micrófono o la cámara | CapabilityAccessManager | `registry:capability_access` |
 | Habilitó el usuario las macros | TrustRecords | `registry:msoffice:trustrecords` |
+
+**Referencias** · [RegistryPlugins](https://github.com/EricZimmerman/RegistryPlugins)

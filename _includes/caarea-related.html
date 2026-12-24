@@ -1,0 +1,9 @@
+{% assign refs = site.pages | where: 'guide_ref', page.ref | where: 'lang', page.lang | sort: 'title' %}
+{% if refs.size > 0 %}
+<nav class="ca-route" aria-label="CAAREA">
+  <strong>{% if page.lang == 'es' %}Fichas de CAAREA{% else %}CAAREA field notes{% endif %}</strong>
+  {% for entry in refs %}<a href="{{ entry.url }}">{{ entry.title | escape }}</a>{% endfor %}
+  <a href="/{{ page.lang }}/artifacts/#execution">{% if page.lang == 'es' %}Índice completo{% else %}Full index{% endif %}</a>
+  <a href="/{{ page.lang }}/tools/caarea-execution/">{% if page.lang == 'es' %}Ver la demo{% else %}Watch the demo{% endif %}</a>
+</nav>
+{% endif %}

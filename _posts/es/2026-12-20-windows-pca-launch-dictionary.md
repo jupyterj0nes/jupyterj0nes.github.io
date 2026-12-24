@@ -8,11 +8,12 @@ order: 90
 lang: es
 ref: windows-pca-launch-dictionary
 tags: [windows, pca, ejecucion, artefactos]
-description: "Página de referencia de los ficheros de texto del Program Compatibility Assistant de Windows 11 22H2 y posteriores: dónde están, el formato de cada línea, qué significa la hora y qué prueba una fila."
+description: "Rutas y horas que conservan PcaAppLaunchDic.txt y PcaGeneralDb en Windows 11."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-El Program Compatibility Assistant (PCA) es el servicio de Windows (`PcaSvc`) que vigila los programas en busca de problemas de compatibilidad. Desde Windows 11 22H2 escribe lo que ve en ficheros de texto plano. La pregunta que responden es: **¿qué ejecutable se lanzó, desde qué ruta completa y cuándo fue la última vez?** No necesitan parser: se leen con un editor de texto.
+En Windows 11 compruebo el nombre del fichero antes de ordenar las horas de PCA. Una entrada del diccionario de lanzamientos y un registro de salida pueden corresponder al mismo proceso.
 
 ## Dónde está
 
@@ -60,7 +61,7 @@ Es un diccionario: la ruta es la clave. Un lanzamiento nuevo de la misma ruta su
 | Id de programa | Identificador del programa, del mismo tipo que usa Amcache |
 | Mensaje | Texto del evento, por ejemplo `Abnormal process exit with code 0x1` |
 
-## Qué puedes afirmar y qué no
+## ¿La hora de PCA indica un inicio o una salida?
 
 Puedes afirmar:
 
@@ -97,7 +98,7 @@ Cómo leerlas:
 - Tercera fila. De `PcaGeneralDb0.txt`. A las 09:13:05 PCA registró que `helper.exe` terminó con el código de salida `0x1`. El proceso se ejecutó y terminó de forma anómala. La ruta empieza por `%programfiles%` y va en minúsculas, tal como la escribe el fichero. El texto lleva, en orden: la etiqueta que caarea da al tipo de registro, nombre de producto, empresa, versión, id de programa y el mensaje. El mensaje aparece una segunda vez detrás de `exit`.
 - `parentprocessname` es `PcaSvc` en todas las filas. Es el servicio que registró el evento, no el padre real del proceso.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) reconoce los ficheros por su nombre: `PcaAppLaunchDic.txt` y cualquier `PcaGeneralDb*.txt`. Parte cada línea por la barra vertical, convierte la hora al formato del timeline y escribe una fila por línea. Las líneas sin una hora válida se omiten.
 
@@ -125,3 +126,5 @@ caarea -d <carpeta> -o timeline.csv
 | Usuario | No se registra |
 | Historial | Solo el último lanzamiento por ruta |
 | `artifact` en caarea | `pca:launch`, `pca:general` |
+
+**Referencias** · [ForensicArtifacts](https://github.com/ForensicArtifacts/artifacts)

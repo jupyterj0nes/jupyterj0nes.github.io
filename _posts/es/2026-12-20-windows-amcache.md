@@ -8,11 +8,12 @@ order: 30
 lang: es
 ref: windows-amcache
 tags: [windows, amcache, ejecucion, artefactos]
-description: "Página de referencia de Amcache.hve: los dos formatos, los campos de una entrada de fichero, qué cubre el SHA-1, qué significa el timestamp y el antiguo Syscache.hve."
+description: "Las dos estructuras de Amcache, los límites del hash y la relación de Syscache con la MFT."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-`Amcache.hve` es un hive de registro donde Windows mantiene un inventario de los programas, ejecutables, drivers y dispositivos del equipo. De cada ejecutable guarda la ruta y un SHA-1. La pregunta que responde es: **¿qué ejecutable había en esta ruta y cuál era su hash?** Te da el hash de un fichero que quizá ya no existe.
+En la demo hay 133 entradas de fichero en Amcache y 49 de programa. Antes de buscar el hash de un ejecutable separo esas dos clases de inventario y compruebo el tamaño del binario.
 
 ## Dónde está
 
@@ -59,7 +60,7 @@ Timestamps:
 - `LinkDate`: cuándo se compiló el binario. Viene del propio fichero y se puede falsificar.
 - Formato antiguo, valores `11` y `12`: fechas del fichero en disco.
 
-## Qué puedes afirmar y qué no
+## Qué cubre el SHA-1 de Amcache
 
 Puedes afirmar:
 
@@ -95,7 +96,7 @@ Cómo leerlas:
 
 Siguiente paso con la primera fila: busca el SHA-1 en tus fuentes de inteligencia y después busca la misma ruta en Prefetch, BAM y los registros de eventos para situar la ejecución en el tiempo.
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 [caarea](/es/tools/caarea-execution/) lee los dos formatos y antes aplica los transaction logs. Escribe una fila por entrada. El valor de `artifact` indica la clase:
 
@@ -124,3 +125,5 @@ caarea escribe estas filas con `artifact` = `registry:syscache`. El timestamp es
 | Prueba ejecución | No. Prueba presencia |
 | Usuario | No se registra |
 | `artifact` en caarea | `registry:amcache:<clase>`, `registry:syscache` |
+
+**Referencias** · [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)

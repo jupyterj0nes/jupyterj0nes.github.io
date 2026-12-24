@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Error Reporting: a crash proves the program ran"
+title: "Identifying a crashed application in Windows Error Reporting"
 date: 2026-12-20 10:00:00 +0100
 category: artifacts
 section: execution
@@ -8,11 +8,12 @@ order: 200
 lang: en
 ref: windows-wer-crash-reports
 tags: [windows, wer, execution, artifacts]
-description: "Report.wer files and the Application Error 1000 and Windows Error Reporting 1001 events: what a crash report records, what it proves about execution, and how caarea reads it."
+description: "Report.wer fields that identify an application, a module and the circumstances of a crash."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-When a program crashes or stops responding, Windows Error Reporting (WER) writes a report file and two events in the Application log. A process has to be running to crash. So each report answers one question: **which program was running at that moment, from which path**. Tools written in a hurry, exploits and injected code crash often, and the report stays on disk after the process is gone.
+The faulting module can be a shared library. In Report.wer I start with the application, path and report identifier before attributing the crash.
 
 ## Where it lives
 
@@ -52,7 +53,7 @@ The events carry the same data in positional fields:
 
 The time of an event is its `TimeCreated`, UTC.
 
-## What you can state and what you cannot
+## Identifying the faulting process
 
 You can state:
 
@@ -117,7 +118,7 @@ How to read it:
 - `parentprocessname` is `WerFault.exe`. It is the component that wrote the report, not the parent of the crashed process.
 - `subject_username` is empty because the report is under `ProgramData`. A report under `C:\Users\alice\AppData\...` gives `alice`.
 
-## How caarea reads it
+## Reading the CAAREA rows
 
 caarea reads every file named `Report.wer`, in `ReportArchive` and `ReportQueue`, system-wide and per user, and the two events of the Application log.
 
@@ -135,7 +136,7 @@ One crash usually gives three rows: one `wer`, one `evtx:1000` and one `evtx:100
 caarea -d <folder> -o timeline.csv
 ```
 
-The rest of the sources and options are in [caarea: what ran on that machine](/en/tools/caarea-execution/).
+The rest of the sources and options are in [CAAREA in two minutes](/en/tools/caarea-execution/).
 
 ## Quick reference
 
@@ -147,3 +148,5 @@ The rest of the sources and options are in [caarea: what ran on that machine](/e
 | **Does not record** | Process start, command line, programs that did not fail |
 | **Off switch** | `HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\Disabled = 1` |
 | **caarea `artifact`** | `wer`, `evtx:1000`, `evtx:1001` |
+
+**References** · [WER](https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting)

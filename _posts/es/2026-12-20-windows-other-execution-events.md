@@ -8,11 +8,12 @@ order: 180
 lang: es
 ref: windows-other-execution-events
 tags: [windows, event-logs, ejecucion, artefactos]
-description: "Página de referencia de las fuentes de eventos menores que muestran ejecución: AppLocker, BITS-Client, Shell-Core, MsiInstaller, Application Error y WER, USER32 1074, Security 4648 y 5145, el borrado de registros 1102 y 104, y SQL Server 15457."
+description: "Guía de consulta de AppLocker, BITS, Shell-Core, Windows Installer y eventos de seguridad."
 comments: true
+last_modified_at: 2026-12-24 12:00:00 +0100
 ---
 
-Los eventos de creación de procesos faltan a menudo: la auditoría estaba desactivada o el registro ya se ha sobrescrito. Otros componentes de Windows escriben un evento cuando se permite ejecutar un programa, se descarga un fichero, algo falla, se instala un paquete o se inicia sesión con otras credenciales. Cada fuente de esta página responde a una parte pequeña de la misma pregunta: **qué se ejecutó en este equipo cuando nada más lo registró**.
+Una descarga de BITS, un bloqueo de AppLocker y un error de aplicación dejan eventos muy distintos. Para ordenar los tres comprobaremos el proveedor, la ruta y el resultado de cada operación.
 
 ## Dónde está y qué registra
 
@@ -44,7 +45,7 @@ Notas sobre el mecanismo de tres de ellas:
 - **El 5145 sobre `IPC$`** muestra la llegada de una ejecución remota. Crear un servicio en remoto abre el pipe `svcctl`. Crear una tarea en remoto abre `atsvc`. PsExec abre pipes cuyo nombre empieza por `PSEXESVC`. El evento da la dirección del cliente.
 - **El 15457 con `xp_cmdshell`** cambiado de 0 a 1 significa que SQL Server ya puede ejecutar comandos del sistema operativo. Esos comandos son hijos de `sqlservr.exe`.
 
-## Qué se puede afirmar y qué no
+## Qué resultado dejó cada proveedor
 
 Se puede afirmar:
 
@@ -80,7 +81,7 @@ Filas reales de las colecciones públicas EVTX-to-MITRE-Attack y DeepBlueCLI, ta
 - Fila 3: `OFFSEC\admmig` borró el registro Security. En una fila 1102 o 104, `processname` es el registro borrado.
 - Fila 4: `rundll32.exe` estaba en ejecución a las 20:11:24 y falló con una violación de acceso (`c0000005`).
 
-## Cómo lo lee caarea
+## Lectura del CSV de CAAREA
 
 Valores de `artifact`: `evtx:applocker:<id>` (8002 a 8007, 8020 a 8022), `evtx:bits:3`, `evtx:bits:4`, `evtx:bits:59`, `evtx:bits:60`, `evtx:shell:9707`, `evtx:shell:9708`, `evtx:msi:<id>` (1033, 1034, 1040, 11707, 11708, 11724), `evtx:1000`, `evtx:1001`, `evtx:1074`, `evtx:4648`, `evtx:5145`, `evtx:1102`, `evtx:104` y `evtx:mssql:15457`.
 
@@ -93,7 +94,7 @@ Valores de `artifact`: `evtx:applocker:<id>` (8002 a 8007, 8020 a 8022), `evtx:b
 caarea -d <carpeta> -o timeline.csv
 ```
 
-Más en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
+Más en [CAAREA en dos minutos](/es/tools/caarea-execution/).
 
 ## Referencia rápida
 
@@ -109,3 +110,5 @@ Más en [caarea: qué se ejecutó en esa máquina](/es/tools/caarea-execution/).
 | El origen de una ejecución remota | Security 5145 sobre `IPC$` |
 | Un registro borrado | Security 1102, System 104 |
 | `xp_cmdshell` activado | SQL Server 15457 |
+
+**Referencias** · [AppLocker](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/using-event-viewer-with-applocker) · [BITS](https://learn.microsoft.com/en-us/windows/win32/bits/about-bits) · [1102](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-1102)

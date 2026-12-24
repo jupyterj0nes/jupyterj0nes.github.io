@@ -10,6 +10,7 @@ lang: en
 ref: tool-family-case
 tags: [masstin, caarea, faramir, allymacb, timeline, dfir]
 description: "One morning of a lab server seen by masstin, caarea, faramir and allymacb at once: what each tool knows, what it does not, and why they all write the same kind of timeline."
+last_modified_at: 2026-12-24 12:00:00 +0100
 comments: true
 image: /assets/images/social/tools.png
 ---
@@ -26,7 +27,7 @@ faramir  -d case/ -o persistence.csv
 allymacb -f case/images/dev-srv01.vmdk -o files.csv
 ```
 
-None needs the image mounted or anything extracted first. caarea, the one that reads the most sources, takes two minutes.
+All four read the exercise data without mounting the image. Processing time depends on the build and hardware.
 
 <figure class="diagram"><img src="/assets/images/diagrams/one-timeline-en.svg" alt="masstin gives the logins. The other three tools write the same kind of file for their own part." loading="lazy"><figcaption>masstin gives the logins. The other three tools write the same kind of file for their own part.</figcaption></figure>
 
@@ -52,8 +53,8 @@ They all write the time in UTC and in the same format, so it is enough to filter
 |---|---|---|
 | 08:32:42.486 | masstin | `Administrator` logs on over SSH |
 | 08:32:43.677 | allymacb | `C:\Users\Public\update.bat` is born |
-| 08:32:43.677 | caarea, faramir | Run key `Updater` → `update.bat` |
-| 08:32:43.693 | caarea | `schtasks /create /tn "RF Updater" /tr C:\Users\Public\update.bat /sc daily`, typed by `Administrator` |
+| 08:32:43.677 | faramir | Run key `Updater` → `update.bat` |
+| 08:32:43.693 | caarea | `schtasks /create /tn "RF Updater" /tr C:\Users\Public\update.bat /sc daily`, under the account `Administrator` |
 | 08:32:43.755 | allymacb | `invoice.pdf.exe` is born, with a 2018 modification time |
 | 08:32:43.824 | caarea | `invoice.pdf.exe` runs, launched by `powershell.exe` |
 | 08:34:55.753 | masstin | `ryan.devlead` logs on over RDP from `10.10.0.37` |
@@ -64,11 +65,11 @@ Read from top to bottom they are no longer three leads. Someone comes in over SS
 
 ## What each knows, and what it does not
 
-The interesting thing about the table is that nearly every row could only come from one tool. Only two overlap: the Run key, which caarea and faramir both see in the registry, and the deletion, which caarea and allymacb both see in the disk's journal.
+[Faramir](/en/tools/faramir-persistence/) reads the Run value. Two minutes later CAAREA records `explorer.exe` starting the command interpreter for the script. Both CAAREA and allymacb see the deletion because both read the USN journal.
 
 - **masstin** knows who was inside and from where. It does not know what they did.
 - **caarea** knows what ran, with which command line and who the parent was. It knows the binary hung from `sshd.exe`. It does not know which machine that session was opened from.
-- **faramir** knows the script will keep running tomorrow at 03:00 and every time someone logs on. It does not know whether it ever ran.
+- **Faramir** identifies the script scheduled for 03:00 and the logon command. Check the outcome in other records.
 - **allymacb** knows when each file reached the disk, that one lies about its date and that it was later deleted. It does not know who brought it.
 
 masstin's two sessions are what turn a list of artefacts into a sequence with an author: the SSH one explains who planted, and the RDP one explains why `update.bat` ran under an account that had nothing to do with it.
@@ -91,6 +92,6 @@ The last two columns belong to the analyst and no tool writes in them. What is m
 
 Today that table is made by hand: four CSVs open and the same time filter in each. It works, and it is far better than four different formats, but it is work.
 
-The tool that launches all of them over a case, puts them together and lets you jump from an execution row to the session that was open at that moment is in preparation. Until then, [masstin](/en/tools/masstin-viewer/)'s viewer covers the logins, and the others are read in any CSV viewer.
+I use the [CAAREA Timeline](/en/tools/caarea-timeline/) for process ancestry and the [masstin viewer](/en/tools/masstin-viewer/) for sessions.
 
 And a warning about the example: this case is clean because it is a lab. A real server has years of activity around those three minutes, and each tool's hunt brings more noise than shows here. Each article tells its own. What does carry over as is to a real case is the method: a lead in one timeline, the same minute in the other three.

@@ -1,0 +1,433 @@
+[
+  {
+    "es": "Inicios de proceso",
+    "en": "Process starts",
+    "total": 749,
+    "rows": [
+      {
+        "label": "evtx:sysmon:1",
+        "ref": "windows-sysmon",
+        "count": 617
+      },
+      {
+        "label": "linux:journal:process",
+        "ref": "linux-journal",
+        "count": 81
+      },
+      {
+        "label": "evtx:4688",
+        "ref": "windows-security-4688",
+        "count": 34
+      },
+      {
+        "label": "defender:mplog:process",
+        "ref": "windows-defender-mplog",
+        "count": 15
+      },
+      {
+        "label": "evtx:sysmon:5",
+        "ref": "windows-sysmon",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "es": "Órdenes y scripts",
+    "en": "Commands and scripts",
+    "total": 2340,
+    "rows": [
+      {
+        "label": "evtx:600",
+        "ref": "windows-powershell-engine",
+        "count": 1526
+      },
+      {
+        "label": "evtx:powershell:4104",
+        "ref": "windows-powershell-events",
+        "count": 508
+      },
+      {
+        "label": "evtx:400",
+        "ref": "windows-powershell-engine",
+        "count": 215
+      },
+      {
+        "label": "evtx:powershell:53504",
+        "ref": "windows-powershell-events",
+        "count": 66
+      },
+      {
+        "label": "evtx:800",
+        "ref": "windows-powershell-engine",
+        "count": 13
+      },
+      {
+        "label": "evtx:powershell:4100",
+        "ref": "windows-powershell-events",
+        "count": 6
+      },
+      {
+        "label": "evtx:powershell:4103",
+        "ref": "windows-powershell-events",
+        "count": 4
+      },
+      {
+        "label": "linux:cloud_init:command",
+        "ref": "linux-cloud-init",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "es": "Huellas de ejecución",
+    "en": "Traces of a run",
+    "total": 803,
+    "rows": [
+      {
+        "label": "srum:app_resource",
+        "ref": "windows-srum-resource",
+        "count": 386
+      },
+      {
+        "label": "registry:shimcache",
+        "ref": "windows-shimcache",
+        "count": 167
+      },
+      {
+        "label": "registry:amcache:file",
+        "ref": "windows-amcache",
+        "count": 133
+      },
+      {
+        "label": "registry:amcache:program",
+        "ref": "windows-amcache-program",
+        "count": 49
+      },
+      {
+        "label": "registry:amcache:device_pnp",
+        "ref": "windows-amcache-device",
+        "count": 42
+      },
+      {
+        "label": "evtx:sysmon:7",
+        "ref": "windows-sysmon",
+        "count": 14
+      },
+      {
+        "label": "registry:bam",
+        "ref": "windows-bam",
+        "count": 6
+      },
+      {
+        "label": "registry:tracing",
+        "ref": "windows-tracing",
+        "count": 3
+      },
+      {
+        "label": "evtx:1001",
+        "ref": "windows-app-error",
+        "count": 1
+      },
+      {
+        "label": "registry:pca_store",
+        "ref": "windows-pca-store",
+        "count": 1
+      },
+      {
+        "label": "wer",
+        "ref": "windows-wer",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "es": "Servicios, tareas y arranque",
+    "en": "Services, tasks, autoruns",
+    "total": 1082,
+    "rows": [
+      {
+        "label": "evtx:wmi:5858",
+        "ref": "windows-wmi-activity",
+        "count": 475
+      },
+      {
+        "label": "evtx:7036",
+        "ref": "windows-service-state",
+        "count": 419
+      },
+      {
+        "label": "linux:journal:systemd_started",
+        "ref": "linux-systemd-start",
+        "count": 52
+      },
+      {
+        "label": "linux:syslog:systemd_started",
+        "ref": "linux-syslog",
+        "count": 48
+      },
+      {
+        "label": "registry:tasks:last_start",
+        "ref": "windows-taskcache",
+        "count": 34
+      },
+      {
+        "label": "evtx:wmi:5857",
+        "ref": "windows-wmi-activity",
+        "count": 33
+      },
+      {
+        "label": "evtx:7045",
+        "ref": "windows-service-install",
+        "count": 9
+      },
+      {
+        "label": "linux:systemd:timer_triggered",
+        "ref": "linux-timer",
+        "count": 8
+      },
+      {
+        "label": "evtx:wmi:5859",
+        "ref": "windows-wmi-activity",
+        "count": 2
+      },
+      {
+        "label": "evtx:wmi:5861",
+        "ref": "windows-wmi-activity",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "es": "Productos de seguridad",
+    "en": "Security products",
+    "total": 47,
+    "rows": [
+      {
+        "label": "evtx:defender:5007",
+        "ref": "windows-defender-events",
+        "count": 27
+      },
+      {
+        "label": "defender:mplog:bm",
+        "ref": "windows-defender-mplog",
+        "count": 20
+      }
+    ]
+  },
+  {
+    "es": "Instalaciones",
+    "en": "Installs",
+    "total": 286,
+    "rows": [
+      {
+        "label": "linux:package:dpkg",
+        "ref": "linux-dpkg",
+        "count": 87
+      },
+      {
+        "label": "registry:installed_program",
+        "ref": "windows-installed-programs",
+        "count": 78
+      },
+      {
+        "label": "evtx:msi:1033",
+        "ref": "windows-msi",
+        "count": 31
+      },
+      {
+        "label": "evtx:msi:1040",
+        "ref": "windows-msi",
+        "count": 31
+      },
+      {
+        "label": "evtx:msi:11707",
+        "ref": "windows-msi",
+        "count": 31
+      },
+      {
+        "label": "evtx:msi:11724",
+        "ref": "windows-msi",
+        "count": 18
+      },
+      {
+        "label": "linux:package:apt",
+        "ref": "linux-apt",
+        "count": 10
+      }
+    ]
+  },
+  {
+    "es": "Ficheros en disco",
+    "en": "Files on disk",
+    "total": 9145,
+    "rows": [
+      {
+        "label": "ntfs:i30:deleted",
+        "ref": "windows-i30",
+        "count": 4690
+      },
+      {
+        "label": "ntfs:usn:file_create",
+        "ref": "windows-usn",
+        "count": 1965
+      },
+      {
+        "label": "ntfs:usn:file_delete",
+        "ref": "windows-usn",
+        "count": 1521
+      },
+      {
+        "label": "ntfs:mft:created",
+        "ref": "windows-mft",
+        "count": 534
+      },
+      {
+        "label": "ntfs:mft:modified",
+        "ref": "windows-mft",
+        "count": 345
+      },
+      {
+        "label": "ntfs:usn:log_cleared",
+        "ref": "windows-usn",
+        "count": 46
+      },
+      {
+        "label": "ntfs:usn:file_modified",
+        "ref": "windows-usn",
+        "count": 17
+      },
+      {
+        "label": "evtx:sysmon:11",
+        "ref": "windows-sysmon",
+        "count": 13
+      },
+      {
+        "label": "ntfs:usn",
+        "ref": "windows-usn",
+        "count": 6
+      },
+      {
+        "label": "ntfs:usn:deleted",
+        "ref": "windows-usn",
+        "count": 6
+      },
+      {
+        "label": "ntfs:usn:renamed",
+        "ref": "windows-usn",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "es": "Sesiones, sistema y otros",
+    "en": "Sessions, system, other",
+    "total": 280,
+    "rows": [
+      {
+        "label": "evtx:403",
+        "ref": "windows-powershell-engine",
+        "count": 163
+      },
+      {
+        "label": "evtx:orphan_record",
+        "ref": "windows-orphan-evtx",
+        "count": 44
+      },
+      {
+        "label": "evtx:mssql:15457",
+        "ref": "windows-sql",
+        "count": 14
+      },
+      {
+        "label": "evtx:sysmon:3",
+        "ref": "windows-sysmon",
+        "count": 12
+      },
+      {
+        "label": "evtx:4648",
+        "ref": "windows-explicit-credentials",
+        "count": 11
+      },
+      {
+        "label": "registry:amcache:device_container",
+        "ref": "windows-amcache-device",
+        "count": 5
+      },
+      {
+        "label": "evtx:104",
+        "ref": "windows-log-clearing",
+        "count": 3
+      },
+      {
+        "label": "evtx:1074",
+        "ref": "windows-boot",
+        "count": 3
+      },
+      {
+        "label": "evtx:12",
+        "ref": "windows-boot",
+        "count": 3
+      },
+      {
+        "label": "evtx:4608",
+        "ref": "windows-boot",
+        "count": 3
+      },
+      {
+        "label": "evtx:7040",
+        "ref": "windows-service-state",
+        "count": 3
+      },
+      {
+        "label": "evtx:7031",
+        "ref": "windows-service-state",
+        "count": 2
+      },
+      {
+        "label": "evtx:sysmon:10",
+        "ref": "windows-sysmon",
+        "count": 2
+      },
+      {
+        "label": "evtx:sysmon:19",
+        "ref": "windows-sysmon-wmi",
+        "count": 2
+      },
+      {
+        "label": "evtx:sysmon:20",
+        "ref": "windows-sysmon-wmi",
+        "count": 2
+      },
+      {
+        "label": "evtx:sysmon:21",
+        "ref": "windows-sysmon-wmi",
+        "count": 2
+      },
+      {
+        "label": "registry:profile_logon",
+        "ref": "windows-profile",
+        "count": 2
+      },
+      {
+        "label": "evtx:1102",
+        "ref": "windows-log-clearing",
+        "count": 1
+      },
+      {
+        "label": "linux:utmp:boot",
+        "ref": "linux-wtmp",
+        "count": 1
+      },
+      {
+        "label": "linux:utmp:runlevel",
+        "ref": "linux-wtmp",
+        "count": 1
+      },
+      {
+        "label": "registry:profile_logoff",
+        "ref": "windows-profile",
+        "count": 1
+      }
+    ]
+  }
+]
