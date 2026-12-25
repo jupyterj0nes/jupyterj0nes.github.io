@@ -59,7 +59,7 @@ def check(site):
             if not any((src or "").endswith(".mp4") for src in page.media):
                 errors.append(f"{card} missing demo")
             for src in page.media:
-                if not src or not (site / src.lstrip("/")).is_file():
+                if not src or not (site / unquote(urlsplit(src).path).lstrip("/")).is_file():
                     errors.append(f"{card} missing media {src}")
             for link in page.leaves:
                 target = urlsplit(link)

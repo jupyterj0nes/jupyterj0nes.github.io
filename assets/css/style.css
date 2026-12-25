@@ -128,24 +128,13 @@ a:hover { color: #f2c27e; }
   height: 64px;
 }
 
-/* Logo — Cooper's coffee cup + wordmark */
+/* Logo */
 .site-logo {
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
 }
-.site-logo .cup {
-  width: 26px;
-  height: 26px;
-  color: var(--amber);
-  flex-shrink: 0;
-  filter: drop-shadow(0 0 7px var(--amber-glow));
-  transition: transform 0.3s ease;
-}
-.site-logo:hover .cup { transform: translateY(-1px) rotate(-3deg); }
-/* The old "???" glyphs collapse into the steam dots if any remain */
-.logo-q { display: none; }
 .logo-name {
   font-family: var(--font-display);
   font-weight: 600;
@@ -727,11 +716,6 @@ a:hover { color: #f2c27e; }
   gap: 9px;
   margin-bottom: 0.7rem;
 }
-.footer-logo .cup {
-  width: 24px; height: 24px;
-  color: var(--amber);
-  filter: drop-shadow(0 0 6px var(--amber-glow));
-}
 .footer-sitename {
   font-family: var(--font-display);
   font-weight: 600;
@@ -819,6 +803,7 @@ a:hover { color: #f2c27e; }
 @media (max-width: 760px) {
   .container, .container-narrow { padding: 0 1.25rem; }
   .header-inner { padding: 0 1.25rem; }
+  .logo-name { font-size: clamp(.85rem, 4.2vw, 1.12rem); }
   .footer-inner { padding: 0 1.25rem; }
   .nav-toggle { display: flex; }
 
@@ -1622,6 +1607,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
 /* Narrow desktops and tablets: keep the menu on one line */
 @media (min-width: 761px) and (max-width: 1080px) {
   .logo-name { white-space: nowrap; font-size: 0.98rem; }
+  .header-inner { padding: 0 1.25rem; }
   .nav-links { gap: 0.1rem; flex-wrap: nowrap; }
   .nav-links > li > a { font-size: 0.76rem; white-space: nowrap; padding-left: 0.45rem; padding-right: 0.45rem; }
   .dropdown-arrow { display: none; }

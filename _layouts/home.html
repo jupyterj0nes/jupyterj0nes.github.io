@@ -14,9 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Libre+Franklin:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
-  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+  {% include site-icons.html %}
   {% seo title=false %}
   {% feed_meta %}
 <style>
@@ -50,6 +48,24 @@
   .sec .go { transition: transform .3s ease }
   .sec:hover .go { transform: translateX(6px) }
   .rise { animation: rise .95s cubic-bezier(.2,.7,.3,1) both }
+  .hero-shade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(100deg, var(--scrim) 24%, transparent 65%);
+  }
+  .hero-intro, .hero-question { text-shadow: 0 1px 4px #050910; }
+  .hero-intro {
+    max-width: 640px; margin: 0 0 20px; color: #d7dfea; font-size: clamp(18px, 1.65vw, 21px);
+    line-height: 1.58; animation-delay: .28s; text-wrap: pretty;
+  }
+  .hero-question {
+    max-width: 660px; margin: 0 0 38px; color: var(--amber);
+    font: italic 400 clamp(21px, 2vw, 25px)/1.4 'Fraunces', serif;
+    animation-delay: .4s; text-wrap: balance;
+  }
+  .hero-question a:is(:hover, :focus-visible) {
+    color: var(--head2); text-decoration: underline; text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+  }
   @keyframes auroradrift { 0%,100% { transform: translateX(-28px) } 50% { transform: translateX(28px) } }
   .aurora { animation: auroradrift 28s ease-in-out infinite; transform-origin: center }
   @keyframes scanmove { 0% { transform: translateY(0); opacity: 0 } 8% { opacity: .55 } 88% { opacity: .55 } 100% { transform: translateY(360px); opacity: 0 } }
@@ -73,9 +89,13 @@
     .wia footer > div { padding-left: 20px !important; padding-right: 20px !important; }
     .wia nav { gap: 9px 14px !important; font-size: 11px !important; }
     .wia h1 { font-size: 42px !important; }
-    .hero { min-height: 560px !important; padding-top: 76px !important; padding-bottom: 84px !important; }
+    .hero { min-height: 560px !important; padding-top: 56px !important; padding-bottom: 106px !important; }
+    .hero-shade { background: linear-gradient(180deg, transparent 10%, rgba(5,9,16,.64) 34%, rgba(5,9,16,.5) 60%, transparent 86%); }
     .hud-readout, .brackets, .grain { display: none !important; }
     .wia article { padding: 30px 24px !important; }
+  }
+  @media (max-width: 580px) {
+    .hero-actions a { width: 100%; justify-content: center; padding-inline: 12px !important; }
   }
   @media (max-width: 400px) {
     .wia h1 { font-size: 36px !important; }
@@ -91,15 +111,10 @@
   </div>
 
   <!-- NAV -->
-  <header class="glass" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 26px; padding: 18px 40px; border-left: 0; border-right: 0; border-top: 0; position: relative; z-index: 5">
+  <header class="glass" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 26px; padding: 10px 40px; border-left: 0; border-right: 0; border-top: 0; position: relative; z-index: 5">
     <a href="{{ '/' | append: lang | append: '/' | relative_url }}" style="display: flex; align-items: center; gap: 12px">
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" style="color: var(--amber); filter: drop-shadow(0 0 5px var(--amber-glow))" aria-hidden="true">
-        <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.85"><path d="M11 5 q -2.4 -2.6 0 -5"></path><path d="M16 5 q -2.4 -2.6 0 -5"></path></g>
-        <path d="M4.5 11 h16 v5 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 Z" fill="currentColor"></path>
-        <path d="M20.5 12.5 h2.6 a3.4 3.4 0 0 1 0 6.8 H20.5" fill="none" stroke="currentColor" stroke-width="2"></path>
-        <path d="M3 27.5 h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-      </svg>
-      <span style="font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; letter-spacing: .04em; color: var(--ink)">We Investigate Anything</span>
+      {% include cooper.html %}
+      <span style="font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(16px, 5vw, 19px); letter-spacing: .02em; color: var(--ink)">We Investigate Anything</span>
     </a>
     <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 12.5px; letter-spacing: .13em; text-transform: uppercase">
       <a href="{{ '/' | append: lang | append: '/artifacts/' | relative_url }}" style="color: var(--body)">{{ t.nav.artifacts }}</a>
@@ -115,7 +130,7 @@
   </header>
 
   <!-- HERO -->
-  <section class="hero" style="position: relative; padding: 108px 40px 150px; min-height: 760px; overflow: hidden">
+  <section class="hero" style="position: relative; padding: 108px 40px 150px; box-sizing: border-box; min-height: min(100svh - 69px, 970px); overflow: hidden">
     <svg viewBox="0 0 1320 680" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--sky1)"></stop><stop offset="1" style="stop-color: var(--sky2)"></stop></linearGradient>
@@ -181,20 +196,21 @@
     <div aria-hidden="true" style="position: absolute; left: -5%; bottom: 150px; width: 110%; height: 150px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, var(--sky2), transparent); opacity: .5; animation: fogdrift 16s ease-in-out infinite alternate"></div>
     <div aria-hidden="true" style="position: absolute; left: -5%; bottom: 70px; width: 110%; height: 120px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, var(--bg), transparent); opacity: .6; animation: fogdrift 24s ease-in-out infinite alternate-reverse"></div>
     <span class="ember" style="left: 12%; bottom: 120px; animation-delay: 0s; animation-duration: 10s"></span><span class="ember" style="left: 23%; bottom: 90px; animation-delay: 3s; animation-duration: 13s"></span><span class="ember" style="left: 38%; bottom: 140px; animation-delay: 6s; animation-duration: 11s"></span><span class="ember" style="left: 54%; bottom: 100px; animation-delay: 1.5s; animation-duration: 12s"></span><span class="ember" style="left: 67%; bottom: 150px; animation-delay: 4.5s; animation-duration: 14s"></span><span class="ember" style="left: 80%; bottom: 110px; animation-delay: 2s; animation-duration: 10.5s"></span><span class="ember" style="left: 90%; bottom: 95px; animation-delay: 7s; animation-duration: 13.5s"></span>
-    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, var(--scrim) 0%, var(--scrim) 24%, transparent 60%)"></div>
+    <div aria-hidden="true" class="hero-shade"></div>
 
     <div style="position: relative; z-index: 2; max-width: 880px">
       <p class="rise" style="font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; color: var(--blue); margin: 0 0 28px; animation-delay: .05s">
-        <span style="display: inline-block; width: 8px; height: 8px; background: var(--red-bar); margin-right: 5px"></span><span style="display: inline-block; width: 8px; height: 8px; background: var(--green-bar); margin-right: 5px"></span><span style="display: inline-block; width: 8px; height: 8px; background: var(--blue-bar); margin-right: 12px"></span>{% if lang == "en" %}DFIR field notes · an investigator's diary{% else %}Notas de campo DFIR · diario de un investigador{% endif %}
+        <span style="display: inline-block; width: 8px; height: 8px; background: var(--red-bar); margin-right: 5px"></span><span style="display: inline-block; width: 8px; height: 8px; background: var(--green-bar); margin-right: 5px"></span><span style="display: inline-block; width: 8px; height: 8px; background: var(--blue-bar); margin-right: 12px"></span>{% if lang == "en" %}DFIR field notes{% else %}Notas de campo DFIR{% endif %}
       </p>
       <h1 class="rise" style="font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(56px, 8vw, 104px); line-height: 0.98; letter-spacing: -0.015em; color: var(--ink); margin: 0 0 26px; text-shadow: 0 2px 40px rgba(0,0,0,.25); animation-delay: .15s">
         We Investigate<br><span style="background: linear-gradient(100deg, var(--amber), var(--head2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic">Anything.</span>
       </h1>
-      <p class="rise" style="font-size: 21px; line-height: 1.6; color: var(--body); max-width: 660px; margin: 0 0 20px; animation-delay: .28s">
-        {% if lang == "en" %}Every intrusion is a case. We walk it three times: once as the <span style="color: var(--red); font-weight: 600">attacker</span>, once as the <span style="color: var(--green); font-weight: 600">defender</span>, and once as the <span style="color: var(--blue); font-weight: 600">detective</span> who reads what the disk, the registry and the directory never meant to confess.{% else %}Cada intrusión es un caso. Lo recorremos tres veces: una como <span style="color: var(--red); font-weight: 600">atacante</span>, una como <span style="color: var(--green); font-weight: 600">defensor</span>, y una como el <span style="color: var(--blue); font-weight: 600">detective</span> que lee lo que el disco, el registro y el directorio nunca quisieron confesar.{% endif %}
+      <p class="rise hero-intro">{{ t.home.intro }}</p>
+      {% assign example = site.posts | where: "ref", "windows-amcache" | where: "lang", lang | first %}
+      <p class="rise hero-question">
+        <a href="{{ example.url | relative_url }}">{{ t.home.question }}<span aria-hidden="true">&nbsp;→</span></a>
       </p>
-      <p class="rise" style="font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 25px; color: var(--amber); margin: 0 0 42px; animation-delay: .4s">{% if lang == "en" %}&ldquo;The logs are not what they seem.&rdquo;{% else %}&laquo;Los logs no son lo que parecen.&raquo;{% endif %}</p>
-      <div class="rise" style="display: flex; flex-wrap: wrap; gap: 16px; animation-delay: .52s">
+      <div class="rise hero-actions" style="display: flex; flex-wrap: wrap; gap: 16px; animation-delay: .52s">
         <a href="#lab" class="cta-primary" style="display: inline-flex; align-items: center; gap: 10px; background: var(--amber); color: #0b1220; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; font-size: 14px; padding: 16px 28px; border-radius: 2px">{% if lang == "en" %}Build your lab{% else %}Monta tu laboratorio{% endif %} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         <a href="{{ '/' | append: lang | append: '/tools/' | relative_url }}" class="glass" style="display: inline-flex; align-items: center; gap: 10px; color: var(--ink); letter-spacing: .07em; text-transform: uppercase; font-size: 14px; padding: 16px 28px; border-radius: 2px">{% if lang == "en" %}The tools{% else %}Las herramientas{% endif %}</a>
       </div>
@@ -209,13 +225,6 @@
     <div aria-hidden="true" style="position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); text-align: center; z-index: 2">
       <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: .3em; color: var(--muted); display: block; margin-bottom: 7px">{% if lang == "en" %}EXPLORE{% else %}EXPLORA{% endif %}</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--amber); animation: bob 1.9s ease-in-out infinite"><path d="M6 9l6 6 6-6"></path></svg>
-    </div>
-  </section>
-
-  <!-- MANIFIESTO -->
-  <section style="padding: 96px 40px; background: var(--bg); border-top: 1px solid var(--line)">
-    <div style="max-width: 1000px; margin: 0 auto; text-align: center">
-      <p style="font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1.32; color: var(--ink); margin: 0">{% if lang == "en" %}No screenshots without context. Every technique is <span style="color: var(--red)">executed</span>, <span style="color: var(--green)">mitigated</span> and <span style="color: var(--blue)">investigated</span> on a real lab, and we teach you to read the trace raw.{% else %}No creemos en capturas de pantalla sin contexto. Cada técnica se <span style="color: var(--red)">ejecuta</span>, se <span style="color: var(--green)">mitiga</span> y se <span style="color: var(--blue)">investiga</span> sobre un laboratorio real, y te enseñamos a leer el rastro en crudo.{% endif %}</p>
     </div>
   </section>
 
@@ -285,13 +294,9 @@
   <!-- CAFÉ / COOP -->
   <section style="padding: 72px 40px; background: var(--sec); border-top: 1px solid var(--line); text-align: center">
     <div style="max-width: 760px; margin: 0 auto">
-      <svg width="92" height="100" viewBox="0 0 150 166" style="margin: 0 auto 24px; display: block; filter: drop-shadow(0 0 10px var(--amber-glow))" aria-hidden="true">
-        <g style="fill: var(--amber)"><circle cx="60" cy="40" r="23"></circle><path d="M60 63 C 42 63 31 73 27 92 L21 166 L99 166 L93 92 C 89 73 78 63 60 63 Z"></path><path d="M82 102 C 99 96 111 86 114 73" fill="none" stroke="var(--amber)" stroke-width="15" stroke-linecap="round"></path><path d="M98 59 h28 v13 a14 14 0 0 1 -14 13 a14 14 0 0 1 -14 -13 Z"></path></g>
-        <path d="M126 61 a8 8 0 0 1 0 14" fill="none" stroke="var(--amber)" stroke-width="3.5"></path>
-        <g style="stroke: var(--amber); fill: none; opacity: .7" stroke-width="2.6" stroke-linecap="round"><path d="M107 53 q -5 -7 0 -14 q 5 -6 0 -13"></path><path d="M119 53 q -5 -7 0 -14 q 5 -6 0 -13"></path></g>
-      </svg>
+      <div style="display: flex; justify-content: center; margin-bottom: 24px">{% include cooper.html size=112 %}</div>
       <p style="font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.3; color: var(--ink); margin: 0 0 14px">&laquo;A damn fine cup of coffee.&raquo;</p>
-      <p style="font-family: 'Space Mono', monospace; font-size: 12.5px; letter-spacing: .12em; color: var(--muted); margin: 0">{% if lang == "en" %}Agent Cooper · the philosophy of the case: calm, good coffee and good humor under pressure.{% else %}Agent Cooper · la filosofía del caso: calma, buen café y buen humor bajo presión.{% endif %}</p>
+      <p style="font-family: 'Space Mono', monospace; font-size: 12.5px; letter-spacing: .12em; color: var(--muted); margin: 0">Dale Cooper · Twin Peaks</p>
     </div>
   </section>
 
@@ -301,8 +306,8 @@
     <div style="padding: 48px 40px 58px">
       <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
         <div style="display: flex; align-items: center; gap: 14px">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" style="color: var(--amber); filter: drop-shadow(0 0 6px var(--amber-glow))" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.85"><path d="M11 5 q -2.4 -2.6 0 -5"></path><path d="M16 5 q -2.4 -2.6 0 -5"></path></g><path d="M4.5 11 h16 v5 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 Z" fill="currentColor"></path><path d="M20.5 12.5 h2.6 a3.4 3.4 0 0 1 0 6.8 H20.5" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M3 27.5 h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-          <div><p style="font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; letter-spacing: .03em; color: var(--ink); margin: 0">We Investigate Anything</p><p style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted); margin: 4px 0 0">{% if lang == "en" %}Damn fine DFIR · from León{% else %}DFIR de la buena · desde León{% endif %}</p></div>
+          {% include cooper.html %}
+          <div><p style="font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(16px, 5vw, 18px); letter-spacing: .02em; color: var(--ink); margin: 0">We Investigate Anything</p><p style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted); margin: 4px 0 0">{% if lang == "en" %}Damn fine DFIR · from León{% else %}DFIR de la buena · desde León{% endif %}</p></div>
         </div>
         <p style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--faint); margin: 0">weinvestigateanything.com &middot; <a href="{{ '/es/' | relative_url }}" style="color: var(--faint)">ES</a> &middot; <a href="{{ '/en/' | relative_url }}" style="color: var(--faint)">EN</a></p>
       </div>
