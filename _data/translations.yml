@@ -15,8 +15,6 @@ en:
     lang_switch: "ES"
   home:
     subtitle: "Digital Forensics & Incident Response"
-    intro: "I’m Toño. I investigate incidents and write forensic tools. When something in a case doesn’t add up, I try to reproduce it in the lab and write about it here."
-    question: "I found update.exe in Amcache. Did it actually run?"
     latest_posts: "Latest Investigations"
     read_more: "Read more"
     view_all: "View all posts"
@@ -55,9 +53,7 @@ es:
     view_all: "Ver todo →"
     lang_switch: "EN"
   home:
-    subtitle: "Análisis Forense Digital y Respuesta ante Incidentes"
-    intro: "Soy Toño. Investigo incidentes y escribo herramientas de análisis forense. Cuando algo no me cuadra en un caso, intento reproducirlo en el laboratorio y lo cuento aquí."
-    question: "Veo update.exe en Amcache. ¿Se llegó a ejecutar?"
+    subtitle: "Análisis forense y respuesta a incidentes"
     latest_posts: "Últimas Investigaciones"
     read_more: "Leer más"
     view_all: "Ver todos los posts"
