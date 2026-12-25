@@ -3,13 +3,14 @@ layout: post
 title: "faramir: what will still be there when you reboot"
 short: "faramir: what persists, at a glance"
 date: 2026-11-18 23:10:00 +0100
+last_modified_at: 2026-12-25
 category: tools
 section: faramir
 order: 10
 lang: en
 ref: tool-faramir
 tags: [faramir, persistence, registry, autoruns, linux, dfir]
-description: "faramir reads an image, a triage or a mounted volume and writes a timeline of every Windows and Linux persistence mechanism, live or deleted, with the suspicious ones flagged."
+description: "Faramir builds a timeline of persistence evidence from Windows and Linux disk images, triage collections and mounted volumes."
 comments: true
 image: /assets/images/social/faramir.png
 ---
@@ -17,7 +18,7 @@ Getting an attacker out of a network has two parts. Cutting off their access is 
 
 Windows has dozens of places where something can settle in, and Linux as many again. Going through them by hand on one machine is an afternoon. On twenty machines it does not get done.
 
-**faramir** goes through all of them and writes a timeline.
+**Faramir** builds a timeline from current and recovered entries. The index for version 1.0.4 covers 76 Windows topics and 46 Linux topics. Some describe observed activity or deleted entries. Check the state and context before treating a row as active persistence.
 
 ```bash
 faramir -d /evidence/case -o persistence.csv
@@ -32,6 +33,8 @@ It also has a window. This is evidence dropped on it: every technique lights up 
 </video>
 
 The rest of this article is the command line. The window has [its own walkthrough](/en/tools/faramir-window/), step by step.
+
+{% include faramir-route.html %}
 
 {% include faramir-atlas.html %}
 

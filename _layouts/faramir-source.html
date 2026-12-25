@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign es = false %}{% if page.lang == "es" %}{% assign es = true %}{% endif %}
+<article class="post-full ca-sheet">
+  <div class="container container-narrow">
+    <nav class="crumbs" aria-label="Faramir">
+      <a href="/{{ page.lang }}/tools/faramir-persistence/">Faramir</a> ›
+      <a href="/{{ page.lang }}/artifacts/#persistence">{% if es %}Persistencia{% else %}Persistence{% endif %}</a> › {{ page.system }}
+    </nav>
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    <div class="post-content">
+      <dl class="ca-info">
+        <dt>{% if es %}Dónde buscar{% else %}Where to look{% endif %}</dt>
+        <dd><code>{{ page.source_path | escape | replace: '\', '\<wbr>' | replace: '/', '/<wbr>' }}</code></dd>
+        <dt>CSV · artifact</dt>
+        <dd>
+          {% if page.artifacts.size > 5 %}<details><summary>{{ page.technique }} · {{ page.artifacts.size }} {% if es %}variantes{% else %}variants{% endif %}</summary>{% endif %}
+          {% for field in page.artifacts %}<code>{{ field | escape }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+          {% if page.artifacts.size > 5 %}</details>{% endif %}
+        </dd>
+        <dt>{% if es %}Acción de Faramir{% else %}Faramir action{% endif %}</dt>
+        <dd><code>{{ page.action }}</code></dd>
+      </dl>
+      {{ content }}
+      {% if page.clip %}
+      <figure class="ca-film">
+        <video playsinline controls muted preload="none" poster="/assets/images/faramir/steps/{{ page.clip }}.jpg" aria-label="{{ page.title | escape }}">
+          <source src="/assets/video/faramir/{{ page.clip }}.mp4" type="video/mp4">
+        </video>
+        <figcaption>{% if es %}En Explorer · Fragmento de la demostración original. <a href="/es/tools/faramir-window/#part-4">Ver el recorrido</a>{% else %}In Explorer · Clip from the original demo. <a href="/en/tools/faramir-window/#part-4">Watch the walkthrough</a>{% endif %}</figcaption>
+      </figure>
+      {% endif %}
+      {% if page.example or page.execution %}
+      <nav class="ca-route">
+        {% if page.example %}<a href="/{{ page.lang }}/tools/{{ page.example }}/">{% if es %}Ver el caso paso a paso{% else %}Walk through the case{% endif %}</a>{% endif %}
+        {% if page.execution %}<a href="/{{ page.lang }}/artifacts/{{ page.execution }}/">CAAREA · {% if es %}Buscar evidencia de ejecución{% else %}Look for execution evidence{% endif %}</a>{% endif %}
+      </nav>
+      {% endif %}
+      <h2>{% if es %}Del CSV al lector{% else %}From the CSV to the reader{% endif %}</h2>
+      <p>{% if es %}Comprueba <code>source_file</code> y <code>state</code>. Para una versión recuperada, conserva también <code>recovered_from</code> y <code>confidence</code>.{% else %}Check <code>source_file</code> and <code>state</code>. For a recovered version, retain <code>recovered_from</code> and <code>confidence</code> as well.{% endif %}</p>
+      <p><code>faramir --explain {{ page.technique }}</code></p>
+      <p><a href="{{ page.parser }}">{% if es %}Código del lector{% else %}Reader source{% endif %} ↗</a> · <a href="{{ page.external }}">{{ page.reference | escape }} ↗</a></p>
+      <nav class="ca-route"><strong>{% if es %}Para seguir investigando{% else %}Related evidence{% endif %}</strong>
+        {% for note in page.related %}<a href="/{{ page.lang }}/artifacts/faramir/{{ note.slug }}/">{{ note.name | escape }}</a>{% endfor %}
+        <a href="/{{ page.lang }}/artifacts/#persistence">{% if es %}Todas las fichas{% else %}All field notes{% endif %}</a>
+        <a href="/{{ page.lang }}/tools/faramir-techniques/#atlas">{% if es %}Atlas de persistencia{% else %}Persistence atlas{% endif %}</a>
+      </nav>
+    </div>
+  </div>
+</article>

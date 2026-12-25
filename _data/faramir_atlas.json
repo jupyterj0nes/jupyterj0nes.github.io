@@ -5,11 +5,11 @@
    "os": "windows",
    "en": {
     "title": "Autostart",
-    "intro": "What runs at power-on or at logon, with no further conditions."
+    "intro": "Entries associated with startup or sign-in. Some depend on a particular user or application."
    },
    "es": {
     "title": "Arranque automático",
-    "intro": "Lo que se ejecuta al encender o al iniciar sesión, sin más condiciones."
+    "intro": "Entradas de arranque o inicio de sesión. Algunas dependen de un usuario o aplicación concretos."
    }
   },
   {
@@ -17,11 +17,11 @@
    "os": "windows",
    "en": {
     "title": "Logon and credentials",
-    "intro": "Places loaded inside the logon process. Whoever settles here usually sees passwords."
+    "intro": "Review the components associated with a sign-in and identify the affected account or service."
    },
    "es": {
     "title": "Inicio de sesión y credenciales",
-    "intro": "Sitios que se cargan dentro del proceso de inicio de sesión. Quien se instala aquí suele ver contraseñas."
+    "intro": "Revisa los componentes asociados al inicio de sesión e identifica la cuenta o servicio afectados."
    }
   },
   {
@@ -165,7 +165,33 @@
    "es": {
     "name": "Claves Run, RunOnce, RunEx y RunOnceEx",
     "where": "HKLM, la vista de 32 bits y cada perfil de usuario"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-run",
+     "key": "registry_run_key",
+     "es": "Run del Registro",
+     "en": "Registry Run keys"
+    },
+    {
+     "slug": "windows-run-once",
+     "key": "registry_runonce_key",
+     "es": "RunOnce y los instaladores",
+     "en": "RunOnce and installers"
+    },
+    {
+     "slug": "windows-run-ex",
+     "key": "registry_runex_key",
+     "es": "Valores directos de RunEx",
+     "en": "Direct values in RunEx"
+    },
+    {
+     "slug": "windows-run-once-ex",
+     "key": "registry_runonceex_key",
+     "es": "Secciones de RunOnceEx",
+     "en": "RunOnceEx sections"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -183,7 +209,15 @@
    "es": {
     "name": "Carpetas de Inicio",
     "where": "Los ficheros de cada carpeta Startup"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-startup-programs",
+     "key": "startup_folder",
+     "es": "Archivos de la carpeta Inicio",
+     "en": "Startup folder files"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -201,7 +235,15 @@
    "es": {
     "name": "Active Setup",
     "where": "`StubPath` de Active Setup (HKLM, la vista de 32 bits y HKCU)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-active-setup",
+     "key": "active_setup_stubpath",
+     "es": "Active Setup y StubPath",
+     "en": "Active Setup StubPath"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -219,7 +261,15 @@
    "es": {
     "name": "Salvapantallas",
     "where": "`SCRNSAVE.EXE` de cada usuario"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-screensaver",
+     "key": "screensaver",
+     "es": "Protector de pantalla del usuario",
+     "en": "User screen saver"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -237,7 +287,15 @@
    "es": {
     "name": "`Windows\\Load` y `Windows\\Run`",
     "where": "Las claves heredadas del Explorador"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-explorer-load",
+     "key": "explorer_load_property",
+     "es": "Valores heredados de Explorer",
+     "en": "Legacy Explorer logon values"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -255,7 +313,15 @@
    "es": {
     "name": "AutoRun de `cmd.exe`",
     "where": "El valor `AutoRun` del intérprete de comandos: se ejecuta cada vez que se abre una consola"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-cmd-autorun",
+     "key": "command_processor_autorun_key",
+     "es": "AutoRun del intérprete de comandos",
+     "en": "Command Processor AutoRun"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -273,7 +339,15 @@
    "es": {
     "name": "Windows Terminal",
     "where": "`startOnUserLogin` de Windows Terminal"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-terminal-profile-start-on-user-login",
+     "key": "windows_terminal_startonuserlogin",
+     "es": "Windows Terminal al iniciar sesión",
+     "en": "Windows Terminal at sign-in"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -291,7 +365,15 @@
    "es": {
     "name": "Perfiles de PowerShell",
     "where": "Cada `*profile.ps1`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-power-shell-profiles",
+     "key": "powershell_profile_script",
+     "es": "Perfiles de PowerShell",
+     "en": "PowerShell profiles"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -309,7 +391,15 @@
    "es": {
     "name": "`Policies\\Explorer\\Run`",
     "where": "La clave Run de las directivas (HKLM, la vista de 32 bits y HKCU)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-policies-run",
+     "key": "policies_explorer_run_key",
+     "es": "Run de las directivas de Explorer",
+     "en": "Explorer policy Run entries"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -327,7 +417,15 @@
    "es": {
     "name": "Carpeta de Inicio redirigida",
     "where": "`Shell Folders` y `User Shell Folders` apuntando la carpeta de Inicio a otro sitio"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-startup-folder-redirect",
+     "key": "startup_folder_redirect",
+     "es": "Redirección de la carpeta Inicio",
+     "en": "Startup folder redirection"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -345,7 +443,15 @@
    "es": {
     "name": "Programas de inicio de Escritorio remoto",
     "where": "`InitialProgram` y `StartupPrograms` de RDP"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-terminal-server-programs",
+     "key": "terminal_server_startup_program",
+     "es": "Programas de inicio de Terminal Services",
+     "en": "Terminal Services startup programs"
+    }
+   ]
   },
   {
    "g": "autostart",
@@ -363,7 +469,15 @@
    "es": {
     "name": "Shell del modo seguro",
     "where": "`AlternateShell` de SafeBoot"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-safe-boot-alternate-shell",
+     "key": "safeboot_alternateshell",
+     "es": "Shell alternativo de modo seguro",
+     "en": "Safe mode alternate shell"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -383,7 +497,27 @@
    "es": {
     "name": "Winlogon: Userinit, Shell, mpnotify",
     "where": "Winlogon en HKLM y HKCU"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-winlogon-userinit",
+     "key": "winlogon_userinit_property",
+     "es": "Winlogon y Userinit",
+     "en": "Winlogon Userinit"
+    },
+    {
+     "slug": "windows-winlogon-shell",
+     "key": "winlogon_shell_property",
+     "es": "El shell de Winlogon",
+     "en": "Winlogon shell"
+    },
+    {
+     "slug": "windows-winlogon-mp-notify",
+     "key": "mpnotify",
+     "es": "MPNotify en Winlogon",
+     "en": "Winlogon MPNotify"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -401,7 +535,15 @@
    "es": {
     "name": "Script de inicio de sesión",
     "where": "`UserInitMprLogonScript`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-user-init-mpr-script",
+     "key": "user_init_mpr_logon_script",
+     "es": "Script de inicio de sesión del usuario",
+     "en": "User logon script"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -420,7 +562,15 @@
    "es": {
     "name": "Paquetes de LSA",
     "where": "Paquetes de autenticación, de seguridad y de notificación, y OSConfig; los de serie se filtran"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-lsa-packages",
+     "key": "lsa_packages",
+     "es": "Paquetes de LSA",
+     "en": "LSA packages"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -438,7 +588,15 @@
    "es": {
     "name": "Scripts de directiva de grupo",
     "where": "Los scripts de arranque, apagado, inicio y cierre de sesión, en el registro y en `scripts.ini` / `psscripts.ini`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-gpo-scripts",
+     "key": "group_policy_script",
+     "es": "Scripts de directiva de grupo",
+     "en": "Group Policy scripts"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -456,7 +614,15 @@
    "es": {
     "name": "Proveedores de seguridad (SSP)",
     "where": "Las DLL de `SecurityProviders` que no son las de serie"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-security-providers",
+     "key": "security_support_provider",
+     "es": "Proveedores de seguridad",
+     "en": "Security providers"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -474,7 +640,15 @@
    "es": {
     "name": "Winlogon Notify",
     "where": "Los paquetes de `Winlogon\\Notify`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-winlogon-notify",
+     "key": "winlogon_notify_dll",
+     "es": "Notificaciones de Winlogon",
+     "en": "Winlogon notification packages"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -492,7 +666,15 @@
    "es": {
     "name": "Proveedores de red",
     "where": "`NetworkProvider\\Order` y la DLL de cada proveedor (interceptan credenciales)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-network-providers",
+     "key": "network_provider_dll",
+     "es": "Proveedores de red",
+     "en": "Network provider order"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -510,7 +692,15 @@
    "es": {
     "name": "Proveedores de credenciales",
     "where": "Proveedores, filtros y proveedores PLAP cuya DLL no es de Microsoft"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-credential-providers",
+     "key": "credential_provider",
+     "es": "Proveedores de credenciales",
+     "en": "Credential providers"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -528,7 +718,15 @@
    "es": {
     "name": "Herramientas de accesibilidad de la pantalla de inicio",
     "where": "Lo que arranca cada herramienta de accesibilidad (`Accessibility\\ATs\\*\\StartExe`)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-accessibility-tools",
+     "key": "accessibility_tool",
+     "es": "Herramientas de accesibilidad",
+     "en": "Assistive technology registrations"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -546,7 +744,15 @@
    "es": {
     "name": "Winlogon: los demás valores",
     "where": "`Taskman`, `VMApplet`, `AppSetup`, `GinaDLL`, `System` y `UIHost` en HKLM y HKCU (los de serie se filtran)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-winlogon-extras",
+     "key": "winlogon_helper_program",
+     "es": "Programas auxiliares de Winlogon",
+     "en": "Additional Winlogon programs"
+    }
+   ]
   },
   {
    "g": "logon",
@@ -565,7 +771,15 @@
    "es": {
     "name": "Plugins de un controlador de dominio, de DNS y de lsass",
     "where": "`DirectoryServiceExtPt` y `LsaDbExtPt` de NTDS, `ServerLevelPluginDll` de DNS y las extensiones de `LsaSrv` (los de serie se filtran)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-server-plugin-dlls",
+     "key": "server_plugin_dll",
+     "es": "Complementos de servicios de servidor",
+     "en": "Server service plug-ins"
+    }
+   ]
   },
   {
    "g": "services",
@@ -583,7 +797,15 @@
    "es": {
     "name": "Servicios de Windows",
     "where": "El `ImagePath` de cada servicio del ControlSet activo"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-services",
+     "key": "windows_service",
+     "es": "Servicios de Windows e ImagePath",
+     "en": "Windows service ImagePath"
+    }
+   ]
   },
   {
    "g": "services",
@@ -601,7 +823,15 @@
    "es": {
     "name": "DLL de servicios",
     "where": "`ServiceDll` en el servicio y en su clave `Parameters`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-service-dlls",
+     "key": "servicedll_hijacking",
+     "es": "DLL de un servicio",
+     "en": "Service DLL"
+    }
+   ]
   },
   {
    "g": "services",
@@ -619,7 +849,15 @@
    "es": {
     "name": "Tareas programadas",
     "where": "El registro TaskCache y el XML de cada tarea en disco"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-scheduled-tasks",
+     "key": "scheduled_task",
+     "es": "Tareas programadas en TaskCache y XML",
+     "en": "Scheduled tasks in TaskCache and XML"
+    }
+   ]
   },
   {
    "g": "services",
@@ -637,7 +875,15 @@
    "es": {
     "name": "Trabajos de BITS",
     "where": "La cola de BITS (`qmgr.db`, o `qmgr0.dat` y `qmgr1.dat`, con sus registros de transacciones): el programa que un trabajo lanza al terminar, los que solo descargan y los que ya no están en la cola y siguen en una página"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-bits-jobs",
+     "key": "bits_job",
+     "es": "Trabajos y notificaciones de BITS",
+     "en": "BITS jobs and notifications"
+    }
+   ]
   },
   {
    "g": "services",
@@ -650,12 +896,20 @@
    ],
    "en": {
     "name": "WMI event subscriptions",
-    "where": "WMI repository (`OBJECTS.DATA`): what a `CommandLineEventConsumer` or an `ActiveScriptEventConsumer` runs and the query that starts it; consumers nothing binds; subscriptions deleted and still in an old page"
+    "where": "WMI repository (OBJECTS.DATA). Distinguish the consumer, the filter and their binding."
    },
    "es": {
     "name": "Suscripciones a eventos de WMI",
-    "where": "El repositorio WMI (`OBJECTS.DATA`): lo que ejecuta un consumidor y la consulta que lo dispara; consumidores sin enlazar y suscripciones borradas que siguen en una página antigua"
-   }
+    "where": "Repositorio WMI (OBJECTS.DATA). Distingue el consumidor, el filtro y el vínculo entre ambos."
+   },
+   "refs": [
+    {
+     "slug": "windows-wmi-subscriptions",
+     "key": "wmi_event_subscription",
+     "es": "Suscripciones permanentes de WMI",
+     "en": "Permanent WMI subscriptions"
+    }
+   ]
   },
   {
    "g": "services",
@@ -673,7 +927,15 @@
    "es": {
     "name": "BootExecute",
     "where": "`BootExecute` y `SetupExecute` (los valores de serie se filtran)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-boot-execute",
+     "key": "boot_execute",
+     "es": "BootExecute y SetupExecute",
+     "en": "BootExecute and SetupExecute"
+    }
+   ]
   },
   {
    "g": "services",
@@ -691,7 +953,15 @@
    "es": {
     "name": "Comando de fallo de un servicio",
     "where": "El `FailureCommand` de cada servicio"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-service-failure-command",
+     "key": "service_failure_command",
+     "es": "Recuperación tras el fallo de un servicio",
+     "en": "Service recovery commands"
+    }
+   ]
   },
   {
    "g": "services",
@@ -709,7 +979,15 @@
    "es": {
     "name": "Controlador de telemetría",
     "where": "El comando que cada entrada de `AppCompatFlags\\TelemetryController` hace ejecutar al Compatibility Appraiser, como SYSTEM"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-telemetry-controller",
+     "key": "telemetry_controller_command",
+     "es": "Controlador de telemetría",
+     "en": "Telemetry controller"
+    }
+   ]
   },
   {
    "g": "services",
@@ -727,7 +1005,15 @@
    "es": {
     "name": "Programa de verificación de arranque",
     "where": "`BootVerificationProgram\\ImagePath`, y `ServiceControlManagerExtension` cuando no es la del sistema"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-boot-verification-program",
+     "key": "boot_verification_program",
+     "es": "Verificación del arranque",
+     "en": "Boot verification"
+    }
+   ]
   },
   {
    "g": "services",
@@ -740,12 +1026,73 @@
    ],
    "en": {
     "name": "IIS modules",
-    "where": "Native modules (`globalModules`, a DLL loaded into every `w3wp.exe`) and managed modules of `applicationHost.config`, dated from IIS's configuration history"
+    "where": "Module registrations in globalModules and modules. Check application scope and IIS configuration history before dating the change."
    },
    "es": {
     "name": "Módulos de IIS",
-    "where": "Módulos nativos (`globalModules`, una DLL que se carga en cada `w3wp.exe`) y módulos administrados de `applicationHost.config`, fechados con el historial de configuración de IIS"
-   }
+    "where": "Declaraciones en globalModules y modules. Comprueba el ámbito de la aplicación y el historial de IIS antes de fechar el cambio."
+   },
+   "refs": [
+    {
+     "slug": "windows-iis-modules",
+     "key": "iis_module",
+     "es": "Módulos de IIS",
+     "en": "IIS modules"
+    }
+   ]
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-iis-handlers"
+   ],
+   "attack": [
+    "T1505.004",
+    "T1505.003"
+   ],
+   "en": {
+    "name": "IIS handler mappings",
+    "where": "Request paths and verbs mapped to a component in handlers or httpHandlers. Check the effective configuration of the site."
+   },
+   "es": {
+    "name": "Asignaciones de controladores de IIS",
+    "where": "Rutas y verbos asociados a un componente en handlers o httpHandlers. Revisa la configuración efectiva del sitio."
+   },
+   "refs": [
+    {
+     "slug": "windows-iis-handlers",
+     "key": "iis_handler",
+     "es": "Asignaciones de controladores de IIS",
+     "en": "IIS handler mappings"
+    }
+   ]
+  },
+  {
+   "g": "services",
+   "os": "windows",
+   "actions": [
+    "get-iis-machine-key"
+   ],
+   "attack": [
+    "T1606"
+   ],
+   "en": {
+    "name": "Explicit ASP.NET machineKey",
+    "where": "The configured fields and their lengths. The row omits the values. A shared setting may be expected in a web farm."
+   },
+   "es": {
+    "name": "machineKey explícita en ASP.NET",
+    "where": "Los campos configurados y su longitud. La fila omite el contenido. Puede ser una configuración prevista en una granja web."
+   },
+   "refs": [
+    {
+     "slug": "windows-iis-machine-key",
+     "key": "iis_machine_key",
+     "es": "machineKey explícita en ASP.NET",
+     "en": "Explicit ASP.NET machineKey"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -763,7 +1110,15 @@
    "es": {
     "name": "AppInit_DLLs",
     "where": "`AppInit_DLLs`, teniendo en cuenta `LoadAppInit_DLLs`, y la vista de 32 bits"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-app-init-dlls",
+     "key": "appinit_dlls",
+     "es": "Bibliotecas AppInit",
+     "en": "AppInit libraries"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -781,7 +1136,15 @@
    "es": {
     "name": "AppCertDlls",
     "where": "`AppCertDlls`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-app-cert-dlls",
+     "key": "appcertdlls_properties_",
+     "es": "AppCertDlls",
+     "en": "AppCertDlls"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -799,7 +1162,15 @@
    "es": {
     "name": "App Paths",
     "where": "Los valores por defecto de App Paths (HKLM, la vista de 32 bits y HKCU)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-app-paths",
+     "key": "app_paths",
+     "es": "Resolución de nombres en App Paths",
+     "en": "Name resolution in App Paths"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -817,7 +1188,15 @@
    "es": {
     "name": "DLL de extensiones de directiva de grupo",
     "where": "El `DllName` de cada extensión"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-gp-extension-dlls",
+     "key": "group_policy_extension_dll",
+     "es": "Extensiones de directiva de grupo",
+     "en": "Group Policy client extensions"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -835,7 +1214,15 @@
    "es": {
     "name": "DLL de autor de HTML Help",
     "where": "`Location` de HtmlHelp Author"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-chm-helper-dll",
+     "key": "chmhelperdll",
+     "es": "Ubicación de HTML Help Author",
+     "en": "HTML Help Author location"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -853,7 +1240,15 @@
    "es": {
     "name": "Secuestro de hhctrl.ocx",
     "where": "El CLSID de hhctrl.ocx en SOFTWARE, la vista de 32 bits, NTUSER y UsrClass"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-hh-ctrl-hijacking",
+     "key": "hijacking_of_hhctrl_ocx",
+     "es": "Clase COM de HTML Help",
+     "en": "HTML Help COM class"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -871,7 +1266,15 @@
    "es": {
     "name": "Secuestro de COM",
     "where": "`InprocServer32` y `LocalServer32` bajo las clases de HKCU y UsrClass"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-com-hijacking",
+     "key": "com_object_hijacking",
+     "es": "Registro COM por usuario",
+     "en": "Per-user COM registration"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -889,7 +1292,15 @@
    "es": {
     "name": "DLL de lenguaje natural sustituida",
     "where": "La ruta alternativa del lematizador y del separador de palabras de NLDP"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-nldp-dll-override-path",
+     "key": "natural_language_development_platform_6_dll_override_path",
+     "es": "Bibliotecas de idioma del índice",
+     "en": "Search index language libraries"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -907,7 +1318,15 @@
    "es": {
     "name": "Monitores de impresión",
     "where": "Las DLL de los monitores de impresión (los estándar se filtran)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-print-monitors",
+     "key": "print_monitor_dll",
+     "es": "Monitores de impresión",
+     "en": "Print monitors"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -925,7 +1344,15 @@
    "es": {
     "name": "Proveedores de hora",
     "where": "Los proveedores de W32Time (los estándar se filtran)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-time-providers",
+     "key": "time_provider_dll",
+     "es": "Proveedores de hora",
+     "en": "Windows time providers"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -943,7 +1370,15 @@
    "es": {
     "name": "Ayudantes de netsh",
     "where": "Los ayudantes de netsh, y la vista de 32 bits"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-netsh-helper-dlls",
+     "key": "netsh_helper_dll",
+     "es": "Extensiones de Netsh",
+     "en": "Netsh helper libraries"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -961,7 +1396,15 @@
    "es": {
     "name": "TreatAs de COM",
     "where": "Las redirecciones `CLSID\\…\\TreatAs`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-com-treat-as",
+     "key": "com_treatas_redirect",
+     "es": "Relaciones COM TreatAs",
+     "en": "COM TreatAs relationships"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -980,7 +1423,15 @@
    "es": {
     "name": "Perfilador de .NET y gestor de AppDomain",
     "where": "`COR_PROFILER` / `CORECLR_PROFILER` y `APPDOMAIN_MANAGER_ASM` / `APPDOMAIN_MANAGER_TYPE` en el entorno del usuario y de la máquina"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-cor-profiler",
+     "key": "_net_cor_profiler",
+     "es": "Perfiladores del CLR",
+     "en": "CLR profiling configuration"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -998,7 +1449,15 @@
    "es": {
     "name": "DLL de marcado automático de Winsock",
     "where": "`WinSock2\\Parameters\\AutodialDLL` cuando no es la del sistema"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-autodial-dll",
+     "key": "winsock_autodial_dll",
+     "es": "Biblioteca de marcado automático de Winsock",
+     "en": "Winsock autodial library"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1016,7 +1475,15 @@
    "es": {
     "name": "Procesadores de impresión",
     "where": "Las DLL de los procesadores de impresión de cada entorno, salvo `winprint.dll`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-print-processors",
+     "key": "print_processor_dll",
+     "es": "Procesadores de impresión",
+     "en": "Print processors"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1034,7 +1501,15 @@
    "es": {
     "name": "Proveedores de AMSI",
     "where": "Los proveedores de AMSI que no son Windows Defender, cada uno resuelto a su DLL"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-amsi-providers",
+     "key": "amsi_provider",
+     "es": "Proveedores AMSI",
+     "en": "AMSI providers"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1052,7 +1527,15 @@
    "es": {
     "name": "Proveedores de Winsock",
     "where": "Los proveedores de transporte y de espacio de nombres de Winsock que no son los de Windows"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-winsock-providers",
+     "key": "winsock_provider_dll",
+     "es": "Catálogos de Winsock",
+     "en": "Winsock catalogs"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1070,7 +1553,15 @@
    "es": {
     "name": "Códecs y drivers multimedia",
     "where": "Los códecs y drivers de `Drivers32` que un Windows de serie no tiene, o tiene en otra carpeta"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-codec-drivers",
+     "key": "codec_or_media_driver",
+     "es": "Códecs y controladores multimedia",
+     "en": "Codecs and media drivers"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1088,7 +1579,15 @@
    "es": {
     "name": "Drivers de fuentes",
     "where": "Los `Font Drivers` que no son el de Adobe Type Manager"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-font-drivers",
+     "key": "font_driver",
+     "es": "Controladores de fuentes",
+     "en": "Font drivers"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1106,7 +1605,15 @@
    "es": {
     "name": "DLL de contadores de rendimiento",
     "where": "`Services\\<nombre>\\Performance\\Library` fuera de la carpeta de Windows, con su función `Open`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-performance-counter-dlls",
+     "key": "performance_counter_dll",
+     "es": "Bibliotecas de contadores de rendimiento",
+     "en": "Performance counter libraries"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1124,7 +1631,15 @@
    "es": {
     "name": "Bibliotecas de MSDTC",
     "where": "Las bibliotecas de Oracle que carga MSDTC (`MSDTC\\MTxOCI`), cuando el nombre no es el que pone Windows o se da una carpeta"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-msdtc-libraries",
+     "key": "msdtc_oracle_library",
+     "es": "Bibliotecas de Oracle en MSDTC",
+     "en": "MSDTC Oracle libraries"
+    }
+   ]
   },
   {
    "g": "dll",
@@ -1142,7 +1657,15 @@
    "es": {
     "name": "Manejadores del Liberador de espacio",
     "where": "Los manejadores de `Explorer\\VolumeCaches` cuya DLL está fuera de la carpeta de Windows, y sus comandos `PreCleanupString` y `CleanupString`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-disk-cleanup-handlers",
+     "key": "disk_cleanup_handler",
+     "es": "Controladores de limpieza de disco",
+     "en": "Disk Cleanup handlers"
+    }
+   ]
   },
   {
    "g": "debug",
@@ -1160,7 +1683,15 @@
    "es": {
     "name": "Image File Execution Options",
     "where": "El valor `Debugger` de IFEO, y la vista de 32 bits"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-image-file-execution-options",
+     "key": "image_file_execution_options",
+     "es": "IFEO y el depurador por imagen",
+     "en": "IFEO debugger per image"
+    }
+   ]
   },
   {
    "g": "debug",
@@ -1178,7 +1709,15 @@
    "es": {
     "name": "AeDebug",
     "where": "`Debugger` y `ReflectDebugger` de AeDebug"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-aedebug",
+     "key": "aedebug_custom_debugger",
+     "es": "AeDebug tras un fallo",
+     "en": "AeDebug after a crash"
+    }
+   ]
   },
   {
    "g": "debug",
@@ -1196,7 +1735,15 @@
    "es": {
     "name": "Depurador de Windows Error Reporting",
     "where": "El depurador de `Hangs` de WER (HKLM y HKCU)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-wer-fault-hangs",
+     "key": "windows_error_reporting_debugger",
+     "es": "Bloqueos de aplicaciones y WER",
+     "en": "WER application hangs"
+    }
+   ]
   },
   {
    "g": "debug",
@@ -1214,7 +1761,15 @@
    "es": {
     "name": "Salida silenciosa de proceso",
     "where": "`MonitorProcess`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-silent-process-exit",
+     "key": "silent_process_exit_monitor",
+     "es": "Monitor de salida de procesos",
+     "en": "Silent Process Exit monitor"
+    }
+   ]
   },
   {
    "g": "debug",
@@ -1232,7 +1787,15 @@
    "es": {
     "name": "Shims de aplicación",
     "where": "Las bases de datos de shims instaladas (`AppCompatFlags\\InstalledSDB`) y los programas a los que se aplica cada una (`AppCompatFlags\\Custom`)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-application-shims",
+     "key": "application_shim_database",
+     "es": "Bases de compatibilidad SDB",
+     "en": "Application compatibility databases"
+    }
+   ]
   },
   {
    "g": "debug",
@@ -1250,7 +1813,15 @@
    "es": {
     "name": "Depurador administrado de .NET",
     "where": "`.NETFramework\\DbgManagedDebugger`, y la vista de 32 bits"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-dot-net-debugger",
+     "key": "dotnet_managed_debugger",
+     "es": "Depurador administrado de .NET",
+     "en": "Managed .NET debugger"
+    }
+   ]
   },
   {
    "g": "shell",
@@ -1268,7 +1839,15 @@
    "es": {
     "name": "ShellServiceObjectDelayLoad",
     "where": "Los CLSID de `ShellServiceObjectDelayLoad`, resueltos a su DLL"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-shell-service-object-delay-load",
+     "key": "shellserviceobjectdelayload",
+     "es": "Objetos de servicio del shell",
+     "en": "Shell service objects"
+    }
+   ]
   },
   {
    "g": "shell",
@@ -1286,7 +1865,15 @@
    "es": {
     "name": "Extensiones del shell",
     "where": "Browser Helper Objects, ShellExecuteHooks, iconos superpuestos y los manejadores `shellex` de menú contextual, hoja de propiedades, copia, arrastre y columnas, con el CLSID resuelto"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-shell-extensions",
+     "key": "shell_extension___bho",
+     "es": "Extensiones de Explorer y BHO",
+     "en": "Explorer extensions and BHOs"
+    }
+   ]
   },
   {
    "g": "shell",
@@ -1304,7 +1891,15 @@
    "es": {
     "name": "Asociaciones de ficheros",
     "where": "El `shell\\open\\command` de `exefile`, `batfile`, `txtfile`, `regfile`, `mscfile`, `ms-settings`, `Folder`… cuando no es el de Windows"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-file-associations",
+     "key": "file_association_hijack",
+     "es": "Asociaciones de archivos",
+     "en": "File associations"
+    }
+   ]
   },
   {
    "g": "apps",
@@ -1322,7 +1917,15 @@
    "es": {
     "name": "Complementos de Office",
     "where": "Complementos con `LoadBehavior`, complementos de Outlook y entradas `OPEN` de Excel (XLL/XLA); el ProgID resuelto a su DLL"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-office-addins",
+     "key": "office_add-in",
+     "es": "Complementos de Office",
+     "en": "Office add-ins"
+    }
+   ]
   },
   {
    "g": "apps",
@@ -1340,7 +1943,15 @@
    "es": {
     "name": "Extensiones del navegador",
     "where": "Las extensiones forzadas y externas del registro (Chrome, Edge, Brave, Chromium, Firefox) y todas las de cada perfil, con su origen, cuándo se instalaron y sus permisos de riesgo"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-browser-extensions",
+     "key": "browser_extension",
+     "es": "Extensiones de navegador en Windows",
+     "en": "Browser extensions on Windows"
+    }
+   ]
   },
   {
    "g": "apps",
@@ -1358,7 +1969,15 @@
    "es": {
     "name": "DLL de prueba de Office",
     "where": "La DLL de `Office test\\Special\\Perf`, que carga cada programa de Office (HKCU y HKLM)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-office-test",
+     "key": "office_test_dll",
+     "es": "Entrada de pruebas de Office",
+     "en": "Office test entry"
+    }
+   ]
   },
   {
    "g": "apps",
@@ -1377,7 +1996,15 @@
    "es": {
     "name": "Páginas de inicio y macros de Outlook",
     "where": "Las páginas de inicio de carpeta (`WebView\\<carpeta>\\URL`, `Today\\UserDefinedUrl`) y `LoadMacroProviderOnBoot`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-outlook-persistence",
+     "key": "outlook_home_page_or_macro",
+     "es": "Páginas y configuración de Outlook",
+     "en": "Outlook pages and settings"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1393,7 +2020,39 @@
    "es": {
     "name": "systemd",
     "where": "Servicios, timers, sockets, paths y generadores"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-systemd-service",
+     "key": "linux:systemd:service",
+     "es": "Servicios de systemd",
+     "en": "systemd services"
+    },
+    {
+     "slug": "linux-systemd-timer",
+     "key": "linux:systemd:timer",
+     "es": "Temporizadores de systemd",
+     "en": "systemd timers"
+    },
+    {
+     "slug": "linux-systemd-socket",
+     "key": "linux:systemd:socket",
+     "es": "Sockets de systemd",
+     "en": "systemd sockets"
+    },
+    {
+     "slug": "linux-systemd-path",
+     "key": "linux:systemd:path",
+     "es": "Unidades de ruta de systemd",
+     "en": "systemd path units"
+    },
+    {
+     "slug": "linux-systemd-generator",
+     "key": "linux:systemd:generator",
+     "es": "Generadores de systemd",
+     "en": "systemd generators"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1409,7 +2068,33 @@
    "es": {
     "name": "Núcleo y bibliotecas",
     "where": "`ld.so.preload`, `modules-load.d`, los comandos `install` de `modprobe.d` y las acciones `RUN` de udev"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-rootkit-ld-so-preload",
+     "key": "linux:rootkit:ld_so_preload",
+     "es": "Precarga global de bibliotecas",
+     "en": "System-wide library preload"
+    },
+    {
+     "slug": "linux-kernel-module-load",
+     "key": "linux:kernel:module_load",
+     "es": "Lista de módulos del kernel",
+     "en": "Kernel module lists"
+    },
+    {
+     "slug": "linux-modprobe-install-command",
+     "key": "linux:modprobe:install_command",
+     "es": "Directivas de modprobe",
+     "en": "modprobe install directives"
+    },
+    {
+     "slug": "linux-udev-run-action",
+     "key": "linux:udev:run_action",
+     "es": "Acciones de udev",
+     "en": "udev device actions"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1425,7 +2110,39 @@
    "es": {
     "name": "Scripts de arranque, de inicio de sesión y de red",
     "where": "Scripts de init SysV (`/etc/init.d`), `update-motd.d`, el dispatcher de NetworkManager, los hooks de ifupdown y de dhclient, `/etc/ssh/sshrc` y `~/.ssh/rc`, y los scripts de sesión X"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-sysv-init-script",
+     "key": "linux:sysv:init_script",
+     "es": "Scripts de inicio SysV",
+     "en": "SysV init scripts"
+    },
+    {
+     "slug": "linux-motd-script",
+     "key": "linux:motd:script",
+     "es": "Generación del mensaje de bienvenida",
+     "en": "Dynamic login messages"
+    },
+    {
+     "slug": "linux-network-hook-script",
+     "key": "linux:network:hook_script",
+     "es": "Scripts de eventos de red",
+     "en": "Network event scripts"
+    },
+    {
+     "slug": "linux-ssh-rc-script",
+     "key": "linux:ssh:rc_script",
+     "es": "Scripts de sesión de SSH",
+     "en": "SSH session scripts"
+    },
+    {
+     "slug": "linux-x11-session-script",
+     "key": "linux:x11:session_script",
+     "es": "Scripts de sesión X11",
+     "en": "X11 session scripts"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1441,7 +2158,27 @@
    "es": {
     "name": "Enlazador y ayudantes del núcleo",
     "where": "Carpetas añadidas al enlazador dinámico (`ld.so.conf`, `ld.so.conf.d`) que no son las del sistema; `kernel.core_pattern` enviado a un programa, y `kernel.modprobe` y `kernel.hotplug` puestos en un fichero de sysctl"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-ld-library-path",
+     "key": "linux:ld:library_path",
+     "es": "Directorios del enlazador dinámico",
+     "en": "Dynamic linker search paths"
+    },
+    {
+     "slug": "linux-sysctl-core-pattern",
+     "key": "linux:sysctl:core_pattern",
+     "es": "Gestión de volcados del núcleo",
+     "en": "Core dump handling"
+    },
+    {
+     "slug": "linux-sysctl-kernel-helper",
+     "key": "linux:sysctl:kernel_helper",
+     "es": "Programas auxiliares del núcleo",
+     "en": "Kernel helper settings"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1457,7 +2194,15 @@
    "es": {
     "name": "Cargador de arranque",
     "where": "`init=` y `rdinit=` en las líneas de comandos del núcleo de `/etc/default/grub` y `grub.cfg`, cuando nombran algo que no es el init del sistema"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-boot-init-override",
+     "key": "linux:boot:init_override",
+     "es": "Selección de init en GRUB",
+     "en": "GRUB init selection"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1473,7 +2218,15 @@
    "es": {
     "name": "initramfs",
     "where": "Lo que llevan dentro `/boot/initrd.img-*` e `/boot/initramfs-*.img`, desempaquetado en memoria: cada script que ejecuta por su cuenta, una biblioteca que su `ld.so.preload` mete en todos los programas y un fichero dado más de una vez con contenido distinto"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-initramfs",
+     "key": "linux:initramfs",
+     "es": "Contenido de initramfs",
+     "en": "initramfs contents"
+    }
+   ]
   },
   {
    "g": "lboot",
@@ -1489,7 +2242,15 @@
    "es": {
     "name": "Estado vivo",
     "where": "Procesos que ejecutan un binario borrado, y ejecución desde `/tmp`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-process",
+     "key": "linux:process",
+     "es": "Procesos observados en la captura",
+     "en": "Processes seen at collection"
+    }
+   ]
   },
   {
    "g": "lsched",
@@ -1505,7 +2266,33 @@
    "es": {
     "name": "cron y anacron",
     "where": "`/etc/crontab`, `cron.d`, los crontabs de usuario, `cron.hourly` a `cron.monthly` y anacron"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-cron-user-spool",
+     "key": "linux:cron:user_spool",
+     "es": "Crontab de usuario",
+     "en": "Per-user crontabs"
+    },
+    {
+     "slug": "linux-cron-system-job",
+     "key": "linux:cron:system_job",
+     "es": "Crontab del sistema",
+     "en": "System crontab"
+    },
+    {
+     "slug": "linux-cron-periodic",
+     "key": "linux:cron:periodic",
+     "es": "Directorios periódicos de cron",
+     "en": "Periodic cron directories"
+    },
+    {
+     "slug": "linux-anacron-job",
+     "key": "linux:anacron:job",
+     "es": "Ejecuciones pendientes de anacron",
+     "en": "Anacron catch-up jobs"
+    }
+   ]
   },
   {
    "g": "lsched",
@@ -1521,7 +2308,15 @@
    "es": {
     "name": "Trabajos de `at`",
     "where": "Los trabajos de la cola de `at` (`/var/spool/at`, `/var/spool/cron/atjobs`), cada uno con lo que ejecuta, para quién y cuándo"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-at-job",
+     "key": "linux:at:job",
+     "es": "Trabajos puntuales de at",
+     "en": "One-off at jobs"
+    }
+   ]
   },
   {
    "g": "lsched",
@@ -1537,7 +2332,15 @@
    "es": {
     "name": "logrotate",
     "where": "Cada script (`postrotate`, `prerotate`, `firstaction`, `lastaction`, `preremove`) de `/etc/logrotate.conf` y `/etc/logrotate.d`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-logrotate-script",
+     "key": "linux:logrotate:script",
+     "es": "Scripts de logrotate",
+     "en": "logrotate scripts"
+    }
+   ]
   },
   {
    "g": "laccess",
@@ -1553,7 +2356,27 @@
    "es": {
     "name": "Shell y sesión",
     "where": "`/etc/profile`, `profile.d`, `bashrc` / `zshrc` / `.profile`, `rc.local` y el autoarranque XDG"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-boot-rc-local",
+     "key": "linux:boot:rc_local",
+     "es": "Órdenes de rc.local",
+     "en": "rc.local commands"
+    },
+    {
+     "slug": "linux-shell",
+     "key": "linux:shell",
+     "es": "Perfiles de shell",
+     "en": "Shell startup files"
+    },
+    {
+     "slug": "linux-xdg-autostart",
+     "key": "linux:xdg:autostart",
+     "es": "Inicio automático del escritorio XDG",
+     "en": "XDG desktop autostart"
+    }
+   ]
   },
   {
    "g": "laccess",
@@ -1564,12 +2387,62 @@
    "attack": [],
    "en": {
     "name": "Credentials and access",
-    "where": "`authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers `NOPASSWD` and `Defaults` overrides, PAM `pam_exec` backdoors, `pam_permit` placed first in a stack or with a stack-ending control (Debian's stock closers are not reported), custom module paths"
+    "where": "SSH key entries and directives, sudo rules and PAM modules. Check stack controls and module paths."
    },
    "es": {
     "name": "Credenciales y acceso",
-    "where": "`authorized_keys`, `AuthorizedKeysCommand`, `ForceCommand`, sudoers con `NOPASSWD` o con `Defaults` cambiados, `pam_exec` y un `pam_permit` mal colocado"
-   }
+    "where": "Claves autorizadas y directivas de SSH, reglas de sudo y módulos de PAM. Comprueba los controles y las rutas de cada módulo."
+   },
+   "refs": [
+    {
+     "slug": "linux-ssh-authorized-key",
+     "key": "linux:ssh:authorized_key",
+     "es": "Claves públicas autorizadas de SSH",
+     "en": "SSH authorized public keys"
+    },
+    {
+     "slug": "linux-ssh-authorized-keys-command",
+     "key": "linux:ssh:authorized_keys_command",
+     "es": "Consulta externa de claves de SSH",
+     "en": "External SSH key lookup"
+    },
+    {
+     "slug": "linux-ssh-force-command",
+     "key": "linux:ssh:force_command",
+     "es": "Restricciones de sesión de SSH",
+     "en": "SSH session restrictions"
+    },
+    {
+     "slug": "linux-sudoers-nopasswd",
+     "key": "linux:sudoers:nopasswd",
+     "es": "Reglas NOPASSWD de sudo",
+     "en": "sudo NOPASSWD rules"
+    },
+    {
+     "slug": "linux-sudoers-defaults-override",
+     "key": "linux:sudoers:defaults_override",
+     "es": "Excepciones Defaults de sudo",
+     "en": "sudo Defaults overrides"
+    },
+    {
+     "slug": "linux-pam-exec-backdoor",
+     "key": "linux:pam:exec_backdoor",
+     "es": "Referencias a pam_exec",
+     "en": "pam_exec references"
+    },
+    {
+     "slug": "linux-pam-permit-bypass",
+     "key": "linux:pam:permit_bypass",
+     "es": "Posición de pam_permit",
+     "en": "pam_permit stack position"
+    },
+    {
+     "slug": "linux-pam-custom-module-path",
+     "key": "linux:pam:custom_module_path",
+     "es": "Rutas de módulos PAM",
+     "en": "PAM module paths"
+    }
+   ]
   },
   {
    "g": "laccess",
@@ -1585,7 +2458,15 @@
    "es": {
     "name": "Cuentas con UID 0",
     "where": "Las cuentas de `/etc/passwd` con UID 0 que no son root"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-account-uid-zero",
+     "key": "linux:account:uid_zero",
+     "es": "Cuentas adicionales con UID 0",
+     "en": "Additional UID 0 accounts"
+    }
+   ]
   },
   {
    "g": "laccess",
@@ -1601,7 +2482,15 @@
    "es": {
     "name": "polkit",
     "where": "Las reglas que responden que sí: un `.rules` que devuelve `polkit.Result.YES`, una sección `.pkla` con un `Result…=yes`"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-polkit-rule-yes",
+     "key": "linux:polkit:rule_yes",
+     "es": "Decisiones de autorización de polkit",
+     "en": "polkit authorization rules"
+    }
+   ]
   },
   {
    "g": "ltools",
@@ -1617,7 +2506,15 @@
    "es": {
     "name": "Hooks de APT",
     "where": "Los hooks de APT"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-apt-package-hook",
+     "key": "linux:apt:package_hook",
+     "es": "Acciones de APT",
+     "en": "APT package hooks"
+    }
+   ]
   },
   {
    "g": "ltools",
@@ -1633,7 +2530,15 @@
    "es": {
     "name": "Plugins de dnf y yum",
     "where": "Los plugins en Python de dnf (`dnf-plugins`) y de yum (`yum-plugins`)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-pkg-plugin",
+     "key": "linux:pkg:plugin",
+     "es": "Complementos de DNF y Yum",
+     "en": "DNF and Yum plug-ins"
+    }
+   ]
   },
   {
    "g": "ltools",
@@ -1649,7 +2554,21 @@
    "es": {
     "name": "git",
     "where": "Los hooks de un repositorio que no son los de ejemplo, y las claves de la configuración de git que le hacen ejecutar un programa (`core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, un alias que empieza por `!`, filtros…)"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-git-hook",
+     "key": "linux:git:hook",
+     "es": "Hooks de repositorios Git",
+     "en": "Git repository hooks"
+    },
+    {
+     "slug": "linux-git-config-command",
+     "key": "linux:git:config_command",
+     "es": "Referencias a comandos en Git",
+     "en": "Command references in Git configuration"
+    }
+   ]
   },
   {
    "g": "ltools",
@@ -1665,7 +2584,15 @@
    "es": {
     "name": "Ficheros `.pth` de Python",
     "where": "Las líneas de un `.pth` de `site-packages` o `dist-packages` que empiezan por `import`: Python las ejecuta en cada intérprete"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-python-pth-import",
+     "key": "linux:python:pth_import",
+     "es": "Archivos .pth de Python",
+     "en": "Python .pth files"
+    }
+   ]
   },
   {
    "g": "ltools",
@@ -1681,7 +2608,15 @@
    "es": {
     "name": "Extensiones del navegador",
     "where": "Las extensiones de Chromium y de Firefox de cada perfil (origen, cuándo se instalaron, permisos de riesgo) y las forzadas por directiva"
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-browser",
+     "key": "linux:browser",
+     "es": "Extensiones de navegador en Linux",
+     "en": "Browser extensions on Linux"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1697,7 +2632,15 @@
    "es": {
     "name": "Celdas libres de los hives del registro",
     "where": "Claves y valores recuperados de celdas libres, recolocados en su ruta y pasados por los mismos sitios del registro de arriba."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-deleted-persistence",
+     "key": "deleted_registry_persistence",
+     "es": "Persistencia recuperada del Registro",
+     "en": "Recovered registry persistence"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1713,7 +2656,15 @@
    "es": {
     "name": "Registros de transacciones del registro",
     "where": "Lo que los registros de transacciones conservan y el hive ya no tiene: el dato anterior de un valor, y valores y claves que ya no están."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-deleted-persistence",
+     "key": "deleted_registry_persistence",
+     "es": "Persistencia recuperada del Registro",
+     "en": "Recovered registry persistence"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1729,7 +2680,27 @@
    "es": {
     "name": "Ficheros borrados de un volumen NTFS",
     "where": "Tareas programadas, entradas de Inicio y scripts de directiva de grupo borrados: leídos del registro de `$MFT` cuando su contenido sigue ahí, con el nombre sacado del índice de la carpeta y la fecha del diario de cambios y de `$LogFile`."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-startup-programs",
+     "key": "startup_folder",
+     "es": "Archivos de la carpeta Inicio",
+     "en": "Startup folder files"
+    },
+    {
+     "slug": "windows-scheduled-tasks",
+     "key": "scheduled_task",
+     "es": "Tareas programadas en TaskCache y XML",
+     "en": "Scheduled tasks in TaskCache and XML"
+    },
+    {
+     "slug": "windows-gpo-scripts",
+     "key": "group_policy_script",
+     "es": "Scripts de directiva de grupo",
+     "en": "Group Policy scripts"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1745,7 +2716,27 @@
    "es": {
     "name": "Copias de sombra",
     "where": "Lo que está en una copia de sombra y ya no está en el volumen vivo."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-deleted-persistence",
+     "key": "deleted_registry_persistence",
+     "es": "Persistencia recuperada del Registro",
+     "en": "Recovered registry persistence"
+    },
+    {
+     "slug": "windows-services",
+     "key": "windows_service",
+     "es": "Servicios de Windows e ImagePath",
+     "en": "Windows service ImagePath"
+    },
+    {
+     "slug": "windows-scheduled-tasks",
+     "key": "scheduled_task",
+     "es": "Tareas programadas en TaskCache y XML",
+     "en": "Scheduled tasks in TaskCache and XML"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1761,7 +2752,15 @@
    "es": {
     "name": "Hives recuperados por carving",
     "where": "Todos los sitios del registro de arriba, pasados por hives recuperados de los bytes de la imagen que no están en el registro vivo."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-deleted-persistence",
+     "key": "deleted_registry_persistence",
+     "es": "Persistencia recuperada del Registro",
+     "en": "Recovered registry persistence"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1777,7 +2776,27 @@
    "es": {
     "name": "Registros de eventos",
     "where": "Servicios instalados (7045, 4697), tareas creadas, cambiadas o borradas (4698, 4702, 4699; 106, 140, 141) y consumidores de WMI enlazados a un filtro (5861; Sysmon 19, 20, 21) que el sistema ya no tiene."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-scheduled-tasks",
+     "key": "scheduled_task",
+     "es": "Tareas programadas en TaskCache y XML",
+     "en": "Scheduled tasks in TaskCache and XML"
+    },
+    {
+     "slug": "windows-wmi-subscriptions",
+     "key": "wmi_event_subscription",
+     "es": "Suscripciones permanentes de WMI",
+     "en": "Permanent WMI subscriptions"
+    },
+    {
+     "slug": "windows-services",
+     "key": "windows_service",
+     "es": "Servicios de Windows e ImagePath",
+     "en": "Windows service ImagePath"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1793,7 +2812,27 @@
    "es": {
     "name": "Trozos de registros de eventos recuperados por carving",
     "where": "Los mismos eventos, leídos de trozos de registro que ya no están en ningún log: un registro que se vació, un fichero de registro que se borró."
-   }
+   },
+   "refs": [
+    {
+     "slug": "windows-scheduled-tasks",
+     "key": "scheduled_task",
+     "es": "Tareas programadas en TaskCache y XML",
+     "en": "Scheduled tasks in TaskCache and XML"
+    },
+    {
+     "slug": "windows-wmi-subscriptions",
+     "key": "wmi_event_subscription",
+     "es": "Suscripciones permanentes de WMI",
+     "en": "Permanent WMI subscriptions"
+    },
+    {
+     "slug": "windows-services",
+     "key": "windows_service",
+     "es": "Servicios de Windows e ImagePath",
+     "en": "Windows service ImagePath"
+    }
+   ]
   },
   {
    "g": "gone",
@@ -1809,7 +2848,15 @@
    "es": {
     "name": "El diario de ext4",
     "where": "Ficheros de Linux borrados o reescritos en los sitios de persistencia, recuperados del diario jbd2 y pasados por las comprobaciones de Linux."
-   }
+   },
+   "refs": [
+    {
+     "slug": "linux-file",
+     "key": "linux:file",
+     "es": "Rastros de archivos en el diario ext4",
+     "en": "File traces in the ext4 journal"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,16 @@
+{% assign es = false %}{% if page.lang == "es" %}{% assign es = true %}{% endif %}
+<figure class="ca-film">
+  <video id="fa-film" controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/images/faramir/full.jpg" aria-label="{% if es %}Caso en Faramir{% else %}Faramir case walkthrough{% endif %}">
+    <source src="/assets/video/faramir-full.mp4" type="video/mp4">
+    <track kind="subtitles" src="/assets/video/faramir/guide-es.vtt" srclang="es" label="Español"{% if es %} default{% endif %}>
+    <track kind="subtitles" src="/assets/video/faramir/guide-en.vtt" srclang="en" label="English"{% unless es %} default{% endunless %}>
+  </video>
+  <figcaption>{% if es %}Grabación original · 4 min 22 s · Sin audio. Las cifras del vídeo corresponden a una versión anterior. Consulta el <a href="/es/artifacts/#persistence">catálogo actual</a>.{% else %}Original recording · 4 min 22 s · Silent. Counts in the video reflect an earlier build. See the <a href="/en/artifacts/#persistence">current catalog</a>.{% endif %} · <a href="/assets/video/faramir-full.mp4" download="faramir.mp4">MP4</a></figcaption>
+  <div class="ca-chapters">
+    <a href="/assets/video/faramir-full.mp4#t=20" data-at="20">00:20 {% if es %}Evidencias{% else %}Evidence{% endif %}</a>
+    <a href="/assets/video/faramir-full.mp4#t=80" data-at="80">01:20 Overview</a>
+    <a href="/assets/video/faramir-full.mp4#t=115" data-at="115">01:55 Chronicle</a>
+    <a href="/assets/video/faramir-full.mp4#t=143" data-at="143">02:23 Explorer</a>
+    <a href="/assets/video/faramir-full.mp4#t=205" data-at="205">03:25 {% if es %}Veredicto{% else %}Verdict{% endif %}</a>
+  </div>
+</figure>

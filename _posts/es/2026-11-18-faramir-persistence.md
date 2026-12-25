@@ -3,13 +3,14 @@ layout: post
 title: "faramir: qué va a seguir ahí cuando reinicies"
 short: "faramir: qué persiste, de un vistazo"
 date: 2026-11-18 23:10:00 +0100
+last_modified_at: 2026-12-25
 category: tools
 section: faramir
 order: 10
 lang: es
 ref: tool-faramir
 tags: [faramir, persistencia, registro, autoruns, linux, dfir]
-description: "faramir lee una imagen, un triage o un volumen montado y escribe una timeline con cada mecanismo de persistencia de Windows y Linux, vivo o borrado, con los sospechosos marcados."
+description: "Faramir organiza en una cronología los indicios de persistencia que recupera de imágenes, paquetes de triaje y volúmenes Windows y Linux."
 comments: true
 image: /assets/images/social/faramir.png
 ---
@@ -17,7 +18,7 @@ Echar a un atacante de una red tiene dos partes. Cortarle el acceso es la fácil
 
 Windows tiene decenas de sitios donde algo puede quedarse a vivir, y Linux otros tantos. Revisarlos a mano en una máquina es una tarde. En veinte máquinas no se hace.
 
-**faramir** los revisa todos y escribe una timeline.
+**Faramir** reúne en una cronología las entradas que encuentra y las que consigue recuperar. El índice de la versión 1.0.4 reúne 76 fichas de Windows y 46 de Linux. Algunas describen rastros de actividad o entradas borradas. Para saber si un mecanismo sigue activo hay que comprobar su estado y su contexto.
 
 ```bash
 faramir -d /evidencia/caso -o persistencia.csv
@@ -32,6 +33,8 @@ También tiene una ventana. Esto es evidencia soltada encima: cada técnica se e
 </video>
 
 El resto de este artículo es la línea de comandos. La ventana tiene [su propio recorrido](/es/tools/faramir-window/), paso a paso.
+
+{% include faramir-route.html %}
 
 {% include faramir-atlas.html %}
 

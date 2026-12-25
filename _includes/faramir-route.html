@@ -1,0 +1,7 @@
+{% assign fa_lang = page.lang | default: 'es' %}
+<nav class="ca-route" aria-label="Faramir">
+  <a href="/{{ fa_lang }}/artifacts/#persistence">{% if fa_lang == 'es' %}Buscar en las 122 fichas{% else %}Search 122 field notes{% endif %}</a>
+  <a href="/{{ fa_lang }}/tools/faramir-iis/">{% if fa_lang == 'es' %}IIS · Controlador eliminado{% else %}IIS · Removed handler{% endif %}</a>
+  <a href="/{{ fa_lang }}/tools/faramir-linux-timeline/">Linux · cron + systemd</a>
+  <a href="/{{ fa_lang }}/tools/faramir-window/#fa-film">{% if fa_lang == 'es' %}Vídeo por capítulos{% else %}Video chapters{% endif %}</a>
+</nav>

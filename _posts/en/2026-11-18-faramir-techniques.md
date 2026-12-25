@@ -3,6 +3,7 @@ layout: post
 title: "faramir: every place it looks"
 short: "The persistence techniques it checks, on Windows and Linux"
 date: 2026-11-18 23:58:00 +0100
+last_modified_at: 2026-12-25
 category: tools
 section: faramir
 order: 20
@@ -13,7 +14,9 @@ description: "The catalogue of what faramir checks: autostart keys, services, ta
 comments: true
 image: /assets/images/social/faramir.png
 ---
-This page is for looking things up. It lists the places where [faramir](/en/tools/faramir-persistence/) looks for persistence, grouped by the idea behind each, with its ATT&CK technique.
+If you have a CSV row, paste its `artifact` value into the field note search. To start from an operating system or a family of techniques, open the [atlas](#atlas). Each dot links to one or more Faramir 1.0.4 field notes.
+
+{% include faramir-route.html %}
 
 Two notes for reading the tables:
 
@@ -98,7 +101,11 @@ Places loaded inside the logon process. Whoever settles here usually sees passwo
 | WMI event subscriptions | The WMI repository (`OBJECTS.DATA`): what a consumer runs and the query that starts it | T1546.003 |
 | Telemetry controller | `AppCompatFlags\TelemetryController`: commands the Compatibility Appraiser runs as SYSTEM | T1053.005 |
 | Boot verification program | `BootVerificationProgram\ImagePath` and `ServiceControlManagerExtension` | T1547 |
-| IIS modules | Native modules (`globalModules`, a DLL loaded into every `w3wp.exe`) and managed modules of `applicationHost.config`, dated from IIS's configuration history | T1505.004 |
+| [IIS modules](/en/artifacts/faramir/windows-iis-modules/) | Registration and activation of native or managed modules. Check the effective application scope. | T1505.004 |
+| [IIS handlers](/en/artifacts/faramir/windows-iis-handlers/) | Path and verb mappings to request handlers. Historical copies can retain removed entries. | T1505.004, T1505.003 |
+| [ASP.NET machineKey](/en/artifacts/faramir/windows-iis-machine-key/) | Explicit validation or encryption settings. Check the configuration scope. | T1606¹ |
+
+¹ Faramir maps this setting to T1606. An explicit key alone cannot establish forgery.
 
 ## DLLs someone else loads for you
 

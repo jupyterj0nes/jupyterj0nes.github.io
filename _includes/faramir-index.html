@@ -1,0 +1,18 @@
+{% assign fa = site.pages | where: 'layout', 'faramir-source' | where: 'lang', page.lang | sort: 'title' %}
+{% assign fa_win = fa | where: 'system', 'Windows' %}
+{% assign fa_linux = fa | where: 'system', 'Linux' %}
+<div class="ca-index" data-ca-index data-fa-index>
+  <fieldset hidden>
+    <legend>{% if page.lang == 'es' %}Buscar en las fichas de persistencia{% else %}Search persistence field notes{% endif %}</legend>
+    <input type="search" aria-label="{% if page.lang == 'es' %}Buscar técnica, fichero o etiqueta del CSV{% else %}Find a technique, file or CSV label{% endif %}" placeholder="7045, linux:systemd:timer…" autocomplete="off">
+    <button type="button" value="all" aria-pressed="true">{% if page.lang == 'es' %}Todas{% else %}All{% endif %}</button>
+    <button type="button" value="Windows" aria-pressed="false">Windows · {{ fa_win.size }}</button>
+    <button type="button" value="Linux" aria-pressed="false">Linux · {{ fa_linux.size }}</button>
+    <output aria-live="polite"></output>
+  </fieldset>
+  <div class="ca-grid" tabindex="0" role="region" aria-label="{% if page.lang == 'es' %}Fichas de Faramir{% else %}Faramir field notes{% endif %}">
+    {% for item in fa %}
+    <a href="{{ item.url }}" data-os="{{ item.system }}" data-key="{{ item.source_path | escape }} {{ item.technique }} {{ item.action }} {{ item.search_ids }} {{ item.artifacts | join: ' ' | escape }}"><small>{{ item.system }}</small>{{ item.title | escape }}</a>
+    {% endfor %}
+  </div>
+</div>

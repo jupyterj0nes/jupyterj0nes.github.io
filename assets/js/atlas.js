@@ -53,7 +53,7 @@
     items.forEach(function (it, i) {
       it.i = i;
       byKey[it.g].items.push(it);
-      it.hay = (plain(it[lang].name) + ' ' + plain(it[lang].where) + ' ' + it.actions.join(' ') + ' ' + it.attack.join(' ') + ' ' + byKey[it.g][lang].title).toLowerCase();
+      it.hay = (plain(it[lang].name) + ' ' + plain(it[lang].where) + ' ' + it.actions.join(' ') + ' ' + it.attack.join(' ') + ' ' + (it.refs || []).map(function (note) { return note.key + ' ' + note[lang]; }).join(' ') + ' ' + byKey[it.g][lang].title).toLowerCase();
     });
     var state = { os: 'all', q: '', group: null, item: null };
     var bar = root.querySelector('.atlas-bar'), map = root.querySelector('.atlas-map'), panel = root.querySelector('.atlas-panel');
@@ -283,7 +283,14 @@
         it.attack.forEach(function (id) { at.appendChild(el('a', { href: attackUrl(id), target: '_blank', rel: 'noopener' }, id)); });
         panel.appendChild(at);
       }
-      var p2 = el('p'); p2.style.marginTop = '12px'; p2.textContent = g[lang].intro; panel.appendChild(p2);
+      if (it.refs && it.refs.length) {
+        panel.appendChild(el('div', { 'class': 'a-k' }, lang === 'es' ? 'Fichas forenses' : 'Field notes'));
+        var links = el('div', { 'class': 'a-chips a-notes' });
+        it.refs.forEach(function (note) {
+          links.appendChild(el('a', { href: '/' + lang + '/artifacts/faramir/' + note.slug + '/' }, note[lang]));
+        });
+        panel.appendChild(links);
+      }
     }
 
     draw();

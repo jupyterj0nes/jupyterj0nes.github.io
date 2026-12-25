@@ -4,7 +4,7 @@
   Drawn by assets/js/atlas.js; without JavaScript the catalogue is a link away.
 {%- endcomment -%}
 {%- assign atlas_lang = page.lang | default: "es" -%}
-<figure class="diagram atlas" data-lang="{{ atlas_lang }}">
+<figure id="atlas" class="diagram atlas" data-lang="{{ atlas_lang }}">
   <div class="atlas-bar"></div>
   <div class="atlas-body">
     <div class="atlas-map"></div>
@@ -53,6 +53,9 @@
 .post-content .atlas-panel .a-k { font: 700 0.68rem/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--a-muted); margin: 12px 0 5px; }
 .post-content .atlas-panel .a-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .post-content .atlas-panel .a-chips a, .atlas-panel .a-chips span { font: 400 0.76rem/1 var(--font-mono); color: var(--a-ink); background: #121d30; border: 1px solid var(--a-line); border-radius: 6px; padding: 6px 8px; text-decoration: none; }
+.post-content .atlas-panel .a-chips > * { overflow-wrap: anywhere; max-width: 100%; }
+.post-content .atlas-panel .a-notes a { color: #85f0d7; line-height: 1.4; padding: 9px 10px; }
+.post-content .atlas-panel .a-notes a::after { content: ' →'; }
 .post-content .atlas-panel .a-chips a:hover { border-color: var(--a-amber); color: var(--a-amber); }
 .post-content .atlas-panel ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .post-content .atlas-panel li { margin: 0; padding: 0; }

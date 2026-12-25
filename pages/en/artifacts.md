@@ -25,6 +25,9 @@ groups:
     section: execution
     anchor: execution
     text: "Find a source by name, path or event ID. [Watch the CAAREA demo](/en/tools/caarea-execution/)."
+  - title: "Persistence"
+    anchor: persistence
+    text: "Search by CSV label, path, action or event ID. [Explore the Faramir atlas](/en/tools/faramir-techniques/#atlas) or [watch the case walkthrough](/en/tools/faramir-window/)."
   - title: "Recovering what was deleted (carving)"
     section: recovery
     anchor: recovery

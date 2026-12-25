@@ -3,6 +3,7 @@ layout: post
 title: "La ventana de faramir, paso a paso"
 short: "La ventana de faramir, paso a paso"
 date: 2026-12-09 01:00:00 +0100
+last_modified_at: 2026-12-25
 category: tools
 section: faramir
 order: 15
@@ -15,11 +16,9 @@ image: /assets/images/social/faramir.png
 ---
 El [primer artículo](/es/tools/faramir-persistence/) es todo línea de comandos. Este es la ventana: `faramir --ui`, o un doble clic en Windows. No hace nada que no haga la línea de comandos, porque cada botón lanza `faramir --case …` por debajo, pero un caso con varias máquinas se lee antes con un dibujo.
 
-Esta página está pensada para seguirla con la ventana abierta. Tiene 33 pasos en cinco partes. Cada paso es una cosa que haces, un clip corto de eso mismo y, donde la hay, la línea de comandos que hace lo mismo. Los clips arrancan cuando entran en pantalla y no tienen sonido. Si prefieres verlo todo seguido antes, este es el recorrido entero, algo más de cuatro minutos:
+Esta página está pensada para seguirla con la ventana abierta. Tiene 33 pasos en cinco partes. Cada paso es una cosa que haces, un clip corto de eso mismo y, donde la hay, la línea de comandos que hace lo mismo. Los clips arrancan cuando entran en pantalla y no tienen sonido. El vídeo completo dura algo más de cuatro minutos. Puedes saltar a cada capítulo desde los botones bajo el reproductor.
 
-<video controls playsinline preload="none" style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir/full.jpg">
-  <source src="/assets/video/faramir-full.mp4" type="video/mp4">
-</video>
+{% include faramir-film.html %}
 
 | Parte | Qué haces | Pasos |
 |---|---|---|

@@ -3,6 +3,7 @@ layout: post
 title: "faramir: todos los sitios donde mira"
 short: "Las técnicas de persistencia que revisa, en Windows y Linux"
 date: 2026-11-18 23:58:00 +0100
+last_modified_at: 2026-12-25
 category: tools
 section: faramir
 order: 20
@@ -13,7 +14,9 @@ description: "El catálogo de lo que faramir revisa: claves de arranque, servici
 comments: true
 image: /assets/images/social/faramir.png
 ---
-Esta página es para consultar. Lista los sitios en los que [faramir](/es/tools/faramir-persistence/) busca persistencia, agrupados por la idea que hay detrás de cada uno, con su técnica de ATT&CK.
+Si tienes una fila del CSV, pega el campo `artifact` en el buscador de fichas. Para empezar por el sistema operativo o una familia de técnicas, usa el [atlas](#atlas). Cada punto lleva a una o varias fichas de Faramir 1.0.4.
+
+{% include faramir-route.html %}
 
 Dos notas para leer las tablas:
 
@@ -98,7 +101,11 @@ Sitios que se cargan dentro del proceso de inicio de sesión. Quien se instala a
 | Suscripciones a eventos de WMI | El repositorio WMI (`OBJECTS.DATA`): lo que ejecuta un consumidor y la consulta que lo dispara | T1546.003 |
 | Controlador de telemetría | `AppCompatFlags\TelemetryController`: comandos que el Compatibility Appraiser ejecuta como SYSTEM | T1053.005 |
 | Programa de verificación de arranque | `BootVerificationProgram\ImagePath` y `ServiceControlManagerExtension` | T1547 |
-| Módulos de IIS | Módulos nativos (`globalModules`, una DLL que se carga en cada `w3wp.exe`) y módulos administrados de `applicationHost.config`, fechados con el historial de configuración de IIS | T1505.004 |
+| [Módulos de IIS](/es/artifacts/faramir/windows-iis-modules/) | Registro y activación de módulos nativos o administrados. Comprueba el ámbito efectivo de la aplicación. | T1505.004 |
+| [Controladores de IIS](/es/artifacts/faramir/windows-iis-handlers/) | Asignación entre ruta, verbo y controlador. El historial puede conservar entradas eliminadas. | T1505.004, T1505.003 |
+| [machineKey de ASP.NET](/es/artifacts/faramir/windows-iis-machine-key/) | Parámetros explícitos de validación o cifrado. Revisa el alcance de la configuración. | T1606¹ |
+
+¹ Faramir asocia esta configuración con T1606. La presencia de una clave explícita por sí sola no demuestra falsificación.
 
 ## DLL que alguien carga por ti
 

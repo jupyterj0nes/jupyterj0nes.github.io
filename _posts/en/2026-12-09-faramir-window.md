@@ -3,6 +3,7 @@ layout: post
 title: "faramir's window, step by step"
 short: "faramir's window, step by step"
 date: 2026-12-09 01:00:00 +0100
+last_modified_at: 2026-12-25
 category: tools
 section: faramir
 order: 15
@@ -15,11 +16,9 @@ image: /assets/images/social/faramir.png
 ---
 The [first article](/en/tools/faramir-persistence/) is all command line. This one is the window: `faramir --ui`, or a double click on Windows. It does nothing the command line cannot do, because every button runs `faramir --case …` underneath, but a case with several machines is read faster as a picture.
 
-This page is meant to be followed with the window open. It has 33 steps in five parts. Each step is one thing you do, a short clip of exactly that, and the command line that does the same where there is one. The clips play when they come on screen and have no sound. If you would rather watch it all at once first, this is the whole walkthrough, a little over four minutes:
+This page is meant to be followed with the window open. It has 33 steps in five parts. Each step is one thing you do, a short clip of exactly that, and the command line that does the same where there is one. The clips play when they come on screen and have no sound. The full walkthrough runs just over four minutes. Use the buttons below the player to jump to a chapter.
 
-<video controls playsinline preload="none" style="display:block; margin: 1rem auto; max-width: 100%; border-radius: 6px;" poster="/assets/images/faramir/full.jpg">
-  <source src="/assets/video/faramir-full.mp4" type="video/mp4">
-</video>
+{% include faramir-film.html %}
 
 | Part | What you do | Steps |
 |---|---|---|

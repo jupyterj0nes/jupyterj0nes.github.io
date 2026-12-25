@@ -19,7 +19,7 @@
 .ca-chapters { padding:0 1rem 1rem }
 .ca-route { border-top:1px solid #324c66; padding-top:1rem; margin:1.8rem 0 1.1rem }
 .ca-route strong, .ca-ratio strong, .ca-observed strong { display:block; width:100%; font:600 .82rem/1.6 "Space Mono",monospace; color:#79efce; margin-bottom:.45rem }
-.ca-chapters a[aria-current], .ca-chapters a:hover, .ca-route a:hover, .ca-motion [data-gif]:hover { color:#081c26; background:#85f0d7 }
+.post-content .ca-chapters a[aria-current], .post-content .ca-chapters a:hover, .ca-route a:hover, .ca-motion [data-gif]:hover { color:#081c26; background:#85f0d7 }
 .ca-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin:1.5rem 0 }
 .ca-counts span, .ca-ratio, .ca-info, .ca-observed, .ca-index { border:1px solid #2b4460; background:linear-gradient(125deg,#101f35,#0b1528); padding:1.15rem; border-radius:12px; color:#c1d3e6; line-height:1.5 }
 .ca-counts span { font-size:.9rem; overflow-wrap:anywhere }
