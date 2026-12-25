@@ -108,6 +108,9 @@ layout: default
 
     <div class="post-content">
       {{ content }}
+      {% if sec contains 'lateral-' or page.ref == 'tool-masstin-custom-parsers' or page.ref == 'tool-masstin-parse' or page.ref == 'tool-masstin-viewer-hosts-addresses' %}
+        {% include masstin-related.html %}
+      {% endif %}
       {% if sec == 'execution' %}{% include caarea-related.html %}{% endif %}
     </div>
 

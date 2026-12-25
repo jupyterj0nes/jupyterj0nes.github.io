@@ -38,6 +38,7 @@ layout: default
     <section class="hub-group{% if g.sub %} hub-sub{% endif %}"{% if g.anchor %} id="{{ g.anchor }}"{% endif %}>
       {% if g.sub %}<h3>{{ g.title }}</h3>{% else %}<h2>{{ g.title }}</h2>{% endif %}
       {% if g.text %}<p class="hub-text">{{ g.text | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
+      {% if g.anchor == 'lateral' and page.ref == 'artifacts' %}{% include masstin-index.html %}{% endif %}
       {% if g.anchor == 'execution' and page.ref == 'artifacts' %}{% include caarea-index.html %}{% endif %}
       {% if g.anchor == 'persistence' and page.ref == 'artifacts' %}{% include faramir-index.html %}{% endif %}
       <ul class="hub-list{% if posts.size > 2 %} hub-cards{% endif %}">

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Libre+Franklin:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-{% if page.section == 'caarea' or page.section == 'execution' or page.layout == 'caarea-source' or page.ref == 'artifacts' or page.layout == 'faramir-source' or page.section == 'faramir' %}
+{% if page.section == 'caarea' or page.section == 'execution' or page.layout == 'caarea-source' or page.ref == 'artifacts' or page.layout == 'masstin-source' or page.layout == 'faramir-source' or page.section == 'faramir' %}
 <link rel="stylesheet" href="/assets/css/caarea.css">
 <script src="/assets/js/caarea.js" defer></script>
 {% endif %}
@@ -28,7 +28,7 @@
 {%- endcomment -%}
 {%- if page.ref -%}
   {%- assign alternates = site.posts | where: "ref", page.ref -%}
-  {%- if page.layout == 'caarea-source' or page.layout == 'faramir-source' or page.ref == 'artifacts' or page.layout == 'tool' or page.ref == 'tools' -%}
+  {%- if page.layout == 'caarea-source' or page.layout == 'masstin-source' or page.layout == 'faramir-source' or page.ref == 'artifacts' or page.layout == 'tool' or page.ref == 'tools' -%}
     {%- assign alternates = site.pages | where: "ref", page.ref -%}
   {%- endif -%}
   {%- for alt in alternates -%}

@@ -33,9 +33,39 @@ masstin:
       sections: [masstin-recover]
     - id: sources
       icon: folder
-      es: Artefactos
-      en: Artifacts
+      es: Guías de artefactos
+      en: Artifact guides
       sections: [lateral-windows, lateral-linux, lateral-macos, lateral-feeds]
+    - id: windows
+      icon: windows
+      es: Fichas Windows
+      en: Windows notes
+      system: Windows
+    - id: linux
+      icon: terminal
+      es: Fichas Linux
+      en: Linux notes
+      system: Linux
+    - id: macos
+      icon: view
+      es: Fichas macOS
+      en: macOS notes
+      system: macOS
+    - id: json
+      icon: layers
+      es: Exportaciones JSON
+      en: JSON exports
+      system: JSON
+    - id: cortex
+      icon: tree
+      es: Cortex XDR
+      en: Cortex XDR
+      system: Cortex XDR
+    - id: yaml
+      icon: terminal
+      es: Reglas YAML
+      en: YAML rules
+      system: YAML
     - id: ref
       icon: book
       es: Referencia

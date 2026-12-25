@@ -37,6 +37,7 @@
     observer.observe(video);
   }
 
+  const masstin = !!map.closest('.tm-masstin');
   const find = map.querySelector('input');
   const pager = board.querySelector('.tm-pager');
   const output = pager.querySelector('output');
@@ -92,7 +93,11 @@
     const query = normalize(find.value).trim();
     const terms = query.split(/\s+/).map(term =>
       term.replace(/^(windows:persistence:|linux:)(?:(?:deleted|carved|previous_version|logged|removed_since_vss):)+(?=.)/, '$1'));
-    const matches = query ? all.filter(link => terms.every(t => index.get(link).includes(t))) : active.links;
+    const matches = query ? all.filter(link => {
+      const text = index.get(link);
+      return terms.every(t => masstin && /^\d+$/.test(t)
+        ? text.split(/[\s:-]+/).includes(t) : text.includes(t));
+    }) : active.links;
     const last = Math.max(0, Math.ceil(matches.length / perPage) - 1);
     page = Math.max(0, Math.min(last, page));
     const start = page * perPage;

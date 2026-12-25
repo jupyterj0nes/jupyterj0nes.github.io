@@ -8,7 +8,7 @@ permalink: /en/artifacts/
 groups:
   - title: "Logons and lateral movement"
     anchor: lateral
-    text: "Who got into which machine, from where and with which account. This is what [masstin](/en/tools/masstin/) reads."
+    text: "Look up a connection by channel and event ID, path or CSV label. The field notes include lab samples. [Watch the masstin demo](/en/tools/masstin/)."
   - title: "Windows"
     section: lateral-windows
     sub: true

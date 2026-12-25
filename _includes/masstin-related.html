@@ -1,0 +1,14 @@
+{% assign notes = site.pages | where: 'layout', 'masstin-source' | where: 'lang', page.lang | sort: 'title' %}
+{% capture ma_links %}
+  {% for n in notes %}
+    {% assign key = n.ref | remove_first: 'ma-' %}
+    {% assign parent = '/' | append: page.lang | append: '/' | append: site.data.masstin[key].parent | append: '/' %}
+    {% if parent == page.url %}<li><a href="{{ n.url }}">{{ n.title | escape }}</a></li>{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign ma_links = ma_links | strip %}
+{% if ma_links != '' %}
+<h2 id="masstin-notes">{% if page.lang == 'es' %}Fichas de masstin{% else %}masstin field notes{% endif %}</h2>
+<ul>{{ ma_links }}</ul>
+<p><a href="/{{ page.lang }}/artifacts/#lateral">{% if page.lang == 'es' %}Buscar en todas las fichas{% else %}Search all field notes{% endif %} →</a></p>
+{% endif %}

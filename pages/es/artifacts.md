@@ -8,7 +8,7 @@ permalink: /es/artifacts/
 groups:
   - title: "Inicios de sesión y movimiento lateral"
     anchor: lateral
-    text: "Quién entró en qué máquina, desde dónde y con qué cuenta. Es lo que lee [masstin](/es/tools/masstin/)."
+    text: "Busca una conexión por canal e ID de evento, por ruta o por el nombre que recibe en el CSV. Las fichas incluyen muestras de laboratorio. [Ver la demo de masstin](/es/tools/masstin/)."
   - title: "Windows"
     section: lateral-windows
     sub: true

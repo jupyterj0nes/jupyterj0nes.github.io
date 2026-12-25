@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{% assign es = false %}{% if page.lang == "es" %}{% assign es = true %}{% endif %}
+{% assign slug = page.ref | remove_first: 'ma-' %}
+{% assign record = site.data.masstin[slug] %}
+{% assign tags = page.artifacts %}
+{% assign row = record.row %}
+<article class="post-full ca-sheet ma-sheet">
+  <div class="container container-narrow">
+    <nav class="crumbs" aria-label="masstin">
+      <a href="/{{ page.lang }}/tools/masstin/">masstin</a> ›
+      <a href="/{{ page.lang }}/artifacts/#lateral">{% if es %}Movimiento lateral{% else %}Lateral movement{% endif %}</a> › {{ page.system }}
+    </nav>
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% include guide-top.html %}
+    <div class="post-content">
+      <h2 id="source">{% if es %}Dónde buscar{% else %}Where to look{% endif %}</h2>
+      <dl class="ca-info">
+        {% if record.channel %}<dt>{% if es %}Canal{% else %}Channel{% endif %}</dt><dd><code>{{ record.channel | escape }}</code></dd>{% endif %}
+        <dt>{% if es %}Fuente{% else %}Source{% endif %} · {{ page.system }}</dt>
+        <dd><code>{{ page.source_path | escape | replace: '\', '\<wbr>' | replace: '/', '/<wbr>' }}</code></dd>
+        <dt>{% if es %}Campos y términos de búsqueda{% else %}Fields and search terms{% endif %}</dt>
+        <dd>{% assign fields = page.fields | split: ' ' %}{% for f in fields %}<code>{{ f | escape }}</code> {% endfor %}</dd>
+        {% unless record.results %}
+        <dt>{% if record.context or record.export %}{% if es %}Referencia{% else %}Reference{% endif %}{% elsif record.prefix %}{% if es %}Prefijos{% else %}Prefixes{% endif %} · event_id{% else %}event_id{% endif %}</dt>
+        <dd>{% for field in tags %}<code>{{ field | escape }}</code> {% endfor %}</dd>
+        {% endunless %}
+        <dt>masstin 1.5.3</dt><dd><code>{{ page.action }}</code></dd>
+      </dl>
+
+      <h2 id="interpretation">{% if es %}Cómo interpretarlo{% else %}How to read it{% endif %}</h2>
+      {{ content }}
+
+      {% if record.fixture or record.results %}
+      <h2 id="sample">{% if es %}Prueba con masstin{% else %}Test with masstin{% endif %}</h2>
+      {% if record.fixture %}
+      <p>{% if es %}La muestra es sintética. Descomprime el ZIP en una carpeta vacía y ejecuta la orden desde esa carpeta.{% else %}This is synthetic data. Extract the ZIP into an empty folder and run the command from that folder.{% endif %}
+      {% if record.channel %}{% if es %}El ejemplo usa JSON de Winlogbeat para probar la interpretación del evento. Para un EVTX original usa <code>parse-windows</code>.{% else %}The example uses Winlogbeat JSON to exercise the event mapping. Use <code>parse-windows</code> for a native EVTX file.{% endif %}{% endif %}</p>
+      <nav class="ca-route"><a href="/assets/examples/masstin/{{ slug }}.zip" download>{% if es %}Descargar muestra{% else %}Download sample{% endif %} · ZIP ↓</a></nav>
+      {% if record.input %}<details class="ma-input">
+        <summary>{% if es %}Ver la entrada{% else %}View input{% endif %} · {{ record.fixture | escape }}</summary>
+        <pre><code>{{ record.input | escape }}</code></pre>
+      </details>{% endif %}
+      {% else %}
+      <p>{% if es %}La prueba utiliza el <a href="{{ record.sample }}">fichero de ejemplo</a> incluido con la regla. Ejecuta la orden desde la raíz de la <a href="{{ record.sample | split: '/blob/' | first }}/tree/{{ record.sample | split: '/blob/' | last | split: '/' | first }}">copia de masstin</a> que contiene la carpeta <code>rules</code>.{% else %}The test uses the <a href="{{ record.sample }}">sample file</a> shipped with the rule. Run the command from the root of the <a href="{{ record.sample | split: '/blob/' | first }}/tree/{{ record.sample | split: '/blob/' | last | split: '/' | first }}">masstin checkout</a> containing the <code>rules</code> folder.{% endif %}</p>
+      {% endif %}
+      <pre><code class="language-bash">{{ record.cli | escape }}</code></pre>
+      {% if record.results %}
+      <h2 id="results">{% if es %}Resultados de la muestra{% else %}Sample results{% endif %}</h2>
+      <p>{% if es %}Cada cifra cuenta filas del CSV. Un cero indica que el ejemplo no produjo esa combinación, aunque la regla la contempla.{% else %}Counts refer to CSV rows. A zero means the sample did not produce that combination, even though the rule defines it.{% endif %}</p>
+      <table class="ma-results">
+        <thead><tr><th>event_id</th><th>event_type</th><th>{% if es %}Filas{% else %}Rows{% endif %}</th></tr></thead>
+        <tbody>{% for item in record.results %}<tr><td>{{ item[0] | escape }}</td><td>{{ item[1] | escape }}</td><td>{{ item[2] }}</td></tr>{% endfor %}</tbody>
+      </table>
+      {% else %}
+      <h2 id="results">{% if es %}Resultado de la muestra{% else %}Sample result{% endif %}</h2>
+      <div class="ma-sample">
+        <div class="ma-caption"><span>{% if es %}Filas en el CSV{% else %}CSV rows{% endif %} · {{ record.count }}</span>
+          {% if row %}<strong>{{ row.event_type }}</strong>{% elsif record.fact %}<strong>.masstin · hosts</strong>{% endif %}
+        </div>
+        {% if row %}
+        {% if record.first_time %}<p>{% if es %}La primera fila lleva la fecha <code>{{ record.first_time }}</code>. La segunda cruza el cambio de año.{% else %}The first row is dated <code>{{ record.first_time }}</code>. The second falls in the following year.{% endif %}</p>
+        {% elsif record.count > 1 %}<p>{% if es %}La primera fila corresponde al inicio previo. Estos son los campos de la segunda.{% else %}The first row records the earlier logon. These are fields from the second row.{% endif %}</p>{% endif %}
+        <dl>{% for field in row %}<dt>{{ field[0] | escape }}</dt><dd>{{ field[1] | escape }}</dd>{% endfor %}</dl>
+        {% elsif record.fact %}
+        <dl>{% for field in record.fact %}<dt>{{ field[0] | escape }}</dt><dd>{{ field[1] | escape }}</dd>{% endfor %}</dl>
+        {% else %}
+        <p>{% if es %}El CSV conserva la cabecera. La muestra aislada de {{ tags.first }} no genera una sesión adicional.{% else %}The CSV keeps its header. The isolated {{ tags.first }} sample produces no additional session.{% endif %}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% endif %}
+      <h2 id="references">{% if es %}Fuentes y lecturas relacionadas{% else %}Sources and further reading{% endif %}</h2>
+      <p><a href="{{ record.parser }}">{% if record.results %}{% if es %}Regla YAML{% else %}YAML rule{% endif %}{% else %}{% if es %}Código del lector{% else %}Reader source{% endif %}{% endif %} ↗</a> · <a href="{{ record.url }}">{{ record.reference | escape }} ↗</a></p>
+      <nav class="ca-route">
+        {% for note in page.related %}<a href="/{{ page.lang }}/artifacts/masstin/{{ note.slug }}/">{{ note.name | escape }}</a>{% endfor %}
+        <a href="/{{ page.lang }}/{{ record.parent }}/">{% if es %}Guía de la fuente{% else %}Source guide{% endif %}</a>
+        <a href="/{{ page.lang }}/artifacts/#lateral">{% if es %}Todas las fichas{% else %}All field notes{% endif %}</a>
+        <a href="/{{ page.lang }}/tools/masstin/">{% if es %}Vídeo y mapa de masstin{% else %}masstin video and map{% endif %}</a>
+      </nav>
+    </div>
+  </div>
+</article>

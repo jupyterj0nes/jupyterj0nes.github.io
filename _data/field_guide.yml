@@ -49,3 +49,30 @@ faramir-source:
       - [artifact, "Type of entry Faramir identified in the evidence."]
       - [recovered_from, "Copy or structure the entry was recovered from, where applicable."]
       - [confidence, "Confidence in the recovery of an entry. The analyst’s verdict is recorded separately."]
+masstin-source:
+  es:
+    level: intermedio
+    learn:
+      - "Buscar `@first` y `@second` en la fuente y entender qué aportan al caso"
+      - "Contrastar la interpretación de masstin con una segunda evidencia"
+    need:
+      - "La fuente de @system indicada abajo o una copia de trabajo"
+      - "Para analizar la fuente original, masstin 1.5.3 con la acción `@action`"
+    terms:
+      - [event_id, "Número de evento o etiqueta asignada por el lector. En Windows, comprueba también el canal."]
+      - [event_type, "Clasificación común de masstin. Varias fases de una sesión pueden compartir categoría."]
+      - [log_filename, "Fichero o conjunto de datos del que procede la fila."]
+      - [logon_id, "Identificador para relacionar registros. Su significado y su alcance dependen del lector y del equipo."]
+  en:
+    level: intermediate
+    learn:
+      - "Look for `@first` and `@second` in the source and interpret them in context"
+      - "Check the masstin interpretation against independent evidence"
+    need:
+      - "The @system source listed below or a working copy"
+      - "To analyse the original source, masstin 1.5.3 with the `@action` action"
+    terms:
+      - [event_id, "Original event number or reader label. On Windows check the channel as well."]
+      - [event_type, "Common masstin classification. Several stages of one session can share a category."]
+      - [log_filename, "File or dataset that supplied the row."]
+      - [logon_id, "Identifier for correlating records. Its meaning and scope depend on the reader and host."]

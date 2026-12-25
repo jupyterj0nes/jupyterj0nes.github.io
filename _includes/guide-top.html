@@ -31,6 +31,12 @@
     {%- assign label = page.artifacts.first | escape -%}
     {%- assign action = page.action | default: "" | escape -%}
     {%- assign system = page.system | escape -%}
+    {%- if page.layout == 'masstin-source' -%}
+      {%- assign keys = page.fields | split: ' ' -%}
+      {%- assign key1 = keys[0] | escape -%}
+      {%- assign key2 = keys[1] | escape -%}
+      {%- assign guide_columns = guide_columns | replace: '@first', key1 | replace: '@second', key2 -%}
+    {%- endif -%}
     {{ guide_columns | replace: '@label', label | replace: '@action', action | replace: '@system', system }}
   {%- else -%}
     {{ guide_columns }}

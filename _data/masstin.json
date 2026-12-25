@@ -1,0 +1,1828 @@
+{
+  "security-4624": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4624",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4624/security-4624.json",
+    "cli": "masstin -a parser-elastic -f security-4624/security-4624.json -o security-4624.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4624,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"WorkstationName\": \"WS01\",\n      \"LogonType\": \"3\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4624",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    }
+  },
+  "security-4625": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4625",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4625/security-4625.json",
+    "cli": "masstin -a parser-elastic -f security-4625/security-4625.json -o security-4625.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4625,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"WorkstationName\": \"WS01\",\n      \"LogonType\": \"3\",\n      \"Status\": \"0xc000006d\",\n      \"SubStatus\": \"0xc000006a\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4625",
+      "event_type": "FAILED_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "detail": "Wrong password (0xc000006a)"
+    }
+  },
+  "security-4634": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4634",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4634",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4634/security-4634.json",
+    "cli": "masstin -a parser-elastic -f security-4634/security-4634.json -o security-4634.csv",
+    "count": 2,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:20:00Z\",\n  \"winlog\": {\n    \"event_id\": 4624,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"WorkstationName\": \"WS01\",\n      \"LogonType\": \"3\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  }\n}\n{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4634,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4634",
+      "event_type": "LOGOFF",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    }
+  },
+  "security-4647": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4647",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4647",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4647/security-4647.json",
+    "cli": "masstin -a parser-elastic -f security-4647/security-4647.json -o security-4647.csv",
+    "count": 2,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:20:00Z\",\n  \"winlog\": {\n    \"event_id\": 4624,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"WorkstationName\": \"WS01\",\n      \"LogonType\": \"3\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  }\n}\n{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4647,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4647",
+      "event_type": "LOGOFF",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    }
+  },
+  "security-4648": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4648",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4648",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4648/security-4648.json",
+    "cli": "masstin -a parser-elastic -f security-4648/security-4648.json -o security-4648.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4648,\n    \"channel\": \"Security\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"TargetServerName\": \"FS01\",\n      \"SubjectUserName\": \"luis\",\n      \"SubjectLogonId\": \"0x415\",\n      \"ProcessName\": \"C:\\\\Windows\\\\explorer.exe\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4648",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "subject_user_name": "luis",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x415",
+      "detail": "explicit credentials (outcome not recorded here): C:\\Windows\\explorer.exe"
+    }
+  },
+  "security-4768": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4768",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4768/security-4768.json",
+    "cli": "masstin -a parser-elastic -f security-4768/security-4768.json -o security-4768.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4768,\n    \"channel\": \"Security\",\n    \"computer_name\": \"DC01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"ServiceName\": \"krbtgt\",\n      \"Status\": \"0x0\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4768",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "DC01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3"
+    }
+  },
+  "security-4769": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4769",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4769/security-4769.json",
+    "cli": "masstin -a parser-elastic -f security-4769/security-4769.json -o security-4769.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4769,\n    \"channel\": \"Security\",\n    \"computer_name\": \"DC01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"ServiceName\": \"FS01$\",\n      \"Status\": \"0x0\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4769",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "DC01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "detail": "FS01$"
+    }
+  },
+  "security-4770": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4770",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4770",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4770/security-4770.json",
+    "cli": "masstin -a parser-elastic -f security-4770/security-4770.json -o security-4770.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4770,\n    \"channel\": \"Security\",\n    \"computer_name\": \"DC01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"ServiceName\": \"FS01$\",\n      \"Status\": \"0x0\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4770",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "DC01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "detail": "FS01$"
+    }
+  },
+  "security-4771": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4771",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4771",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4771/security-4771.json",
+    "cli": "masstin -a parser-elastic -f security-4771/security-4771.json -o security-4771.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4771,\n    \"channel\": \"Security\",\n    \"computer_name\": \"DC01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"ServiceName\": \"krbtgt\",\n      \"Status\": \"0x18\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4771",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "DC01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3"
+    }
+  },
+  "security-4776": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4776",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4776",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4776/security-4776.json",
+    "cli": "masstin -a parser-elastic -f security-4776/security-4776.json -o security-4776.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4776,\n    \"channel\": \"Security\",\n    \"computer_name\": \"DC01\",\n    \"event_data\": {\n      \"Workstation\": \"WS01\",\n      \"TargetUserName\": \"ana\",\n      \"Status\": \"0x0\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4776",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "dst_computer": "DC01",
+      "target_user_name": "ana",
+      "logon_type": "3"
+    }
+  },
+  "security-4778": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4778",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4778",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4778/security-4778.json",
+    "cli": "masstin -a parser-elastic -f security-4778/security-4778.json -o security-4778.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4778,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"AccountName\": \"ana\",\n      \"AccountDomain\": \"LAB\",\n      \"ClientName\": \"WS01\",\n      \"ClientAddress\": \"192.0.2.15\",\n      \"LogonID\": \"0x731\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4778",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10",
+      "logon_id": "0x731"
+    }
+  },
+  "security-4779": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 4779",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4779",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-4779/security-4779.json",
+    "cli": "masstin -a parser-elastic -f security-4779/security-4779.json -o security-4779.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4779,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"AccountName\": \"ana\",\n      \"AccountDomain\": \"LAB\",\n      \"ClientName\": \"WS01\",\n      \"ClientAddress\": \"192.0.2.15\",\n      \"LogonID\": \"0x731\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4779",
+      "event_type": "LOGOFF",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10",
+      "logon_id": "0x731"
+    }
+  },
+  "security-5140": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 5140",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5140",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-5140/security-5140.json",
+    "cli": "masstin -a parser-elastic -f security-5140/security-5140.json -o security-5140.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 5140,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"SubjectUserName\": \"ana\",\n      \"SubjectDomainName\": \"LAB\",\n      \"SubjectLogonId\": \"0x731\",\n      \"ShareName\": \"\\\\\\\\*\\\\Docs\",\n      \"IpAddress\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "5140",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "subject_user_name": "ana",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731",
+      "detail": "\\\\*\\Docs"
+    }
+  },
+  "security-5145": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1562",
+    "reference": "Microsoft · 5145",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5145",
+    "parent": "artifacts/security-evtx-lateral-movement",
+    "channel": "Security",
+    "fixture": "security-5145/security-5145.json",
+    "cli": "masstin -a parser-elastic -f security-5145/security-5145.json -o security-5145.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 5145,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"SubjectUserName\": \"ana\",\n      \"SubjectDomainName\": \"LAB\",\n      \"SubjectLogonId\": \"0x731\",\n      \"ShareName\": \"\\\\\\\\*\\\\Docs\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"RelativeTargetName\": \"agenda.txt\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "5145",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "subject_user_name": "ana",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_id": "0x731",
+      "detail": "\\\\*\\Docs\\agenda.txt"
+    }
+  },
+  "rdpclient-1024": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1789",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-RDPClient/Operational",
+    "fixture": "rdpclient-1024/rdpclient-1024.json",
+    "cli": "masstin -a parser-elastic -f rdpclient-1024/rdpclient-1024.json -o rdpclient-1024.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 1024,\n    \"channel\": \"Microsoft-Windows-TerminalServices-RDPClient/Operational\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"Value\": \"FS01:3389\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "1024",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "10"
+    }
+  },
+  "rdpclient-1102": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1789",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-RDPClient/Operational",
+    "fixture": "rdpclient-1102/rdpclient-1102.json",
+    "cli": "masstin -a parser-elastic -f rdpclient-1102/rdpclient-1102.json -o rdpclient-1102.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 1102,\n    \"channel\": \"Microsoft-Windows-TerminalServices-RDPClient/Operational\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"Value\": \"192.0.2.40\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "1102",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "192.0.2.40",
+      "logon_type": "10"
+    }
+  },
+  "rdp-rcm-1149": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1820",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational",
+    "fixture": "rdp-rcm-1149/rdpconnmanager-1149.json",
+    "cli": "masstin -a parser-elastic -f rdp-rcm-1149/rdpconnmanager-1149.json -o rdp-rcm-1149.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 1149,\n    \"channel\": \"Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"Param1\": \"ana\",\n      \"Param2\": \"LAB\",\n      \"Param3\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "1149",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10"
+    }
+  },
+  "rdp-lsm-21": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1865",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+    "fixture": "rdp-lsm-21/rdplocalsession-21.json",
+    "cli": "masstin -a parser-elastic -f rdp-lsm-21/rdplocalsession-21.json -o rdp-lsm-21.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 21,\n    \"channel\": \"Microsoft-Windows-TerminalServices-LocalSessionManager/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"User\": \"LAB\\\\ana\",\n      \"SessionID\": \"4\",\n      \"Address\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "21",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10",
+      "logon_id": "4"
+    }
+  },
+  "rdp-lsm-22": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1865",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+    "fixture": "rdp-lsm-22/rdplocalsession-22.json",
+    "cli": "masstin -a parser-elastic -f rdp-lsm-22/rdplocalsession-22.json -o rdp-lsm-22.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 22,\n    \"channel\": \"Microsoft-Windows-TerminalServices-LocalSessionManager/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"User\": \"LAB\\\\ana\",\n      \"SessionID\": \"4\",\n      \"Address\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "22",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10",
+      "logon_id": "4"
+    }
+  },
+  "rdp-lsm-24": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1865",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+    "fixture": "rdp-lsm-24/rdplocalsession-24.json",
+    "cli": "masstin -a parser-elastic -f rdp-lsm-24/rdplocalsession-24.json -o rdp-lsm-24.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 24,\n    \"channel\": \"Microsoft-Windows-TerminalServices-LocalSessionManager/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"User\": \"LAB\\\\ana\",\n      \"SessionID\": \"4\",\n      \"Address\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "24",
+      "event_type": "LOGOFF",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10",
+      "logon_id": "4"
+    }
+  },
+  "rdp-lsm-25": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1865",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+    "fixture": "rdp-lsm-25/rdplocalsession-25.json",
+    "cli": "masstin -a parser-elastic -f rdp-lsm-25/rdplocalsession-25.json -o rdp-lsm-25.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 25,\n    \"channel\": \"Microsoft-Windows-TerminalServices-LocalSessionManager/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"User\": \"LAB\\\\ana\",\n      \"SessionID\": \"4\",\n      \"Address\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "25",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "10",
+      "logon_id": "4"
+    }
+  },
+  "rdpcorets-131": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1913",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational",
+    "fixture": "rdpcorets-131/rdpkorets-131.json",
+    "cli": "masstin -a parser-elastic -f rdpcorets-131/rdpkorets-131.json -o rdpcorets-131.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 131,\n    \"channel\": \"Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"ClientIP\": \"192.0.2.15:52118\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "131",
+      "event_type": "CONNECT",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "logon_type": "10"
+    }
+  },
+  "rdpcorets-140": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1913",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational",
+    "fixture": "rdpcorets-140/rdpkorets-140.json",
+    "cli": "masstin -a parser-elastic -f rdpcorets-140/rdpkorets-140.json -o rdpcorets-140.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 140,\n    \"channel\": \"Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"IPString\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "140",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "logon_type": "10",
+      "detail": "NLA: user name or password not correct"
+    }
+  },
+  "rdpcorecdv-131": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1913",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-RemoteDesktopServices-RdpCoreCDV/Operational",
+    "fixture": "rdpcorecdv-131/rdpkorecdv-131.json",
+    "cli": "masstin -a parser-elastic -f rdpcorecdv-131/rdpkorecdv-131.json -o rdpcorecdv-131.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 131,\n    \"channel\": \"Microsoft-Windows-RemoteDesktopServices-RdpCoreCDV/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"ClientIP\": \"192.0.2.15:52118\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "131",
+      "event_type": "CONNECT",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "logon_type": "10"
+    }
+  },
+  "rdpcorecdv-140": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1913",
+    "reference": "RDP · The DFIR Spot",
+    "url": "https://www.thedfirspot.com/post/lateral-movement-remote-desktop-protocol-rdp-event-logs",
+    "parent": "artifacts/terminal-services-evtx",
+    "channel": "Microsoft-Windows-RemoteDesktopServices-RdpCoreCDV/Operational",
+    "fixture": "rdpcorecdv-140/rdpkorecdv-140.json",
+    "cli": "masstin -a parser-elastic -f rdpcorecdv-140/rdpkorecdv-140.json -o rdpcorecdv-140.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 140,\n    \"channel\": \"Microsoft-Windows-RemoteDesktopServices-RdpCoreCDV/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"IPString\": \"192.0.2.15\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "140",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "logon_type": "10",
+      "detail": "NLA: user name or password not correct"
+    }
+  },
+  "smbserver-551": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1658",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBServer/Security",
+    "fixture": "smbserver-551/smbserver-551.json",
+    "cli": "masstin -a parser-elastic -f smbserver-551/smbserver-551.json -o smbserver-551.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 551,\n    \"channel\": \"Microsoft-Windows-SMBServer/Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"ClientName\": \"\\\\\\\\WS01\",\n      \"UserName\": \"LAB\\\\ana\",\n      \"Status\": \"0xc000006d\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "551",
+      "event_type": "FAILED_LOGON",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "detail": "Status 0xc000006d"
+    }
+  },
+  "smbserver-1009": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1658",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBServer/Security",
+    "fixture": "smbserver-1009/smbserver-1009.json",
+    "cli": "masstin -a parser-elastic -f smbserver-1009/smbserver-1009.json -o smbserver-1009.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 1009,\n    \"channel\": \"Microsoft-Windows-SMBServer/Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"ClientName\": \"\\\\\\\\WS01\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "1009",
+      "event_type": "FAILED_LOGON",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3"
+    }
+  },
+  "smbclient-31001": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1704",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Security",
+    "fixture": "smbclient-31001/smbclient-31001.json",
+    "cli": "masstin -a parser-elastic -f smbclient-31001/smbclient-31001.json -o smbclient-31001.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 31001,\n    \"channel\": \"Microsoft-Windows-SMBClient/Security\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\",\n      \"UserName\": \"LAB\\\\ana\",\n      \"ShareName\": \"\\\\\\\\FS01\\\\Docs\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "31001",
+      "event_type": "FAILED_LOGON",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "detail": "Docs"
+    }
+  },
+  "smbclient-30803": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1743",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Connectivity",
+    "fixture": "smbclient-30803/smbclient-30803.json",
+    "cli": "masstin -a parser-elastic -f smbclient-30803/smbclient-30803.json -o smbclient-30803.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 30803,\n    \"channel\": \"Microsoft-Windows-SMBClient/Connectivity\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "30803",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3"
+    }
+  },
+  "smbclient-30804": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1743",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Connectivity",
+    "fixture": "smbclient-30804/smbclient-30804.json",
+    "cli": "masstin -a parser-elastic -f smbclient-30804/smbclient-30804.json -o smbclient-30804.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 30804,\n    \"channel\": \"Microsoft-Windows-SMBClient/Connectivity\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "30804",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3"
+    }
+  },
+  "smbclient-30805": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1743",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Connectivity",
+    "fixture": "smbclient-30805/smbclient-30805.json",
+    "cli": "masstin -a parser-elastic -f smbclient-30805/smbclient-30805.json -o smbclient-30805.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 30805,\n    \"channel\": \"Microsoft-Windows-SMBClient/Connectivity\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "30805",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3"
+    }
+  },
+  "smbclient-30806": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1743",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Connectivity",
+    "fixture": "smbclient-30806/smbclient-30806.json",
+    "cli": "masstin -a parser-elastic -f smbclient-30806/smbclient-30806.json -o smbclient-30806.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 30806,\n    \"channel\": \"Microsoft-Windows-SMBClient/Connectivity\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "30806",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3"
+    }
+  },
+  "smbclient-30807": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1743",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Connectivity",
+    "fixture": "smbclient-30807/smbclient-30807.json",
+    "cli": "masstin -a parser-elastic -f smbclient-30807/smbclient-30807.json -o smbclient-30807.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 30807,\n    \"channel\": \"Microsoft-Windows-SMBClient/Connectivity\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\\\\Docs\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "30807",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3",
+      "detail": "Docs"
+    }
+  },
+  "smbclient-30808": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1743",
+    "reference": "Microsoft · SMB",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview",
+    "parent": "artifacts/smb-evtx-events",
+    "channel": "Microsoft-Windows-SMBClient/Connectivity",
+    "fixture": "smbclient-30808/smbclient-30808.json",
+    "cli": "masstin -a parser-elastic -f smbclient-30808/smbclient-30808.json -o smbclient-30808.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 30808,\n    \"channel\": \"Microsoft-Windows-SMBClient/Connectivity\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"ServerName\": \"\\\\\\\\FS01\\\\Docs\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "30808",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "logon_type": "3",
+      "detail": "Docs"
+    }
+  },
+  "winrm-6": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L2142",
+    "reference": "Microsoft · WinRM",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/winrm/",
+    "parent": "artifacts/winrm-wmi-schtasks-lateral-movement",
+    "channel": "Microsoft-Windows-WinRM/Operational",
+    "fixture": "winrm-6/winrm-6.json",
+    "cli": "masstin -a parser-elastic -f winrm-6/winrm-6.json -o winrm-6.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 6,\n    \"channel\": \"Microsoft-Windows-WinRM/Operational\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"connection\": \"http://FS01:5985/wsman\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "6",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "detail": "WinRM: http://FS01:5985/wsman"
+    }
+  },
+  "wmi-5858": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L2221",
+    "reference": "Microsoft · WMI 5858",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-activity-event-5858-logged-with-resultcode-0x80041032",
+    "parent": "artifacts/winrm-wmi-schtasks-lateral-movement",
+    "channel": "Microsoft-Windows-WMI-Activity/Operational",
+    "fixture": "wmi-5858/wmi-5858.json",
+    "cli": "masstin -a parser-elastic -f wmi-5858/wmi-5858.json -o wmi-5858.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 5858,\n    \"channel\": \"Microsoft-Windows-WMI-Activity/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"User\": \"LAB\\\\ana\",\n      \"ClientMachine\": \"WS01\",\n      \"Operation\": \"IWbemServices::ExecQuery\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "5858",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "detail": "WMI: IWbemServices::ExecQuery"
+    }
+  },
+  "openssh-3": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1956",
+    "reference": "Microsoft · OpenSSH",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/enable-openssh-verbose-logging",
+    "parent": "tools/masstin-parse",
+    "channel": "OpenSSH/Operational",
+    "fixture": "openssh-3/openssh-3.json",
+    "cli": "masstin -a parser-elastic -f openssh-3/openssh-3.json -o openssh-3.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 3,\n    \"channel\": \"OpenSSH/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"payload\": \"Failed password for ana from 192.0.2.15 port 52120 ssh2\"\n    },\n    \"process\": {\n      \"pid\": 802\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "3",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "802",
+      "detail": "ssh/password"
+    }
+  },
+  "openssh-4": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L1956",
+    "reference": "Microsoft · OpenSSH",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/enable-openssh-verbose-logging",
+    "parent": "tools/masstin-parse",
+    "channel": "OpenSSH/Operational",
+    "fixture": "openssh-4/openssh-4.json",
+    "cli": "masstin -a parser-elastic -f openssh-4/openssh-4.json -o openssh-4.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4,\n    \"channel\": \"OpenSSH/Operational\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"payload\": \"Accepted publickey for ana from 192.0.2.15 port 52120 ssh2\"\n    },\n    \"process\": {\n      \"pid\": 802\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "802",
+      "detail": "ssh/publickey"
+    }
+  },
+  "sysmon-3": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L2274",
+    "reference": "Microsoft · Sysmon",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events",
+    "parent": "tools/masstin-parse",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "fixture": "sysmon-3/sysmon-3.json",
+    "cli": "masstin -a parser-elastic -f sysmon-3/sysmon-3.json -o sysmon-3.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 3,\n    \"channel\": \"Microsoft-Windows-Sysmon/Operational\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"Initiated\": \"true\",\n      \"SourceIp\": \"192.0.2.15\",\n      \"DestinationHostname\": \"FS01\",\n      \"DestinationIp\": \"192.0.2.40\",\n      \"DestinationPort\": \"445\",\n      \"User\": \"LAB\\\\ana\",\n      \"Protocol\": \"tcp\",\n      \"Image\": \"explorer.exe\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "3",
+      "event_type": "CONNECT",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "detail": "Sysmon3 tcp explorer.exe :445"
+    }
+  },
+  "grouppolicy-5308": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse.rs#L2123",
+    "reference": "Microsoft · Group Policy",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope",
+    "parent": "tools/masstin-viewer-hosts-addresses",
+    "channel": "Microsoft-Windows-GroupPolicy/Operational",
+    "fixture": "grouppolicy-5308/grouppolicy-5308.json",
+    "cli": "masstin -a parser-elastic -f grouppolicy-5308/grouppolicy-5308.json -o grouppolicy-5308.csv",
+    "count": 0,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 5308,\n    \"channel\": \"Microsoft-Windows-GroupPolicy/Operational\",\n    \"computer_name\": \"WS01\",\n    \"event_data\": {\n      \"DCName\": \"\\\\\\\\DC01.lab.example\",\n      \"DCIPAddress\": \"192.0.2.10\"\n    }\n  }\n}",
+    "fact": {
+      "host": "DC01.lab.example",
+      "address": "192.0.2.10",
+      "kind": "locator",
+      "from": "2026-04-15 08:30:00",
+      "to": "2026-04-15 08:30:00",
+      "source": "Group Policy 5308 on WS01: the domain controller it found"
+    },
+    "context": true
+  },
+  "ual": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_ual.rs#L254",
+    "reference": "Microsoft · UAL",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/user-access-logging/manage-user-access-logging",
+    "parent": "tools/masstin-ual"
+  },
+  "mountpoints": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_mountpoints.rs#L101",
+    "reference": "Microsoft · Registry hives",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives",
+    "parent": "artifacts/mountpoints2-lateral-movement"
+  },
+  "tasks": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_tasks.rs#L53",
+    "reference": "Microsoft · Author",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/taskschedulerschema-author-registrationinfotype-element",
+    "parent": "artifacts/winrm-wmi-schtasks-lateral-movement"
+  },
+  "system": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_hostcfg.rs#L73",
+    "reference": "Microsoft · TCP/IP",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-and-nbt-configuration-parameters",
+    "parent": "tools/masstin-viewer-hosts-addresses",
+    "context": true
+  },
+  "auth": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1588",
+    "reference": "OpenBSD · sshd",
+    "url": "https://man.openbsd.org/sshd.8",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "auth/LN01/auth.log",
+    "cli": "masstin -a parse-linux -f auth/LN01/auth.log -o auth.csv",
+    "count": 1,
+    "input": "2026-04-15T08:30:00+00:00 LN01 sshd[521]: Accepted publickey for ana from 192.0.2.15 port 52100 ssh2",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_SUCCESS",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "521",
+      "detail": "ssh/publickey"
+    }
+  },
+  "secure": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1610",
+    "reference": "OpenBSD · sshd",
+    "url": "https://man.openbsd.org/sshd.8",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "secure/LN01/secure",
+    "cli": "masstin -a parse-linux -f secure/LN01/secure -o secure.csv",
+    "count": 1,
+    "input": "2026-04-15T08:30:00+00:00 LN01 sshd[522]: Failed password for ana from 192.0.2.15 port 52100 ssh2",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_FAILED",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "522",
+      "detail": "ssh/password"
+    }
+  },
+  "messages": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1660",
+    "reference": "OpenBSD · sshd",
+    "url": "https://man.openbsd.org/sshd.8",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "messages/LN01/messages",
+    "cli": "masstin -a parse-linux -f messages/LN01/messages -o messages.csv",
+    "count": 1,
+    "input": "2026-04-15T08:30:00+00:00 LN01 sshd[523]: Invalid user test from 192.0.2.15 port 52100",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_FAILED",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "test",
+      "logon_type": "SSH",
+      "logon_id": "523",
+      "detail": "ssh/invalid-user"
+    }
+  },
+  "xinetd": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1568",
+    "reference": "OpenBSD · sshd",
+    "url": "https://man.openbsd.org/sshd.8",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "xinetd/LN01/messages",
+    "cli": "masstin -a parse-linux -f xinetd/LN01/messages -o xinetd.csv",
+    "count": 1,
+    "input": "2026-04-15T08:30:00+00:00 LN01 xinetd[77]: START: ssh pid=533 from=::ffff:192.0.2.15",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_CONNECT",
+      "event_type": "CONNECT",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "logon_type": "SSH",
+      "detail": "xinetd"
+    }
+  },
+  "pam": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1744",
+    "reference": "Linux · pam unix(8)",
+    "url": "https://man7.org/linux/man-pages/man8/pam_unix.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "pam/LN01/auth.log",
+    "cli": "masstin -a parse-linux -f pam/LN01/auth.log -o pam.csv",
+    "count": 1,
+    "input": "2026-04-15T08:30:00+00:00 LN01 sshd[521]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.15  user=ana",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_FAILED",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "521",
+      "detail": "pam"
+    }
+  },
+  "wtmp": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1042",
+    "reference": "Linux · utmp(5)",
+    "url": "https://man7.org/linux/man-pages/man5/utmp.5.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "wtmp/LN01/wtmp",
+    "cli": "masstin -a parse-linux -f wtmp/LN01/wtmp -o wtmp.csv",
+    "count": 1,
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "LOGIN",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "521",
+      "detail": "pts/1"
+    }
+  },
+  "utmp": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1001",
+    "reference": "Linux · utmp(5)",
+    "url": "https://man7.org/linux/man-pages/man5/utmp.5.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "utmp/LN01/utmp",
+    "cli": "masstin -a parse-linux -f utmp/LN01/utmp -o utmp.csv",
+    "count": 1,
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "LOGIN",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "521",
+      "detail": "pts/1"
+    }
+  },
+  "btmp": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1076",
+    "reference": "Linux · utmp(5)",
+    "url": "https://man7.org/linux/man-pages/man5/utmp.5.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "btmp/LN01/btmp",
+    "cli": "masstin -a parse-linux -f btmp/LN01/btmp -o btmp.csv",
+    "count": 1,
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "FAILED_LOGIN",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "521",
+      "detail": "pts/1"
+    }
+  },
+  "lastlog": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1283",
+    "reference": "Linux · lastlog(8)",
+    "url": "https://man7.org/linux/man-pages/man8/lastlog.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "lastlog/LN01/lastlog",
+    "cli": "masstin -a parse-linux -f lastlog/LN01/lastlog -o lastlog.csv",
+    "count": 1,
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "LASTLOG",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "uid:1001",
+      "logon_type": "SSH",
+      "detail": "pts/1"
+    }
+  },
+  "journal": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_journal.rs#L83",
+    "reference": "systemd · Journal fields",
+    "url": "https://www.freedesktop.org/software/systemd/man/252/systemd.journal-fields.html",
+    "parent": "artifacts/linux-forensic-artifacts"
+  },
+  "user-login": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L2170",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "user-login/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f user-login/LN01/audit.log -o user-login.csv",
+    "count": 1,
+    "input": "type=USER_LOGIN msg=audit(1776241800.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=login acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=success'",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_SUCCESS",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "809",
+      "detail": "audit"
+    }
+  },
+  "user-auth": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L2192",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "user-auth/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f user-auth/LN01/audit.log -o user-auth.csv",
+    "count": 1,
+    "input": "type=USER_AUTH msg=audit(1776241800.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=PAM:authentication acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=failed'",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_FAILED",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "809",
+      "detail": "audit"
+    }
+  },
+  "user-end": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L2111",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "user-end/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f user-end/LN01/audit.log -o user-end.csv",
+    "count": 1,
+    "input": "type=USER_END msg=audit(1776241800.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=PAM:session_close acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=success'",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "LOGOUT",
+      "event_type": "LOGOFF",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "809",
+      "detail": "audit session-end"
+    }
+  },
+  "user-err": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L2069",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "user-err/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f user-err/LN01/audit.log -o user-err.csv",
+    "count": 1,
+    "input": "type=USER_ERR msg=audit(1776241800.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=PAM:authentication acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=failed'",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "SSH_FAILED",
+      "event_type": "FAILED_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "809",
+      "detail": "audit"
+    }
+  },
+  "user-acct": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L2066",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "user-acct/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f user-acct/LN01/audit.log -o user-acct.csv",
+    "count": 0,
+    "input": "type=USER_ACCT msg=audit(1776241800.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=PAM:accounting acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=success'",
+    "context": true
+  },
+  "user-start": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L2050",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "user-start/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f user-start/LN01/audit.log -o user-start.csv",
+    "count": 0,
+    "input": "type=USER_START msg=audit(1776241800.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=PAM:session_open acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=success'",
+    "context": true
+  },
+  "audit-connect": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1923",
+    "reference": "Linux Audit · ausearch(8)",
+    "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "fixture": "audit-connect/LN01/audit.log",
+    "cli": "masstin -a parse-linux -f audit-connect/LN01/audit.log -o audit-connect.csv",
+    "count": 2,
+    "input": "type=USER_LOGIN msg=audit(1776241700.000:410): pid=809 uid=0 auid=1001 ses=5 msg='op=login acct=\"ana\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.15 terminal=ssh res=success'\ntype=SYSCALL msg=audit(1776241800.000:411): arch=c000003e syscall=42 success=yes exit=0 a0=3 a2=10 items=0 ppid=809 pid=900 auid=1001 uid=1001 tty=pts0 ses=5 comm=\"ssh\" exe=\"/usr/bin/ssh\"\ntype=SOCKADDR msg=audit(1776241800.000:411): saddr=02000016C00002280000000000000000",
+    "row": {
+      "time_created": "2026-04-15T08:30:00+00:00",
+      "event_id": "AUDIT_CONNECT",
+      "event_type": "CONNECT",
+      "src_computer": "LN01",
+      "dst_computer": "192.0.2.40",
+      "subject_user_name": "uid:1001",
+      "logon_type": "SSH",
+      "logon_id": "809",
+      "detail": "ssh to 192.0.2.40:22, auditd login session 5"
+    }
+  },
+  "passwd": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L1187",
+    "reference": "Linux · passwd(5)",
+    "url": "https://man7.org/linux/man-pages/man5/passwd.5.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "context": true
+  },
+  "timezone": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/linux_tz.rs#L425",
+    "reference": "systemd · localtime",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/localtime.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "context": true
+  },
+  "hostname": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L815",
+    "reference": "Linux · hostname(5)",
+    "url": "https://man7.org/linux/man-pages/man5/hostname.5.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "context": true
+  },
+  "mac-ssh": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_mac.rs#L308",
+    "reference": "Apple · Unified Logging",
+    "url": "https://developer.apple.com/documentation/os/logging",
+    "parent": "tools/masstin-parse",
+    "fixture": "mac-ssh/MAC01.json",
+    "cli": "masstin -a parse-mac -f mac-ssh/MAC01.json -o mac-ssh.csv",
+    "count": 1,
+    "input": "[\n  {\n    \"timestamp\": \"2026-04-15 08:30:00.000000+0000\",\n    \"process\": \"sshd\",\n    \"processID\": 494,\n    \"eventMessage\": \"Accepted publickey for ana from 192.0.2.15 port 52001 ssh2\"\n  }\n]",
+    "row": {
+      "time_created": "2026-04-15T08:30:00.000000Z",
+      "event_id": "MAC-SSHD-OK",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "MAC01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "detail": "ssh accepted publickey"
+    }
+  },
+  "mac-screen": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_mac.rs#L162",
+    "reference": "Screen Sharing · 4n6 Notes",
+    "url": "https://4n6.be-binary.de/en/artifacts/macos/screen-sharing/",
+    "parent": "tools/masstin-parse",
+    "fixture": "mac-screen/MAC01.json",
+    "cli": "masstin -a parse-mac -f mac-screen/MAC01.json -o mac-screen.csv",
+    "count": 1,
+    "input": "[\n  {\n    \"timestamp\": \"2026-04-15 08:30:00.000000+0000\",\n    \"process\": \"screensharingd\",\n    \"processID\": 494,\n    \"eventMessage\": \"Authentication: SUCCEEDED :: User Name: ana :: Viewer Address: 192.0.2.15\"\n  }\n]",
+    "row": {
+      "time_created": "2026-04-15T08:30:00.000000Z",
+      "event_id": "MAC-SCREENSHARE-OK",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "MAC01",
+      "target_user_name": "ana",
+      "logon_type": "ScreenSharing",
+      "detail": "screen sharing authenticated"
+    }
+  },
+  "mac-archive": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_mac.rs#L599",
+    "reference": "Apple · OSLogStore",
+    "url": "https://developer.apple.com/documentation/oslog/oslogstore",
+    "parent": "tools/masstin-parse",
+    "prefix": true
+  },
+  "mac-json": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_mac.rs#L720",
+    "reference": "Apple · Unified Logging",
+    "url": "https://developer.apple.com/documentation/os/logging",
+    "parent": "tools/masstin-parse",
+    "fixture": "mac-json/MAC01.ndjson",
+    "cli": "masstin -a parse-mac -f mac-json/MAC01.ndjson -o mac-json.csv",
+    "count": 1,
+    "input": "{\n  \"timestamp\": \"2026-04-15 08:31:00.000000+0000\",\n  \"processImagePath\": \"/usr/sbin/sshd\",\n  \"processID\": 495,\n  \"eventMessage\": \"Disconnected from user ana 192.0.2.15 port 52001\"\n}",
+    "row": {
+      "time_created": "2026-04-15T08:31:00.000000Z",
+      "event_id": "MAC-SSHD-LOGOFF",
+      "event_type": "LOGOFF",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "MAC01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "detail": "ssh session ended"
+    },
+    "prefix": true
+  },
+  "winlogbeat": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_elastic.rs#L60",
+    "reference": "Elastic · Winlogbeat",
+    "url": "https://www.elastic.co/docs/reference/beats/winlogbeat/exported-fields-winlog",
+    "parent": "artifacts/winlogbeat-elastic-artifacts",
+    "fixture": "winlogbeat/winlogbeat.json",
+    "cli": "masstin -a parser-elastic -f winlogbeat/winlogbeat.json -o winlogbeat.csv",
+    "count": 1,
+    "input": "{\n  \"@timestamp\": \"2026-04-15T08:30:00Z\",\n  \"winlog\": {\n    \"event_id\": 4624,\n    \"channel\": \"Security\",\n    \"computer_name\": \"FS01\",\n    \"event_data\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"WorkstationName\": \"WS01\",\n      \"LogonType\": \"3\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  },\n  \"host\": {\n    \"name\": \"COLLECTOR\"\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00Z",
+      "event_id": "4624",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    },
+    "export": true
+  },
+  "dump": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_elastic.rs#L221",
+    "reference": "evtx dump · evtx",
+    "url": "https://github.com/omerbenamram/evtx",
+    "parent": "artifacts/winlogbeat-elastic-artifacts",
+    "fixture": "dump/dump.json",
+    "cli": "masstin -a parser-elastic -f dump/dump.json -o dump.csv",
+    "count": 1,
+    "input": "{\n  \"Event\": {\n    \"System\": {\n      \"EventID\": 4624,\n      \"Channel\": \"Security\",\n      \"Computer\": \"FS01\",\n      \"TimeCreated\": {\n        \"#attributes\": {\n          \"SystemTime\": \"2026-04-15T08:30:00Z\"\n        }\n      }\n    },\n    \"EventData\": {\n      \"TargetUserName\": \"ana\",\n      \"TargetDomainName\": \"LAB\",\n      \"IpAddress\": \"192.0.2.15\",\n      \"WorkstationName\": \"WS01\",\n      \"LogonType\": \"3\",\n      \"TargetLogonId\": \"0x731\"\n    }\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00.000000Z",
+      "event_id": "4624",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    },
+    "export": true
+  },
+  "veloci": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_elastic.rs#L221",
+    "reference": "Velociraptor · parse evtx",
+    "url": "https://docs.velociraptor.app/vql_reference/parsers/parse_evtx/",
+    "parent": "artifacts/winlogbeat-elastic-artifacts",
+    "fixture": "veloci/veloci.json",
+    "cli": "masstin -a parser-elastic -f veloci/veloci.json -o veloci.csv",
+    "count": 1,
+    "input": "{\n  \"System\": {\n    \"EventID\": {\n      \"Value\": 4624\n    },\n    \"Channel\": \"Security\",\n    \"Computer\": \"FS01\",\n    \"TimeCreated\": {\n      \"SystemTime\": 1776241800\n    }\n  },\n  \"EventData\": {\n    \"TargetUserName\": \"ana\",\n    \"TargetDomainName\": \"LAB\",\n    \"IpAddress\": \"192.0.2.15\",\n    \"WorkstationName\": \"WS01\",\n    \"LogonType\": \"3\",\n    \"TargetLogonId\": \"0x731\"\n  }\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00.000000Z",
+      "event_id": "4624",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    },
+    "export": true
+  },
+  "flat": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_elastic.rs#L165",
+    "reference": "NXLog · im msvistalog",
+    "url": "https://docs.nxlog.co/refman/current/im/msvistalog.html",
+    "parent": "artifacts/winlogbeat-elastic-artifacts",
+    "fixture": "flat/flat.json",
+    "cli": "masstin -a parser-elastic -f flat/flat.json -o flat.csv",
+    "count": 1,
+    "input": "{\n  \"EventID\": 4624,\n  \"Channel\": \"Security\",\n  \"Hostname\": \"FS01\",\n  \"EventTime\": \"2026-04-15 10:30:00\",\n  \"EventReceivedTime\": \"2026-04-15 10:30:02\",\n  \"@timestamp\": \"2026-04-15T08:30:02Z\",\n  \"TargetUserName\": \"ana\",\n  \"TargetDomainName\": \"LAB\",\n  \"IpAddress\": \"192.0.2.15\",\n  \"WorkstationName\": \"WS01\",\n  \"LogonType\": \"3\",\n  \"TargetLogonId\": \"0x731\"\n}",
+    "row": {
+      "time_created": "2026-04-15T08:30:00.000000Z",
+      "event_id": "4624",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_computer": "WS01",
+      "src_ip": "192.0.2.15",
+      "dst_computer": "FS01",
+      "target_user_name": "ana",
+      "target_domain_name": "LAB",
+      "logon_type": "3",
+      "logon_id": "0x731"
+    },
+    "export": true
+  },
+  "cortex-network": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_cortex.rs#L680",
+    "reference": "Cortex XDR · masstin",
+    "url": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/docs/parsing.md#parse-cortex",
+    "parent": "artifacts/cortex-xdr-artifacts"
+  },
+  "cortex-eventlog": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_cortex_eventlog.rs#L111",
+    "reference": "Cortex XDR · masstin",
+    "url": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/docs/parsing.md#parse-cortex",
+    "parent": "artifacts/cortex-xdr-artifacts"
+  },
+  "cortex-forensics": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_cortex_evtx_forensics.rs#L720",
+    "reference": "Cortex XDR · masstin",
+    "url": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/docs/parsing.md#parse-cortex",
+    "parent": "artifacts/cortex-xdr-artifacts"
+  },
+  "cortex-ual": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_cortex_artifacts.rs#L66",
+    "reference": "Microsoft · UAL",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/user-access-logging/manage-user-access-logging",
+    "parent": "artifacts/cortex-xdr-artifacts"
+  },
+  "cortex-mount": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_cortex_artifacts.rs#L111",
+    "reference": "Microsoft · Registry hives",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives",
+    "parent": "artifacts/cortex-xdr-artifacts"
+  },
+  "checkpoint-admin": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/checkpoint-admin.yaml",
+    "reference": "Checkpoint Admin",
+    "url": "https://sc1.checkpoint.com/documents/R81/WebAdminGuides/EN/CP_R81_LoggingAndMonitoring_AdminGuide/Topics-LMG/Log-Exporter.htm",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/samples/checkpoint-admin.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/firewall/checkpoint-admin.yaml -f rules/firewall/samples/checkpoint-admin.sample.log -o checkpoint-admin.csv",
+    "results": [
+      [
+        "CP-ADMIN-LOGIN-FAIL",
+        "FAILED_LOGON",
+        3
+      ],
+      [
+        "CP-ADMIN-LOGIN",
+        "SUCCESSFUL_LOGON",
+        4
+      ],
+      [
+        "CP-EXPERT-LOGIN",
+        "SUCCESSFUL_LOGON",
+        2
+      ]
+    ]
+  },
+  "checkpoint-remote-access": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/checkpoint-remote-access.yaml",
+    "reference": "Checkpoint Remote Access",
+    "url": "https://sc1.checkpoint.com/documents/R81/WebAdminGuides/EN/CP_R81_LoggingAndMonitoring_AdminGuide/Topics-LMG/Log-Exporter.htm",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/samples/checkpoint-remote-access.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/vpn/checkpoint-remote-access.yaml -f rules/vpn/samples/checkpoint-remote-access.sample.log -o checkpoint-remote-access.csv",
+    "results": [
+      [
+        "CP-RA-LOGIN-FAIL",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "CP-RA-LOGIN",
+        "SUCCESSFUL_LOGON",
+        6
+      ],
+      [
+        "CP-RA-LOGOUT",
+        "LOGOFF",
+        1
+      ]
+    ]
+  },
+  "cisco-anyconnect": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/cisco-anyconnect.yaml",
+    "reference": "Cisco Anyconnect",
+    "url": "https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/samples/cisco-anyconnect.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/vpn/cisco-anyconnect.yaml -f rules/vpn/samples/cisco-anyconnect.sample.log -o cisco-anyconnect.csv",
+    "results": [
+      [
+        "ASA-113039",
+        "SUCCESSFUL_LOGON",
+        2
+      ],
+      [
+        "ASA-722022",
+        "SUCCESSFUL_LOGON",
+        2
+      ],
+      [
+        "ASA-722023",
+        "LOGOFF",
+        1
+      ],
+      [
+        "ASA-113019",
+        "LOGOFF",
+        2
+      ]
+    ]
+  },
+  "cisco-asa": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/cisco-asa.yaml",
+    "reference": "Cisco Asa",
+    "url": "https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/samples/cisco-asa.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/firewall/cisco-asa.yaml -f rules/firewall/samples/cisco-asa.sample.log -o cisco-asa.csv",
+    "results": [
+      [
+        "ASA-113004",
+        "SUCCESSFUL_LOGON",
+        0
+      ],
+      [
+        "ASA-113005",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "ASA-605004",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "ASA-605005",
+        "SUCCESSFUL_LOGON",
+        1
+      ],
+      [
+        "ASA-716001",
+        "SUCCESSFUL_LOGON",
+        1
+      ],
+      [
+        "ASA-716002",
+        "LOGOFF",
+        1
+      ]
+    ]
+  },
+  "fortinet-fortigate": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/fortinet-fortigate.yaml",
+    "reference": "Fortinet Fortigate",
+    "url": "https://docs.fortinet.com/document/fortigate/latest/fortios-log-message-reference",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/samples/fortinet-fortigate.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/firewall/fortinet-fortigate.yaml -f rules/firewall/samples/fortinet-fortigate.sample.log -o fortinet-fortigate.csv",
+    "results": [
+      [
+        "FORTI-ADMIN-LOGIN",
+        "SUCCESSFUL_LOGON",
+        1
+      ],
+      [
+        "FORTI-ADMIN-LOGIN-FAIL",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "FORTI-ADMIN-LOGOUT",
+        "LOGOFF",
+        1
+      ],
+      [
+        "FORTI-USER-AUTH",
+        "SUCCESSFUL_LOGON",
+        1
+      ]
+    ]
+  },
+  "fortinet-ssl-vpn": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/fortinet-ssl-vpn.yaml",
+    "reference": "Fortinet Ssl Vpn",
+    "url": "https://docs.fortinet.com/document/fortigate/latest/fortios-log-message-reference",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/samples/fortinet-ssl-vpn.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/vpn/fortinet-ssl-vpn.yaml -f rules/vpn/samples/fortinet-ssl-vpn.sample.log -o fortinet-ssl-vpn.csv",
+    "results": [
+      [
+        "FORTI-VPN-TUNNEL-UP",
+        "SUCCESSFUL_LOGON",
+        2
+      ],
+      [
+        "FORTI-VPN-LOGIN-FAIL",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "FORTI-VPN-TUNNEL-DOWN",
+        "LOGOFF",
+        1
+      ]
+    ]
+  },
+  "palo-alto-globalprotect": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/palo-alto-globalprotect.yaml",
+    "reference": "Palo Alto Globalprotect",
+    "url": "https://docs.paloaltonetworks.com/ngfw/administration/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/globalprotect-log-fields",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/samples/palo-alto-globalprotect.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/vpn/palo-alto-globalprotect.yaml -f rules/vpn/samples/palo-alto-globalprotect.sample.log -o palo-alto-globalprotect.csv",
+    "results": [
+      [
+        "GP-GW-AUTH-SUCC",
+        "SUCCESSFUL_LOGON",
+        1
+      ],
+      [
+        "GP-GW-REGIST-SUCC",
+        "SUCCESSFUL_LOGON",
+        1
+      ],
+      [
+        "GP-AUTH-FAIL",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "GP-GW-LOGOUT",
+        "LOGOFF",
+        0
+      ],
+      [
+        "GP-PORTAL-AUTH-SUCC",
+        "SUCCESSFUL_LOGON",
+        0
+      ]
+    ]
+  },
+  "palo-alto-traffic": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/palo-alto-traffic.yaml",
+    "reference": "Palo Alto Traffic",
+    "url": "https://docs.paloaltonetworks.com/pan-os/11-0/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/traffic-log-fields",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/firewall/samples/palo-alto-traffic.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/firewall/palo-alto-traffic.yaml -f rules/firewall/samples/palo-alto-traffic.sample.log -o palo-alto-traffic.csv",
+    "results": [
+      [
+        "PAN-TRAFFIC-END",
+        "CONNECT",
+        3
+      ],
+      [
+        "PAN-TRAFFIC-START",
+        "CONNECT",
+        0
+      ]
+    ]
+  },
+  "openvpn": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/openvpn.yaml",
+    "reference": "OpenVPN",
+    "url": "https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/vpn/samples/openvpn.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/vpn/openvpn.yaml -f rules/vpn/samples/openvpn.sample.log -o openvpn.csv",
+    "results": [
+      [
+        "OPENVPN-AUTH-SUCC",
+        "SUCCESSFUL_LOGON",
+        0
+      ],
+      [
+        "OPENVPN-AUTH-FAIL",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "OPENVPN-PEER-INIT",
+        "SUCCESSFUL_LOGON",
+        2
+      ],
+      [
+        "OPENVPN-CLIENT-EXIT",
+        "LOGOFF",
+        1
+      ]
+    ]
+  },
+  "cloudflare-access": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/json/cloudflare-access.yaml",
+    "reference": "Cloudflare Access",
+    "url": "https://developers.cloudflare.com/logs/reference/log-fields/account/access_requests/",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/json/samples/cloudflare-access.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/json/cloudflare-access.yaml -f rules/json/samples/cloudflare-access.sample.log -o cloudflare-access.csv",
+    "results": [
+      [
+        "CF-ACCESS-DENIED",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "CF-ACCESS-LOGIN",
+        "SUCCESSFUL_LOGON",
+        3
+      ],
+      [
+        "CF-ACCESS-LOGOUT",
+        "LOGOFF",
+        1
+      ]
+    ]
+  },
+  "zscaler-zpa": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/json/zscaler-zpa.yaml",
+    "reference": "Zscaler Zpa",
+    "url": "https://help.zscaler.com/zpa/about-user-status-log-fields",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/json/samples/zscaler-zpa.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/json/zscaler-zpa.yaml -f rules/json/samples/zscaler-zpa.sample.log -o zscaler-zpa.csv",
+    "results": [
+      [
+        "ZPA-AUTH",
+        "SUCCESSFUL_LOGON",
+        3
+      ],
+      [
+        "ZPA-AUTH-FAIL",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "ZPA-DISCONNECT",
+        "LOGOFF",
+        1
+      ],
+      [
+        "ZPA-CONNECT",
+        "CONNECT",
+        2
+      ]
+    ]
+  },
+  "squid": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/proxy/squid.yaml",
+    "reference": "Squid · LogFormat",
+    "url": "https://wiki.squid-cache.org/Features/LogFormat",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/proxy/samples/squid.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/proxy/squid.yaml -f rules/proxy/samples/squid.sample.log -o squid.csv",
+    "results": [
+      [
+        "SQUID-CONNECT",
+        "CONNECT",
+        2
+      ],
+      [
+        "SQUID-HTTP",
+        "CONNECT",
+        1
+      ],
+      [
+        "SQUID-DENIED",
+        "FAILED_LOGON",
+        1
+      ]
+    ]
+  },
+  "mordor": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/json/mordor.yaml",
+    "reference": "OTRF · Security Datasets",
+    "url": "https://github.com/OTRF/Security-Datasets",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/json/samples/mordor.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/json/mordor.yaml -f rules/json/samples/mordor.sample.log -o mordor.csv",
+    "results": [
+      [
+        "3",
+        "CONNECT",
+        1
+      ],
+      [
+        "4624",
+        "SUCCESSFUL_LOGON",
+        1
+      ],
+      [
+        "4625",
+        "FAILED_LOGON",
+        1
+      ],
+      [
+        "4648",
+        "CONNECT",
+        1
+      ],
+      [
+        "4634",
+        "LOGOFF",
+        0
+      ],
+      [
+        "4647",
+        "LOGOFF",
+        0
+      ],
+      [
+        "5140",
+        "SUCCESSFUL_LOGON",
+        1
+      ]
+    ]
+  },
+  "lanl-auth": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/datasets/lanl-auth.yaml",
+    "reference": "Los Alamos National Laboratory",
+    "url": "https://csr.lanl.gov/data/cyber1/",
+    "parent": "tools/masstin-custom-parsers",
+    "sample": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/rules/datasets/samples/lanl-auth.sample.log",
+    "cli": "masstin -a parse-custom --rules rules/datasets/lanl-auth.yaml -f rules/datasets/samples/lanl-auth.sample.log -o lanl-auth.csv",
+    "results": [
+      [
+        "LogOn",
+        "SUCCESSFUL_LOGON",
+        3
+      ],
+      [
+        "LogOn",
+        "FAILED_LOGON",
+        1
+      ]
+    ]
+  },
+  "dpkg": {
+    "parser": "https://github.com/jupyterj0nes/masstin/blob/f26fa495d7fc377ef7c4a6d065b8e841e12e9fc9/src/parse_linux.rs#L568-L675",
+    "reference": "Debian · dpkg(1)",
+    "url": "https://manpages.debian.org/bookworm/dpkg/dpkg.1.en.html",
+    "parent": "artifacts/linux-forensic-artifacts",
+    "context": true,
+    "fixture": "dpkg/LN01/auth.log",
+    "companion": "dpkg/LN01/dpkg.log",
+    "cli": "masstin -a parse-linux -f dpkg/LN01/auth.log -o dpkg.csv",
+    "count": 2,
+    "input": "Dec 31 23:55:00 LN01 sshd[541]: Accepted publickey for ana from 192.0.2.15 port 52300 ssh2\nJan  2 08:15:00 LN01 sshd[628]: Accepted publickey for ana from 192.0.2.16 port 52301 ssh2",
+    "first_time": "2023-12-31T23:55:00+00:00",
+    "row": {
+      "time_created": "2024-01-02T08:15:00+00:00",
+      "event_id": "SSH_SUCCESS",
+      "event_type": "SUCCESSFUL_LOGON",
+      "src_ip": "192.0.2.16",
+      "dst_computer": "LN01",
+      "target_user_name": "ana",
+      "logon_type": "SSH",
+      "logon_id": "628",
+      "detail": "ssh/publickey"
+    }
+  }
+}

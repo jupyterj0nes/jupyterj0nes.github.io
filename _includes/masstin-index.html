@@ -1,0 +1,19 @@
+{% assign notes = site.pages | where: 'layout', 'masstin-source' | where: 'lang', page.lang | sort: 'title' %}
+{% assign es = false %}{% if page.lang == 'es' %}{% assign es = true %}{% endif %}
+<div class="ca-index" data-ca-index data-ma-index>
+  <fieldset hidden>
+    <legend>{% if es %}Buscar por evento, canal, fichero o campo de masstin{% else %}Search masstin by event, channel, file or field{% endif %}</legend>
+    <input type="search" aria-label="{% if es %}Buscar en masstin{% else %}Search masstin{% endif %}" placeholder="4648, RdpCoreTS, wtmp, GlobalProtect…" autocomplete="off">
+    <button type="button" value="all" aria-pressed="true">{% if es %}Todas{% else %}All{% endif %}</button>
+    {% for g in site.data.tool_maps.masstin.groups %}{% if g.system %}
+    {% assign subset = notes | where: 'system',g.system %}
+    <button type="button" value="{{ g.system }}" aria-pressed="false">{{ g.system }} · {{ subset.size }}</button>
+    {% endif %}{% endfor %}
+    <output aria-live="polite"></output>
+  </fieldset>
+  <div class="ca-grid" tabindex="0" role="region" aria-label="{% if es %}Fichas de masstin{% else %}masstin field notes{% endif %}">
+    {% for item in notes %}
+    <a href="{{ item.url }}" data-os="{{ item.system }}" data-key="{{ item.source_path | escape }} {{ item.action }} {{ item.search_ids | escape }} {{ item.artifacts | join: ' ' | escape }}"><small>{{ item.system }} · {{ item.action }}</small>{{ item.title | escape }}</a>
+    {% endfor %}
+  </div>
+</div>
