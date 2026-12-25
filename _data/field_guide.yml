@@ -1,0 +1,51 @@
+# Field notes share a CSV format. Values marked with @ come from the individual note.
+caarea-source:
+  es:
+    level: principiante
+    learn:
+      - "Localizar `@label` en el Timeline de CAAREA"
+      - "Comprobar el fichero de origen y el estado de la fila antes de interpretar su hora"
+    need:
+      - "Para seguir tu propio caso, una fila del CSV de CAAREA"
+      - "Para contrastarla, la fuente de @system indicada en la ficha"
+    terms:
+      - [artifact, "Etiqueta con la que CAAREA clasifica una fila del CSV."]
+      - [source_file, "Referencia al fichero del que procede el registro."]
+      - [state, "Estado en que se encontró el registro, por ejemplo activo o recuperado."]
+  en:
+    level: beginner
+    learn:
+      - "Find `@label` in the CAAREA Timeline"
+      - "Check the source file and row state before interpreting the timestamp"
+    need:
+      - "A CAAREA CSV row to follow along with your own case"
+      - "For verification, the @system source listed in this note"
+    terms:
+      - [artifact, "Label CAAREA uses to classify a CSV row."]
+      - [source_file, "Reference to the file the record came from."]
+      - [state, "How the record was found, for example live or recovered."]
+faramir-source:
+  es:
+    level: intermedio
+    learn:
+      - "Relacionar `@label` con su fuente en @system"
+      - "Comprobar qué recoge `@action` y cómo contrastar el resultado"
+    need:
+      - "Para seguir tu propio caso, una fila del CSV de Faramir"
+      - "Para consultar la explicación local, Faramir con la opción `--explain`"
+    terms:
+      - [artifact, "Tipo de entrada que Faramir ha identificado en la evidencia."]
+      - [recovered_from, "Referencia a la copia o estructura de la que se recuperó la entrada, si procede."]
+      - [confidence, "Confianza en la recuperación de la entrada. La valoración del analista se guarda aparte."]
+  en:
+    level: intermediate
+    learn:
+      - "Trace `@label` to its @system source"
+      - "Check what `@action` collects and how to verify the result"
+    need:
+      - "A Faramir CSV row to follow along with your own case"
+      - "To look up the explanation locally, Faramir with the `--explain` option"
+    terms:
+      - [artifact, "Type of entry Faramir identified in the evidence."]
+      - [recovered_from, "Copy or structure the entry was recovered from, where applicable."]
+      - [confidence, "Confidence in the recovery of an entry. The analyst’s verdict is recorded separately."]

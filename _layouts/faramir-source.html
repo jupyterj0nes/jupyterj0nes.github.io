@@ -9,7 +9,9 @@ layout: default
       <a href="/{{ page.lang }}/artifacts/#persistence">{% if es %}Persistencia{% else %}Persistence{% endif %}</a> › {{ page.system }}
     </nav>
     <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% include guide-top.html %}
     <div class="post-content">
+      <h2 id="source">{% if es %}Fuente y etiqueta del CSV{% else %}Source and CSV label{% endif %}</h2>
       <dl class="ca-info">
         <dt>{% if es %}Dónde buscar{% else %}Where to look{% endif %}</dt>
         <dd><code>{{ page.source_path | escape | replace: '\', '\<wbr>' | replace: '/', '/<wbr>' }}</code></dd>
@@ -37,7 +39,7 @@ layout: default
         {% if page.execution %}<a href="/{{ page.lang }}/artifacts/{{ page.execution }}/">CAAREA · {% if es %}Buscar evidencia de ejecución{% else %}Look for execution evidence{% endif %}</a>{% endif %}
       </nav>
       {% endif %}
-      <h2>{% if es %}Del CSV al lector{% else %}From the CSV to the reader{% endif %}</h2>
+      <h2 id="reader">{% if es %}Del CSV al lector{% else %}From the CSV to the reader{% endif %}</h2>
       <p>{% if es %}Comprueba <code>source_file</code> y <code>state</code>. Para una versión recuperada, conserva también <code>recovered_from</code> y <code>confidence</code>.{% else %}Check <code>source_file</code> and <code>state</code>. For a recovered version, retain <code>recovered_from</code> and <code>confidence</code> as well.{% endif %}</p>
       <p><code>faramir --explain {{ page.technique }}</code></p>
       <p><a href="{{ page.parser }}">{% if es %}Código del lector{% else %}Reader source{% endif %} ↗</a> · <a href="{{ page.external }}">{{ page.reference | escape }} ↗</a></p>

@@ -6806,5 +6806,1653 @@
     ]
    ]
   }
+ },
+ "caarea-carving": {
+  "en": {
+   "learn": [
+    "Separate recovered rows from records in active files",
+    "Check a row’s origin against its volume and disk offset"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example counts and the CSV’s `state` column",
+    "To repeat the search, CAAREA and an image containing the original blocks"
+   ],
+   "terms": [
+    [
+     "Carving",
+     "Recovery of records from recognizable structures in the data."
+    ],
+    [
+     "Offset",
+     "Byte position relative to the stated origin."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Separar las filas recuperadas de las que proceden de ficheros activos",
+    "Comprobar el origen de una fila con su volumen y su posición en disco"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Los recuentos del ejemplo y la columna `state` del CSV",
+    "Para repetir la búsqueda, CAAREA y una imagen con los bloques originales"
+   ],
+   "terms": [
+    [
+     "Carving",
+     "Recuperación de registros a partir de estructuras reconocibles en los datos."
+    ],
+    [
+     "Offset",
+     "Posición en bytes respecto al origen indicado."
+    ]
+   ]
+  }
+ },
+ "caarea-hunting": {
+  "en": {
+   "learn": [
+    "Test a command-line filter against a match and a control",
+    "Scope the hunt by host and start date while retaining earlier context",
+    "Distinguish the GUI profile from the command-line rules"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The demo case or a timeline with command lines",
+    "A host and a start time in UTC"
+   ],
+   "terms": [
+    [
+     "Cutoff",
+     "Instant separating earlier history from the interval under review."
+    ],
+    [
+     "Match",
+     "Row that meets the criteria of a rule."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Comprobar el filtro de línea de comandos con una coincidencia y un control",
+    "Acotar el equipo y la fecha de inicio sin perder el contexto anterior",
+    "Distinguir el perfil de la interfaz de las reglas de consola"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El caso de la demo o una cronología con líneas de comandos",
+    "Un equipo y una fecha de inicio expresada en UTC"
+   ],
+   "terms": [
+    [
+     "Corte",
+     "Instante que separa el historial previo del intervalo que se investiga."
+    ],
+    [
+     "Coincidencia",
+     "Fila que cumple los criterios de una regla."
+    ]
+   ]
+  }
+ },
+ "caarea-process-rules": {
+  "en": {
+   "learn": [
+    "Choose between restricting allowed parents and flagging a specific pair",
+    "Test the rule against expected, unexpected and unresolved parent relationships"
+   ],
+   "level": "intermediate",
+   "need": [
+    "A timeline identifying processes and their parents",
+    "The profile for the system under review, Windows or Linux"
+   ],
+   "terms": [
+    [
+     "Parent",
+     "Process recorded as the creator of another process."
+    ],
+    [
+     "Pair",
+     "Directed relationship from the parent process to its child."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Elegir entre limitar los padres permitidos y señalar una pareja concreta",
+    "Probar la regla con relaciones habituales, inesperadas y sin padre resuelto"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Una cronología que identifique procesos y sus padres",
+    "El perfil del sistema que vas a revisar, Windows o Linux"
+   ],
+   "terms": [
+    [
+     "Padre",
+     "Proceso que figura como creador de otro en la evidencia."
+    ],
+    [
+     "Pareja",
+     "Relación dirigida desde el proceso padre hacia su hijo."
+    ]
+   ]
+  }
+ },
+ "caarea-process-tree": {
+  "en": {
+   "learn": [
+    "Choose the process instance that connects the example branches",
+    "Verify each relationship before exporting the tree",
+    "Check the clock and the information visible in the GIF or MP4"
+   ],
+   "level": "intermediate",
+   "need": [
+    "A timeline with parent and child relationships",
+    "For the demo export, a build with the video editor and local FFmpeg"
+   ],
+   "terms": [
+    [
+     "ParentProcessGuid",
+     "Identifier of the parent instance in a Sysmon event."
+    ],
+    [
+     "FFmpeg",
+     "Program used to encode the animation frames."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Escoger la instancia que conecta las ramas del ejemplo",
+    "Verificar cada relación antes de exportar el árbol",
+    "Revisar el reloj y los datos visibles en el GIF o MP4"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Una cronología con relaciones entre procesos",
+    "Para exportar como en la demo, una versión con el editor de vídeo y FFmpeg local"
+   ],
+   "terms": [
+    [
+     "ParentProcessGuid",
+     "Identificador de la instancia padre en un evento de Sysmon."
+    ],
+    [
+     "FFmpeg",
+     "Programa que codifica los fotogramas de la animación."
+    ]
+   ]
+  }
+ },
+ "caarea-statistics": {
+  "en": {
+   "learn": [
+    "Reconstruct the proportions before and after the cutoff",
+    "Explain why two findings describe the same 254 starts",
+    "Interpret the q-value alongside the counts and command line"
+   ],
+   "level": "advanced",
+   "need": [
+    "The demo table or process starts from the same host",
+    "A cutoff with observations on both sides"
+   ],
+   "terms": [
+    [
+     "Denominator",
+     "Total starts included in the comparison for each period."
+    ],
+    [
+     "q-value",
+     "Significance value adjusted for multiple comparisons."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Reconstruir las proporciones antes y después del corte",
+    "Explicar por qué dos hallazgos describen los mismos 254 inicios",
+    "Interpretar el valor q junto con los recuentos y la línea de comandos"
+   ],
+   "level": "avanzado",
+   "need": [
+    "La tabla de la demo o eventos de inicio de proceso del mismo equipo",
+    "Una fecha de corte y observaciones a ambos lados"
+   ],
+   "terms": [
+    [
+     "Denominador",
+     "Total de inicios que entran en la comparación de cada periodo."
+    ],
+    [
+     "Valor q",
+     "Valor de significación ajustado por las comparaciones múltiples."
+    ]
+   ]
+  }
+ },
+ "caarea-timeline": {
+  "en": {
+   "learn": [
+    "Identify which sources made it into the event view",
+    "Read the command line and compare two records of the same start"
+   ],
+   "level": "beginner",
+   "need": [
+    "The walkthrough or a CAAREA CSV",
+    "The host and timestamps of both rows for comparison"
+   ],
+   "terms": [
+    [
+     "ProcessGuid",
+     "Identifier Sysmon uses to link events for a process."
+    ],
+    [
+     "artifact",
+     "CSV label identifying the type of record."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Identificar qué fuentes llegaron a la vista de eventos",
+    "Leer la línea de comandos y comparar dos registros del mismo arranque"
+   ],
+   "level": "principiante",
+   "need": [
+    "El recorrido de la demo o un CSV de CAAREA",
+    "Para contrastar dos filas, el equipo y las horas de ambas"
+   ],
+   "terms": [
+    [
+     "ProcessGuid",
+     "Identificador con el que Sysmon enlaza los eventos de un proceso."
+    ],
+    [
+     "artifact",
+     "Etiqueta del CSV que distingue el tipo de registro."
+    ]
+   ]
+  }
+ },
+ "linux-auditd-execve": {
+  "en": {
+   "learn": [
+    "Join the records for one `execve` call by audit event ID",
+    "Recover the arguments and check whether the call succeeded"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The worked example or a copy of `audit.log`",
+    "The records for the same event, including `SYSCALL`"
+   ],
+   "terms": [
+    [
+     "EXECVE",
+     "Record that can preserve program arguments."
+    ],
+    [
+     "CWD",
+     "Working directory used to resolve relative paths."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Unir los registros de una llamada a `execve` por su identificador de auditoría",
+    "Recuperar los argumentos y comprobar si la llamada tuvo éxito"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El ejemplo de la guía o una copia de `audit.log`",
+    "Las líneas del mismo evento, incluido el registro `SYSCALL`"
+   ],
+   "terms": [
+    [
+     "EXECVE",
+     "Registro que puede conservar los argumentos del programa."
+    ],
+    [
+     "CWD",
+     "Directorio de trabajo que ayuda a resolver rutas relativas."
+    ]
+   ]
+  }
+ },
+ "linux-cron-systemd-persistence": {
+  "en": {
+   "learn": [
+    "Compare a cron entry with its output and the system logs",
+    "Distinguish a timer trigger from a service start"
+   ],
+   "level": "intermediate",
+   "need": [
+    "A cron entry or a `.timer` unit from the example or your case",
+    "The host journal or any surviving mail from cron"
+   ],
+   "terms": [
+    [
+     "Crontab",
+     "Table of schedules and commands read by cron."
+    ],
+    [
+     "Journal",
+     "Systemd log that can record a unit activation."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Contrastar una entrada de cron con su salida y los registros del sistema",
+    "Distinguir la activación del temporizador del inicio del servicio"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Una entrada de cron o una unidad `.timer` del ejemplo o del caso",
+    "El diario del equipo o el correo generado por cron, si se conserva"
+   ],
+   "terms": [
+    [
+     "Crontab",
+     "Tabla de horarios y órdenes que consulta cron."
+    ],
+    [
+     "Journal",
+     "Diario de systemd que puede registrar la activación de una unidad."
+    ]
+   ]
+  }
+ },
+ "linux-journald-syslog-execution": {
+  "en": {
+   "learn": [
+    "Trace a sudo or su session across the journal and text logs",
+    "Check whether the earliest surviving message coincides with boot"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example or the journal and text logs from one host",
+    "The host time zone to align the messages"
+   ],
+   "terms": [
+    [
+     "Boot ID",
+     "Identifier shared by messages from one boot."
+    ],
+    [
+     "Syslog",
+     "Logging format and mechanism used by system services."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Seguir una sesión de sudo o su entre el journal y los logs de texto",
+    "Determinar si el primer mensaje conservado coincide con el arranque real"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El ejemplo de la guía o los diarios y logs de un mismo equipo",
+    "La zona horaria del equipo para alinear los mensajes"
+   ],
+   "terms": [
+    [
+     "Boot ID",
+     "Identificador común a los mensajes de un mismo arranque."
+    ],
+    [
+     "Syslog",
+     "Formato y mecanismo de registro usado por servicios del sistema."
+    ]
+   ]
+  }
+ },
+ "linux-logins-packages-web": {
+  "en": {
+   "learn": [
+    "Determine which sessions were open when the server changed",
+    "Distinguish package installation, container startup and a web request"
+   ],
+   "level": "intermediate",
+   "need": [
+    "A host and a time window of interest",
+    "The examples or session, package and service logs from the case"
+   ],
+   "terms": [
+    [
+     "wtmp",
+     "Host history of sessions and reboots."
+    ],
+    [
+     "cloud-init",
+     "Service that prepares an instance from its initial configuration."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Acotar qué sesiones seguían abiertas cuando cambió el servidor",
+    "Separar la instalación de un paquete, el arranque de un contenedor y una petición web"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Un equipo y un intervalo de interés",
+    "Los ejemplos o registros de sesiones, paquetes y servicios del caso"
+   ],
+   "terms": [
+    [
+     "wtmp",
+     "Historial de sesiones y reinicios conservado en el equipo."
+    ],
+    [
+     "cloud-init",
+     "Servicio que prepara una instancia a partir de su configuración inicial."
+    ]
+   ]
+  }
+ },
+ "linux-process-accounting-pacct": {
+  "en": {
+   "learn": [
+    "Interpret a process’s short name, identity and timing fields",
+    "Explain which processes may be missing at collection time"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example record or a copy of `pacct`",
+    "The host’s user IDs to identify the accounts"
+   ],
+   "terms": [
+    [
+     "pacct",
+     "Accounting file that records processes when they exit."
+    ],
+    [
+     "PPID",
+     "Parent process ID."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Interpretar el nombre corto, la identidad y los tiempos de un proceso",
+    "Explicar qué procesos pueden faltar al recoger la contabilidad"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El registro del ejemplo o una copia de `pacct`",
+    "Para asociar las cuentas, los identificadores de usuario del equipo"
+   ],
+   "terms": [
+    [
+     "pacct",
+     "Fichero de contabilidad que recoge procesos al terminar."
+    ],
+    [
+     "PPID",
+     "Identificador del proceso padre."
+    ]
+   ]
+  }
+ },
+ "linux-shell-histories": {
+  "en": {
+   "learn": [
+    "Recognize the history formats used by Bash, Zsh and Fish",
+    "Determine whether a timestamp belongs to a specific history entry"
+   ],
+   "level": "beginner",
+   "need": [
+    "A history file from the example or the profile under review",
+    "The name of the shell that wrote it"
+   ],
+   "terms": [
+    [
+     "Shell",
+     "Interpreter that accepts a user’s commands."
+    ],
+    [
+     "History",
+     "Entries the interpreter chose to retain."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Reconocer el formato de los historiales de Bash, Zsh y Fish",
+    "Decidir si una orden conserva una hora que se pueda atribuir a esa entrada"
+   ],
+   "level": "principiante",
+   "need": [
+    "Un historial del ejemplo o del perfil que investigas",
+    "El nombre del intérprete que lo escribió"
+   ],
+   "terms": [
+    [
+     "Shell",
+     "Intérprete que recibe las órdenes del usuario."
+    ],
+    [
+     "Historial",
+     "Lista de entradas que el intérprete decidió conservar."
+    ]
+   ]
+  }
+ },
+ "tool-caarea": {
+  "en": {
+   "learn": [
+    "Follow an execution from a disk image to the process tree",
+    "Find the common parent behind the three consoles in the example",
+    "Distinguish a file inventory entry from a recorded process start"
+   ],
+   "level": "beginner",
+   "need": [
+    "The video on this page to follow the case",
+    "To repeat the analysis, CAAREA and a disk image or event logs"
+   ],
+   "terms": [
+    [
+     "EVTX",
+     "Windows event log file."
+    ],
+    [
+     "PID",
+     "Number identifying a process while it is running."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Seguir una ejecución desde la imagen de disco hasta el árbol de procesos",
+    "Reconocer qué tienen en común las tres consolas del ejemplo",
+    "Separar un fichero inventariado de un programa que llegó a arrancar"
+   ],
+   "level": "principiante",
+   "need": [
+    "El vídeo de esta página para seguir el caso",
+    "Para repetir la lectura, CAAREA y una imagen de disco o registros de eventos"
+   ],
+   "terms": [
+    [
+     "EVTX",
+     "Fichero de registro de eventos de Windows."
+    ],
+    [
+     "PID",
+     "Número que identifica un proceso mientras está en ejecución."
+    ]
+   ]
+  }
+ },
+ "tool-faramir-hunt-score": {
+  "en": {
+   "learn": [
+    "Break a row’s score down into rule and statistical contributions",
+    "Explain why an entry can remain unevaluated",
+    "Check why a row was flagged before recording a verdict"
+   ],
+   "level": "intermediate",
+   "need": [
+    "A CSV row with hunting fields or the examples in the guide",
+    "For frequency comparisons, multiple hosts or a prior baseline"
+   ],
+   "terms": [
+    [
+     "hunt_score",
+     "Score Faramir uses to prioritize the review."
+    ],
+    [
+     "hunt_why",
+     "Field explaining the criteria applied to the row."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Desglosar la puntuación de una fila entre reglas y comparación estadística",
+    "Explicar cuándo una entrada queda sin evaluar",
+    "Revisar el motivo de la alerta antes de asignar un veredicto"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Una fila con los campos de hunting del CSV o los ejemplos de la guía",
+    "Para comparar frecuencias, varios equipos o una referencia previa"
+   ],
+   "terms": [
+    [
+     "hunt_score",
+     "Puntuación que usa Faramir para ordenar la revisión."
+    ],
+    [
+     "hunt_why",
+     "Campo que explica los criterios aplicados a la fila."
+    ]
+   ]
+  }
+ },
+ "tool-faramir-iis": {
+  "en": {
+   "learn": [
+    "Place the addition and removal of an IIS handler between snapshots",
+    "Interpret the three times on the recovered row and spot when history is missing from the result"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The [two-row CSV](/assets/data/faramir/iis.csv) and the table of snapshots on this page",
+    "The Faramir GUI to open the same view"
+   ],
+   "terms": [
+    [
+     "Handler",
+     "Component IIS maps particular requests to."
+    ],
+    [
+     "recovered_from",
+     "Reference to the copy the entry was recovered from."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Situar el alta y la retirada de un controlador entre copias de IIS",
+    "Interpretar las tres horas de la fila recuperada y detectar cuándo falta historial en el resultado"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El [CSV de dos filas](/assets/data/faramir/iis.csv) y la tabla de copias de esta página",
+    "Para abrir la misma vista, Faramir con interfaz gráfica"
+   ],
+   "terms": [
+    [
+     "Handler",
+     "Componente al que IIS asigna ciertas solicitudes."
+    ],
+    [
+     "recovered_from",
+     "Referencia a la copia de la que se recuperó la entrada."
+    ]
+   ]
+  }
+ },
+ "tool-faramir-linux-timeline": {
+  "en": {
+   "learn": [
+    "Distinguish file time, scheduled time and execution time",
+    "Link a timer to its service without counting two starts"
+   ],
+   "level": "beginner",
+   "need": [
+    "The [four-row CSV](/assets/data/faramir/sample.csv) for the exercise",
+    "The Faramir GUI to select the example row"
+   ],
+   "terms": [
+    [
+     "Timer",
+     "A systemd unit that schedules activation of another unit."
+    ],
+    [
+     "OnCalendar",
+     "Calendar expression used by the timer."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Distinguir la hora del fichero, la hora programada y la de ejecución",
+    "Enlazar el temporizador con su servicio sin contar dos arranques"
+   ],
+   "level": "principiante",
+   "need": [
+    "El [CSV de cuatro filas](/assets/data/faramir/sample.csv) de la práctica",
+    "Faramir con interfaz gráfica si quieres seleccionar la fila del ejemplo"
+   ],
+   "terms": [
+    [
+     "Timer",
+     "Unidad de systemd que programa la activación de otra unidad."
+    ],
+    [
+     "OnCalendar",
+     "Expresión de calendario que usa el temporizador."
+    ]
+   ]
+  }
+ },
+ "tool-faramir-public-evidence": {
+  "en": {
+   "learn": [
+    "Compare Faramir findings with the published answers for six cases",
+    "Identify entries the first pass missed and explain why"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The reference findings linked in the article",
+    "To reproduce the analysis, Faramir and the exercise images"
+   ],
+   "terms": [
+    [
+     "Hunt",
+     "Review that prioritizes entries for investigation."
+    ],
+    [
+     "False negative",
+     "A known finding that the review misses."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Comparar los hallazgos de Faramir con las soluciones de seis casos públicos",
+    "Localizar entradas que quedaron fuera de la primera pasada y explicar por qué"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Los resultados de referencia enlazados en el artículo",
+    "Para reproducir el análisis, Faramir y las imágenes de los ejercicios"
+   ],
+   "terms": [
+    [
+     "Hunt",
+     "Revisión que prioriza las entradas que merecen investigación."
+    ],
+    [
+     "Falso negativo",
+     "Indicio conocido del caso que pasa inadvertido en la revisión."
+    ]
+   ]
+  }
+ },
+ "tool-faramir-window": {
+  "en": {
+   "learn": [
+    "Open an evidence collection and check which hosts were read",
+    "Move from the overview to the host, technique and original row",
+    "Save a verdict and revisit it in the case"
+   ],
+   "level": "beginner",
+   "need": [
+    "The 33 clips to follow the walkthrough",
+    "For hands-on practice, the Faramir GUI and one of the linked images"
+   ],
+   "terms": [
+    [
+     "Chronicle",
+     "View of case changes in time order."
+    ],
+    [
+     "Explorer",
+     "View of techniques and entries for each host."
+    ],
+    [
+     "Verdict",
+     "The analyst’s assessment saved with a row."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Abrir una colección de evidencias y comprobar qué equipos se han leído",
+    "Pasar de la vista general al equipo, la técnica y la fila original",
+    "Guardar un veredicto y volver a él en el caso"
+   ],
+   "level": "principiante",
+   "need": [
+    "Los clips de los 33 pasos para seguir el recorrido",
+    "Para practicar, Faramir con interfaz gráfica y una de las imágenes enlazadas"
+   ],
+   "terms": [
+    [
+     "Chronicle",
+     "Vista que ordena en el tiempo los cambios del caso."
+    ],
+    [
+     "Explorer",
+     "Vista de las técnicas y entradas de cada equipo."
+    ],
+    [
+     "Veredicto",
+     "Valoración que guarda el analista sobre una fila."
+    ]
+   ]
+  }
+ },
+ "windows-4688-process-creation": {
+  "en": {
+   "learn": [
+    "Connect process creation and exit using events 4688 and 4689",
+    "Identify the creator and explain a missing command line"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example or a copy of `Security.evtx`",
+    "The host and start and exit times to pair the events"
+   ],
+   "terms": [
+    [
+     "PID",
+     "ID that Windows can reuse once a process exits."
+    ],
+    [
+     "Creator Process ID",
+     "Field in event 4688 that identifies the creating process."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Enlazar el alta y el fin de un proceso con los eventos 4688 y 4689",
+    "Identificar al creador y explicar por qué puede faltar la línea de comandos"
+   ],
+   "level": "principiante",
+   "need": [
+    "El ejemplo del artículo o una copia de `Security.evtx`",
+    "Para unir eventos, el equipo y las horas de inicio y salida"
+   ],
+   "terms": [
+    [
+     "PID",
+     "Identificador que Windows puede reutilizar cuando termina un proceso."
+    ],
+    [
+     "Creator Process ID",
+     "Campo de 4688 que identifica al proceso creador."
+    ]
+   ]
+  }
+ },
+ "windows-amcache": {
+  "en": {
+   "learn": [
+    "Recognize both Amcache inventory structures",
+    "Determine how much of the file the recorded SHA-1 covers"
+   ],
+   "level": "intermediate",
+   "need": [
+    "An example entry or a copy of `Amcache.hve`",
+    "The file size and path to cross-check the inventory"
+   ],
+   "terms": [
+    [
+     "Hive",
+     "File containing a branch of the Windows registry."
+    ],
+    [
+     "FileId",
+     "Inventory field that can include a file fingerprint."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Reconocer las dos estructuras de inventario de Amcache",
+    "Determinar qué parte del fichero representa el SHA-1 registrado"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Una entrada del ejemplo o una copia de `Amcache.hve`",
+    "Para contrastar el inventario, el tamaño del fichero y su ruta"
+   ],
+   "terms": [
+    [
+     "Hive",
+     "Fichero que contiene una rama del Registro de Windows."
+    ],
+    [
+     "FileId",
+     "Campo de inventario que puede incluir la huella del fichero."
+    ]
+   ]
+  }
+ },
+ "windows-bam-dam": {
+  "en": {
+   "learn": [
+    "Associate a device path with the profile that recorded it",
+    "Establish what the last retained timestamp can tell you"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The `SYSTEM` hive or the example entries",
+    "The host’s account, identifier and volume mappings"
+   ],
+   "terms": [
+    [
+     "SID",
+     "Security identifier used to distinguish accounts."
+    ],
+    [
+     "ControlSet",
+     "System configuration set stored in the registry."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Asociar una ruta de dispositivo con el perfil que la registra",
+    "Determinar hasta dónde llega la última marca temporal conservada"
+   ],
+   "level": "intermedio",
+   "need": [
+    "La colmena `SYSTEM` o las entradas del ejemplo",
+    "La correspondencia entre cuentas, identificadores y volúmenes del equipo"
+   ],
+   "terms": [
+    [
+     "SID",
+     "Identificador de seguridad que permite distinguir cuentas."
+    ],
+    [
+     "ControlSet",
+     "Conjunto de configuración del sistema guardado en el Registro."
+    ]
+   ]
+  }
+ },
+ "windows-defender-execution-traces": {
+  "en": {
+   "learn": [
+    "Distinguish the detected object from the process associated with the alert",
+    "Place the scan, detection and recorded response in order"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example Defender events or the Operational log",
+    "A path or timestamp of interest to link the records"
+   ],
+   "terms": [
+    [
+     "Detection",
+     "Record of what the antivirus identified."
+    ],
+    [
+     "Action",
+     "Response the product recorded for the detection."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Distinguir el objeto detectado del proceso asociado a la alerta",
+    "Ordenar el análisis, la detección y la respuesta registrada"
+   ],
+   "level": "principiante",
+   "need": [
+    "Los eventos de Defender del ejemplo o del canal Operational",
+    "Una ruta u hora de interés para enlazar los registros"
+   ],
+   "terms": [
+    [
+     "Detección",
+     "Registro de lo que identificó el antivirus."
+    ],
+    [
+     "Acción",
+     "Respuesta que el producto registró ante la detección."
+    ]
+   ]
+  }
+ },
+ "windows-jump-lists-lnk": {
+  "en": {
+   "learn": [
+    "Link a document to the application behind its Jump List",
+    "Separate shortcut timestamps from those preserved for the target"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example or the profile’s Jump List and shortcuts",
+    "The path or name of the document in question"
+   ],
+   "terms": [
+    [
+     "LNK",
+     "Windows shortcut that can retain metadata about its target."
+    ],
+    [
+     "AppID",
+     "Identifier linking a list to an application."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Relacionar un documento con la aplicación de su Jump List",
+    "Diferenciar las fechas del acceso directo de las que conserva sobre el destino"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El ejemplo o la Jump List y los accesos directos del perfil",
+    "La ruta o el nombre del documento investigado"
+   ],
+   "terms": [
+    [
+     "LNK",
+     "Acceso directo de Windows que puede guardar datos de su destino."
+    ],
+    [
+     "AppID",
+     "Identificador que asocia una lista con una aplicación."
+    ]
+   ]
+  }
+ },
+ "windows-mft-usnjrnl-executables": {
+  "en": {
+   "learn": [
+    "Reconstruct a file’s names using its NTFS reference",
+    "Determine when a change can be linked to a process"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example or the MFT and USN journal from one volume",
+    "Process records from the same interval for attribution"
+   ],
+   "terms": [
+    [
+     "MFT",
+     "NTFS table describing files and directories."
+    ],
+    [
+     "USN",
+     "Sequence number ordering changes in the volume journal."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Reconstruir los nombres de un fichero a partir de su referencia NTFS",
+    "Determinar cuándo se puede vincular el cambio con un proceso"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El ejemplo o la MFT y el diario USN del mismo volumen",
+    "Para atribuir la actividad, registros de procesos del mismo intervalo"
+   ],
+   "terms": [
+    [
+     "MFT",
+     "Tabla de NTFS que describe ficheros y directorios."
+    ],
+    [
+     "USN",
+     "Número que ordena los cambios en el diario del volumen."
+    ]
+   ]
+  }
+ },
+ "windows-other-execution-events": {
+  "en": {
+   "learn": [
+    "Choose the right log for a download, installation or policy decision",
+    "Read each provider’s outcome before attributing execution"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example rows or the host’s EVTX files",
+    "The provider name alongside the event ID"
+   ],
+   "terms": [
+    [
+     "Provider",
+     "Component that writes an event and defines its fields."
+    ],
+    [
+     "BITS",
+     "Windows service that manages background transfers."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Escoger el canal adecuado para revisar una descarga, una instalación o una decisión de política",
+    "Leer el resultado que dejó cada proveedor antes de atribuir una ejecución"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Las filas del ejemplo o los EVTX recogidos del equipo",
+    "El nombre del proveedor junto al identificador de evento"
+   ],
+   "terms": [
+    [
+     "Proveedor",
+     "Componente que escribe un evento y define sus campos."
+    ],
+    [
+     "BITS",
+     "Servicio de Windows que gestiona transferencias en segundo plano."
+    ]
+   ]
+  }
+ },
+ "windows-pca-launch-dictionary": {
+  "en": {
+   "learn": [
+    "Find the same path in the PCA dictionary and database",
+    "Explain which point in the activity each timestamp describes"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example lines or PCA files from Windows 11",
+    "The executable path to match the two sources"
+   ],
+   "terms": [
+    [
+     "PCA",
+     "Windows Program Compatibility Assistant."
+    ],
+    [
+     "PcaAppLaunchDic.txt",
+     "Dictionary of paths and timestamps maintained by PCA."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Localizar la misma ruta en el diccionario y la base de datos de PCA",
+    "Explicar a qué momento de la actividad corresponde cada hora"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Las líneas del ejemplo o los ficheros de PCA de Windows 11",
+    "La ruta del ejecutable para cruzar ambas fuentes"
+   ],
+   "terms": [
+    [
+     "PCA",
+     "Asistente de compatibilidad de programas de Windows."
+    ],
+    [
+     "PcaAppLaunchDic.txt",
+     "Diccionario de rutas y marcas de tiempo que mantiene PCA."
+    ]
+   ]
+  }
+ },
+ "windows-powershell-execution-logs": {
+  "en": {
+   "learn": [
+    "Distinguish console input from content processed by the engine",
+    "Compare the script block with the history and transcript"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example PowerShell events or the host’s logs",
+    "The history or a transcript, if available, to cross-check the session"
+   ],
+   "terms": [
+    [
+     "Script block",
+     "Code that PowerShell processes as a unit."
+    ],
+    [
+     "Transcript",
+     "Record of console session input and output."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Distinguir lo que se escribió en consola de lo que procesó el motor",
+    "Contrastar el bloque de script con el historial y la transcripción"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Los eventos de PowerShell del ejemplo o los canales del equipo",
+    "Para contrastar la sesión, el historial o una transcripción si existe"
+   ],
+   "terms": [
+    [
+     "Script block",
+     "Fragmento de código que PowerShell procesa como unidad."
+    ],
+    [
+     "Transcripción",
+     "Registro de la entrada y salida de una sesión de consola."
+    ]
+   ]
+  }
+ },
+ "windows-registry-user-traces": {
+  "en": {
+   "learn": [
+    "Link a registry entry to the profile that retained it",
+    "Tell a file search, an opened document and use of the Run dialog apart"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example entries or the user profile hives",
+    "The same user and path across the sources being compared"
+   ],
+   "terms": [
+    [
+     "MRU",
+     "List ordered by most recent use."
+    ],
+    [
+     "NTUSER.DAT",
+     "File storing part of a user’s settings."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Relacionar una entrada del Registro con el perfil que la conserva",
+    "Distinguir la búsqueda de un fichero, su apertura y el uso de Ejecutar"
+   ],
+   "level": "principiante",
+   "need": [
+    "Las entradas del ejemplo o las colmenas del perfil",
+    "Para comparar fuentes, el mismo usuario y la misma ruta"
+   ],
+   "terms": [
+    [
+     "MRU",
+     "Lista ordenada por uso reciente."
+    ],
+    [
+     "NTUSER.DAT",
+     "Fichero que guarda parte de la configuración de un usuario."
+    ]
+   ]
+  }
+ },
+ "windows-scheduled-tasks-execution": {
+  "en": {
+   "learn": [
+    "Separate task registration from subsequent runs",
+    "Check the last TaskCache time against Task Scheduler history"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example or the host’s Security and TaskScheduler events",
+    "The full task name to follow it across sources"
+   ],
+   "terms": [
+    [
+     "4698",
+     "Security event recording task creation."
+    ],
+    [
+     "TaskCache",
+     "Task Scheduler data kept in the registry."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Separar el registro de la tarea de sus sucesivas ejecuciones",
+    "Cruzar la última hora de TaskCache con el historial del planificador"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Los eventos de Security y TaskScheduler del ejemplo o del equipo",
+    "El nombre completo de la tarea para seguirla entre fuentes"
+   ],
+   "terms": [
+    [
+     "4698",
+     "Evento de seguridad que registra la creación de una tarea."
+    ],
+    [
+     "TaskCache",
+     "Datos del planificador conservados en el Registro."
+    ]
+   ]
+  }
+ },
+ "windows-services-execution": {
+  "en": {
+   "learn": [
+    "Tell installation apart from a state change or failed start",
+    "Recognize two records of one service installation"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example or the host’s System and Security logs",
+    "The service name and approximate time of the change"
+   ],
+   "terms": [
+    [
+     "SCM",
+     "Windows component that manages services."
+    ],
+    [
+     "ImagePath",
+     "Configuration value containing the service startup command."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Distinguir una instalación de un cambio de estado o un arranque fallido",
+    "Reconocer dos registros de la misma alta de servicio"
+   ],
+   "level": "principiante",
+   "need": [
+    "El ejemplo o los canales System y Security del equipo",
+    "El nombre del servicio y la hora aproximada del cambio"
+   ],
+   "terms": [
+    [
+     "SCM",
+     "Componente que administra los servicios de Windows."
+    ],
+    [
+     "ImagePath",
+     "Valor de configuración con la orden de inicio del servicio."
+    ]
+   ]
+  }
+ },
+ "windows-shimcache-appcompatcache": {
+  "en": {
+   "learn": [
+    "Read the file timestamp retained in AppCompatCache",
+    "Assess an entry for its Windows version and cross-check it against another source"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example or the host’s `SYSTEM` hive",
+    "The Windows version that produced the entry"
+   ],
+   "terms": [
+    [
+     "ShimCache",
+     "Common name for the application compatibility cache."
+    ],
+    [
+     "Last modification",
+     "Time associated with a change to the referenced file."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Leer la fecha de fichero conservada en AppCompatCache",
+    "Valorar una entrada según la versión de Windows y contrastarla con otra fuente"
+   ],
+   "level": "intermedio",
+   "need": [
+    "El ejemplo o la colmena `SYSTEM` del equipo",
+    "La versión de Windows de la que procede la entrada"
+   ],
+   "terms": [
+    [
+     "ShimCache",
+     "Nombre habitual de la caché de compatibilidad de aplicaciones."
+    ],
+    [
+     "Última modificación",
+     "Hora asociada al cambio del fichero referenciado."
+    ]
+   ]
+  }
+ },
+ "windows-srum": {
+  "en": {
+   "learn": [
+    "Associate CPU and network usage with an application and account",
+    "Determine the interval summarized by an SRUM row"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The sample rows or a copy of `SRUDB.dat`",
+    "Application and user IDs to link the tables"
+   ],
+   "terms": [
+    [
+     "SRUM",
+     "Windows System Resource Usage Monitor."
+    ],
+    [
+     "Interval",
+     "Period covered by the accumulated measurements."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Relacionar el uso de CPU y de red con una aplicación y una cuenta",
+    "Delimitar el intervalo que resume una fila de SRUM"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Las filas del ejemplo o una copia de `SRUDB.dat`",
+    "Los identificadores de aplicación y usuario para cruzar las tablas"
+   ],
+   "terms": [
+    [
+     "SRUM",
+     "Monitor de uso de recursos de Windows."
+    ],
+    [
+     "Intervalo",
+     "Periodo al que pertenecen las medidas acumuladas."
+    ]
+   ]
+  }
+ },
+ "windows-sysmon-execution": {
+  "en": {
+   "learn": [
+    "Follow one process instance using its `ProcessGuid`",
+    "Link the files and connections recorded for that instance"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example or the Sysmon Operational log",
+    "A process creation event as a starting point"
+   ],
+   "terms": [
+    [
+     "ProcessGuid",
+     "Instance identifier for tracking a process across events."
+    ],
+    [
+     "ParentProcessGuid",
+     "Identifier linking a child to its parent instance."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Seguir una instancia de proceso mediante su `ProcessGuid`",
+    "Enlazar los ficheros y las conexiones que se registraron para ella"
+   ],
+   "level": "principiante",
+   "need": [
+    "El ejemplo o el canal Operational de Sysmon",
+    "Un evento de creación de proceso del que partir"
+   ],
+   "terms": [
+    [
+     "ProcessGuid",
+     "Identificador de instancia que permite seguir un proceso entre eventos."
+    ],
+    [
+     "ParentProcessGuid",
+     "Identificador que enlaza al hijo con la instancia de su padre."
+    ]
+   ]
+  }
+ },
+ "windows-timeline-activitiescache": {
+  "en": {
+   "learn": [
+    "Identify the application and activity in a Windows Timeline row",
+    "Distinguish foreground time from process lifetime"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example rows or the `ActivitiesCache.db` database",
+    "The profile that owns the database"
+   ],
+   "terms": [
+    [
+     "Activity",
+     "Unit of work an application records in Windows Timeline."
+    ],
+    [
+     "Focus",
+     "Time during which a window is in the foreground."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Identificar la aplicación y la actividad de una fila de Windows Timeline",
+    "Distinguir el tiempo en primer plano de la duración del proceso"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Las filas de la guía o la base `ActivitiesCache.db`",
+    "El perfil al que pertenece la base de datos"
+   ],
+   "terms": [
+    [
+     "Actividad",
+     "Unidad de trabajo que una aplicación registra en Windows Timeline."
+    ],
+    [
+     "Foco",
+     "Periodo durante el que una ventana está en primer plano."
+    ]
+   ]
+  }
+ },
+ "windows-userassist": {
+  "en": {
+   "learn": [
+    "Read a UserAssist entry name and associate it with a profile",
+    "Distinguish the run count from focus data"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example entry or the profile’s `NTUSER.DAT`",
+    "The Windows version to interpret the data format"
+   ],
+   "terms": [
+    [
+     "ROT13",
+     "Letter substitution used in UserAssist names."
+    ],
+    [
+     "Focus",
+     "Time a window spent in the foreground."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Leer el nombre de una entrada UserAssist y asociarla a un perfil",
+    "Distinguir el contador de ejecuciones de los datos de foco"
+   ],
+   "level": "principiante",
+   "need": [
+    "La entrada del ejemplo o el `NTUSER.DAT` del perfil",
+    "La versión de Windows para interpretar el formato de los datos"
+   ],
+   "terms": [
+    [
+     "ROT13",
+     "Sustitución de letras usada en los nombres de UserAssist."
+    ],
+    [
+     "Foco",
+     "Tiempo durante el que una ventana estuvo en primer plano."
+    ]
+   ]
+  }
+ },
+ "windows-wer-crash-reports": {
+  "en": {
+   "learn": [
+    "Identify the failed application and the module involved",
+    "Link the report to the right process instance"
+   ],
+   "level": "beginner",
+   "need": [
+    "The example or a `Report.wer` file from the host",
+    "Time and path to find matching events"
+   ],
+   "terms": [
+    [
+     "WER",
+     "Windows Error Reporting component."
+    ],
+    [
+     "Module",
+     "Component loaded in the process that may appear in the report."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Localizar la aplicación que falló y el módulo implicado",
+    "Relacionar el informe con la instancia de proceso correcta"
+   ],
+   "level": "principiante",
+   "need": [
+    "El ejemplo o un fichero `Report.wer` del equipo",
+    "La hora y la ruta para buscar eventos coincidentes"
+   ],
+   "terms": [
+    [
+     "WER",
+     "Componente de Windows que recoge informes de errores."
+    ],
+    [
+     "Módulo",
+     "Componente cargado en el proceso que puede figurar en el informe."
+    ]
+   ]
+  }
+ },
+ "windows-wmi-execution": {
+  "en": {
+   "learn": [
+    "Reconstruct the link between a subscription filter and its consumer",
+    "Compare subscription registration with subsequent activity"
+   ],
+   "level": "intermediate",
+   "need": [
+    "The example or the host’s WMI-Activity and Sysmon events",
+    "Names of the filter and consumer you want to match"
+   ],
+   "terms": [
+    [
+     "Filter",
+     "Condition identifying events of interest to the subscription."
+    ],
+    [
+     "Consumer",
+     "Component that receives an event notification."
+    ]
+   ]
+  },
+  "es": {
+   "learn": [
+    "Reconstruir el vínculo entre el filtro y el consumidor de una suscripción",
+    "Contrastar el registro de la suscripción con la actividad posterior"
+   ],
+   "level": "intermedio",
+   "need": [
+    "Los eventos de WMI-Activity y Sysmon del ejemplo o del equipo",
+    "Los nombres del filtro y del consumidor que quieras relacionar"
+   ],
+   "terms": [
+    [
+     "Filtro",
+     "Condición que identifica los eventos de interés para la suscripción."
+    ],
+    [
+     "Consumidor",
+     "Componente que recibe la notificación de un evento."
+    ]
+   ]
+  }
  }
 }

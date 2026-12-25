@@ -10,7 +10,9 @@ layout: default
       <a href="/{{ page.lang }}/artifacts/#execution">{% if es %}Ejecución{% else %}Execution{% endif %}</a> › {{ page.system }}
     </nav>
     <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% include guide-top.html %}
     <div class="post-content">
+      <h2 id="source">{% if es %}Fuente y etiqueta del CSV{% else %}Source and CSV label{% endif %}</h2>
       <dl class="ca-info">
         <dt>{% if es %}Dónde buscar{% else %}Where to look{% endif %}</dt><dd><code>{{ page.source_path | escape | replace: '\', '\<wbr>' | replace: '/', '/<wbr>' }}</code></dd>
         <dt>CSV · artifact</dt><dd>{% for field in page.artifacts %}<code>{{ field | escape }}</code> {% endfor %}</dd>
@@ -23,7 +25,7 @@ layout: default
         <small>{% if es %}Recuento por etiqueta del CSV completo, antes del filtro de equipo. Una acción puede generar varias filas.{% else %}Rows per label across the full CSV before host filtering. One action may produce several records.{% endif %}</small>
       </div>
       {% endif %}
-      <h2>{% if es %}Comprobar el origen{% else %}Trace the row{% endif %}</h2>
+      <h2 id="trace">{% if es %}Comprobar el origen{% else %}Trace the row{% endif %}</h2>
       <p>{% if es %}En el <a href="/es/tools/caarea-timeline/">Timeline</a>, filtra por equipo y busca la etiqueta de <code>artifact</code>. Comprueba <code>source_file</code> y <code>state</code> antes de interpretar la hora.{% else %}In the <a href="/en/tools/caarea-timeline/">Timeline</a>, narrow the results to one host and find the <code>artifact</code> label. Check <code>source_file</code> and <code>state</code> before interpreting the time.{% endif %}
       {% if page.artifacts.first contains '*' %}{% if es %}El asterisco representa varios sufijos. Usa la parte anterior al asterisco para buscar.{% else %}An asterisk stands for multiple suffixes. Search for the part before it.{% endif %}{% endif %}</p>
       <p><a href="{{ page.parser }}">{% if es %}Código del lector{% else %}Reader source{% endif %} ↗</a> · <a href="{{ page.external }}">{{ page.reference | escape }} ↗</a></p>

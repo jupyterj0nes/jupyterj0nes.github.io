@@ -29,7 +29,7 @@ Esta página está pensada para seguirla con la ventana abierta. Tiene 33 pasos 
 | [5. La fila y tu veredicto](#part-5) | Encontrar una fila, leer el porqué y dejar escrito qué es | 5.1 a 5.6 |
 | [Referencia](#reference) | Estados, teclas, opciones y todas las líneas de comandos | |
 
-## Antes de empezar
+## Descarga de Faramir y evidencias {#antes-de-empezar}
 
 **faramir.** Descarga el binario de tu sistema de la [página de versiones](https://github.com/jupyterj0nes/faramir/releases). No hay nada que instalar. Los binarios publicados llevan la ventana dentro.
 

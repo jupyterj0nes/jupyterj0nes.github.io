@@ -115,32 +115,115 @@
   }
   function toc(root) {
     var hs = root.querySelectorAll(':scope > h2');
-    if (hs.length < 3) return;
+    if (!hs.length) return;
+    var guide = root.parentElement.querySelector('.guide-top');
     var nav = el('nav', 'toc');
     nav.setAttribute('aria-label', T.toc);
     nav.appendChild(el('p', 'toc-title', T.toc));
+    var toggle = el('button', 'toc-toggle', T.toc);
+    var current = el('span', 'toc-current');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.appendChild(current);
+    nav.appendChild(toggle);
     var ul = el('ul');
+    ul.id = 'article-sections';
+    toggle.setAttribute('aria-controls', ul.id);
     var links = [];
-    Array.prototype.forEach.call(hs, function (h) {
-      if (!h.id) h.id = slug(h.textContent);
+    Array.prototype.forEach.call(hs, function (h, index) {
+      // Preserve published deep links and disambiguate repeated headings.
+      if (!h.id || document.getElementById(h.id) !== h) {
+        var base = slug(h.textContent) || 'section-' + (index + 1);
+        var id = base, n = 2;
+        while (document.getElementById(id)) id = base + '-' + n++;
+        h.id = id;
+      }
       var li = el('li');
-      var a = el('a', '', h.textContent);
-      a.href = '#' + h.id;
+      var a = el('a', '', h.textContent.trim());
+      a.href = '#' + encodeURIComponent(h.id);
       li.appendChild(a); ul.appendChild(li);
-      links.push([h, a]);
+      links.push(a);
     });
     nav.appendChild(ul);
     document.body.appendChild(nav);
+
+    function expand(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+      if (open) revealLink();
+    }
+    function revealLink() {
+      var link = links[active];
+      if (!link || !ul.clientHeight) return;
+      var item = link.getBoundingClientRect(), box = ul.getBoundingClientRect();
+      if (item.top < box.top) ul.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) ul.scrollTop += item.bottom - box.bottom;
+    }
+    toggle.addEventListener('click', function () { expand(!nav.classList.contains('open')); });
+    ul.addEventListener('click', function (e) {
+      if (e.target.closest('a')) expand(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target)) expand(false);
+    });
+    nav.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        expand(false);
+        toggle.focus();
+      }
+    });
+    nav.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !nav.contains(e.relatedTarget)) expand(false);
+    });
+
+    var active = -1;
     function mark() {
-      var cur = null;
-      for (var i = 0; i < links.length; i++) if (links[i][0].getBoundingClientRect().top <= 160) cur = links[i][1];
-      for (var j = 0; j < links.length; j++) links[j][1].classList.toggle('on', links[j][1] === cur);
-      var top = root.getBoundingClientRect().top + window.scrollY;
-      var end = top + root.offsetHeight;
-      nav.classList.toggle('show', window.scrollY > top - 200 && window.scrollY < end - 300);
+      var box = root.getBoundingClientRect();
+      var start = guide ? guide.getBoundingClientRect().top : box.top;
+      var visible = start <= 160 && box.bottom > 120;
+      nav.classList.toggle('show', visible);
+      if (!visible) {
+        if (nav.classList.contains('open')) expand(false);
+        return;
+      }
+      var index = -1;
+      for (var i = 0; i < hs.length; i++) {
+        if (hs[i].getBoundingClientRect().top > 148) break;
+        index = i;
+      }
+      // A short final section may reach the end of the document before the header.
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        index = hs.length - 1;
+      }
+      if (index === active) return;
+      if (active >= 0) {
+        links[active].classList.remove('on');
+        links[active].removeAttribute('aria-current');
+      }
+      active = index;
+      current.textContent = active < 0 ? '' : links[active].textContent;
+      if (active >= 0) {
+        links[active].classList.add('on');
+        links[active].setAttribute('aria-current', 'location');
+        revealLink();
+      } else {
+        ul.scrollTop = 0;
+      }
     }
     window.addEventListener('scroll', mark, { passive: true });
-    window.addEventListener('resize', mark);
+    var viewportWidth = window.innerWidth;
+    window.addEventListener('resize', function () {
+      // A mobile browser hiding its address bar changes the height while scrolling.
+      if (viewportWidth !== window.innerWidth) expand(false);
+      viewportWidth = window.innerWidth;
+      mark();
+      revealLink();
+    });
+    if ('ResizeObserver' in window) {
+      var observer = new ResizeObserver(mark);
+      observer.observe(root);
+      if (guide) observer.observe(guide);
+    }
     mark();
   }
   function progress(root) {

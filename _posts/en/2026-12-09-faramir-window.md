@@ -29,7 +29,7 @@ This page is meant to be followed with the window open. It has 33 steps in five 
 | [5. The row, and your verdict](#part-5) | Find a row, read why, write down what it is | 5.1 to 5.6 |
 | [Reference](#reference) | States, keys, options, every command line | |
 
-## Before you start
+## Faramir and evidence downloads {#before-you-start}
 
 **faramir.** Download the binary for your system from the [releases page](https://github.com/jupyterj0nes/faramir/releases). There is nothing to install. The released binaries have the window built in.
 

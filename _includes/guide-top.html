@@ -1,16 +1,17 @@
 {%- comment -%}
   The guide card at the top of an article: level, what you will learn, what
   you need and the words a beginner may not know. The text lives in
-  _data/guide.json, keyed by the article's `ref`, in both languages.
+  _data/guide.json by article ref, or _data/field_guide.yml by note layout.
 {%- endcomment -%}
 {%- assign g_lang = page.lang | default: "es" -%}
-{%- assign g = site.data.guide[page.ref][g_lang] -%}
+{%- assign g = site.data.guide[page.ref][g_lang] | default: site.data.field_guide[page.layout][g_lang] -%}
 {%- if g %}
 <aside class="guide guide-top">
   <div class="guide-head">
     <span class="guide-kicker">{% if g_lang == "en" %}Before you start{% else %}Antes de empezar{% endif %}</span>
     {%- if g.level %}<span class="guide-level guide-level-{{ g.level | slugify }}">{% if g_lang == "en" %}Level{% else %}Nivel{% endif %}: {{ g.level }}</span>{% endif %}
   </div>
+  {%- capture guide_columns -%}
   <div class="guide-cols">
     {%- if g.learn %}
     <div>
@@ -25,6 +26,15 @@
     </div>
     {%- endif %}
   </div>
+  {%- endcapture -%}
+  {%- if site.data.field_guide[page.layout] -%}
+    {%- assign label = page.artifacts.first | escape -%}
+    {%- assign action = page.action | default: "" | escape -%}
+    {%- assign system = page.system | escape -%}
+    {{ guide_columns | replace: '@label', label | replace: '@action', action | replace: '@system', system }}
+  {%- else -%}
+    {{ guide_columns }}
+  {%- endif -%}
   {%- if g.terms and g.terms.size > 0 %}
   <details class="guide-terms">
     <summary>{% if g_lang == "en" %}Words you will meet{% else %}Palabras que vas a ver{% endif %} <span>{{ g.terms.size }}</span></summary>
