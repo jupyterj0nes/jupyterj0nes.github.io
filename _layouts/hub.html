@@ -17,9 +17,9 @@ layout: default
   {% if page.tools %}
   <div class="tool-cards">
     {% for tl in page.tools %}
-    <a class="tool-card tool-card-{{ tl.name }}" href="#{{ tl.anchor | default: tl.name }}">
+    <a class="tool-card tool-card-{{ tl.name }}" id="{{ tl.name }}" href="/{{ lang }}/tools/{{ tl.name }}/">
       <span class="tool-card-img"><img src="{{ '/assets/images/tools/' | append: tl.img | relative_url }}" alt="{{ tl.name }}" loading="lazy"></span>
-      <span class="tool-card-body"><em>{{ tl.q }}</em><strong>{{ tl.name }}</strong><small>{{ tl.text }}</small></span>
+      <span class="tool-card-body"><em>{{ tl.q }}</em><strong>{{ tl.name }}</strong><small>{{ tl.text }}</small><span class="tool-enter">{% if lang == 'es' %}Demo y guías{% else %}Demo and guides{% endif %} <span aria-hidden="true">→</span></span></span>
     </a>
     {% endfor %}
   </div>

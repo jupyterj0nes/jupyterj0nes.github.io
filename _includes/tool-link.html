@@ -1,0 +1,8 @@
+{%- assign entry = include.entry -%}
+{%- assign link = include.link | default: entry.url -%}
+{%- assign title = include.title | default: site.data.tool_labels[entry.ref][lang] | default: entry.short | default: entry.title -%}
+<a class="tm-leaf" href="{{ link | escape }}"{% if entry %} data-search="{{ entry.title | escape }} {{ entry.short | escape }} {{ entry.source_path | escape }} {{ entry.artifacts | join: ' ' | escape }} {{ entry.technique }} {{ entry.action }} {{ entry.search_ids | escape }} {{ entry.tags | join: ' ' | escape }}"{% endif %}>
+  <svg aria-hidden="true"><use href="#tm-{% if include.link %}tree{% elsif entry.system %}note{% else %}book{% endif %}"/></svg>
+  <span>{{ title | escape }}</span>
+  <svg aria-hidden="true"><use href="#tm-arrow"/></svg>
+</a>

@@ -1,0 +1,111 @@
+---
+layout: default
+---
+{% assign lang = page.lang %}
+{% assign es = false %}{% if lang == 'es' %}{% assign es = true %}{% endif %}
+{% assign tool = site.data.tool_maps[page.tool] %}
+{% assign posts = site.posts | where: 'lang',lang %}
+{% assign guide = posts | where: 'ref',tool.guide | first %}
+{% assign sheet_layout = page.tool | append: '-source' %}
+{% assign notes = site.pages | where: 'layout',sheet_layout | where: 'lang',lang | sort: 'title' %}
+{% assign poster = page.tool %}{% if page.tool == 'etcdump' %}{% assign poster = poster | append: '-' | append: lang %}{% endif %}
+<div class="container tm-page tm-{{ page.tool }}">
+  {% include tool-icons.html %}
+  <nav class="crumbs" aria-label="{% if es %}Ruta{% else %}Breadcrumb{% endif %}">
+    <a href="/{{ lang }}/tools/">{{ site.data.translations[lang].nav.tools }}</a> <span>›</span> {{ tool.name }}
+  </nav>
+
+  <header class="tm-hero">
+    <figure>
+      <video playsinline muted controls loop preload="metadata" width="1280" height="720"
+        aria-label="{{ tool.name }} · {{ page.question | escape }}" poster="/assets/images/tools/previews/{{ poster }}.jpg">
+        <source src="{{ tool.video | replace: 'LANG',lang }}" type="video/mp4">
+        {% if page.tool == 'caarea' %}
+        <track kind="subtitles" src="/assets/video/caarea/es.vtt" srclang="es" label="Español"{% if es %} default{% endif %}>
+        <track kind="subtitles" src="/assets/video/caarea/en.vtt" srclang="en" label="English">
+        {% elsif page.tool != 'etcdump' %}
+        <track kind="subtitles" src="/assets/video/tools/{{ page.tool }}-es.vtt" srclang="es" label="Español"{% if es %} default{% endif %}>
+        {% if page.tool == 'allymacb' %}<track kind="subtitles" src="/assets/video/tools/allymacb-en.vtt" srclang="en" label="English"{% unless es %} default{% endunless %}>{% endif %}
+        {% endif %}
+      </video>
+      <figcaption>
+        {% if page.tool == 'etcdump' %}{% if es %}Caso de laboratorio · Resultados animados{% else %}Lab case · Animated results{% endif %}
+        {% elsif page.tool == 'allymacb' %}{% if es %}Demo de consola{% else %}Console demo{% endif %}
+        {% else %}{% if es %}Vídeo de presentación{% else %}Launch video{% endif %}{% endif %}
+        <span>{{ tool.length }}</span>
+      </figcaption>
+    </figure>
+    <div class="tm-copy">
+      <h1>{{ tool.name }}</h1>
+      <p class="tm-question">{{ page.question }}</p>
+      <p>{{ page.description }}</p>
+      <div class="tm-actions">
+        <a class="tm-primary" href="{{ guide.url }}"><svg aria-hidden="true"><use href="#tm-book"/></svg>{% if es %}Abrir la guía{% else %}Read the guide{% endif %}</a>
+        <a class="tm-jump" href="#map">{% if es %}Ver mapa{% else %}Map{% endif %} <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/jupyterj0nes/{{ page.tool }}">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="tm-map" id="map" aria-labelledby="map-title">
+    <div class="tm-head">
+      <h2 id="map-title">{% if es %}Mapa de{% else %}Explore{% endif %} {{ tool.name }}</h2>
+      <label class="tm-find" hidden>
+        <svg aria-hidden="true"><use href="#tm-search"/></svg>
+        <input type="search" autocomplete="off" aria-label="{% if es %}Buscar en el mapa{% else %}Search the map{% endif %}" placeholder="{% if es %}Buscar en {{ tool.name }}…{% else %}Search {{ tool.name }}…{% endif %}">
+      </label>
+    </div>
+    <div class="tm-board">
+      <svg class="tm-connectors" aria-hidden="true"></svg>
+      <a class="tm-root" href="{{ guide.url }}" aria-label="{% if es %}Guía principal de{% else %}Main guide to{% endif %} {{ tool.name }}">
+        <img src="/assets/images/tools/{{ tool.image }}" alt="{{ tool.name }}">
+      </a>
+      <nav class="tm-topics" aria-label="{% if es %}Temas{% else %}Topics{% endif %}">
+        {% for group in tool.groups %}
+        <a href="#{{ group.id }}" class="tm-topic" data-group="{{ group.id }}">
+          <svg aria-hidden="true"><use href="#tm-{{ group.icon }}"/></svg>
+          <span>{{ group[lang] }}</span><small></small>
+        </a>
+        {% endfor %}
+      </nav>
+      <div class="tm-results">
+        {% for group in tool.groups %}
+        <section class="tm-group" id="{{ group.id }}">
+          <h3>{{ group[lang] }}</h3>
+          {% for ref in group.refs %}
+            {% assign item = posts | where: 'ref',ref | first %}
+            {% include tool-link.html entry=item %}
+          {% endfor %}
+          {% for section_name in group.sections %}
+            {% assign articles = posts | where: 'section',section_name | sort: 'order' %}
+            {% for item in articles %}{% include tool-link.html entry=item %}{% endfor %}
+          {% endfor %}
+          {% if group.system %}
+            {% assign fields = notes | where: 'system',group.system %}
+            {% for item in fields %}{% include tool-link.html entry=item %}{% endfor %}
+          {% endif %}
+          {% if group.links %}
+            {% assign article = posts | where: 'ref',group.article | first %}
+            {% for child in group.links %}
+              {% assign part = child[lang] %}
+              {% if part.last contains '/' %}
+                {% assign child_url = '/' | append: lang | append: '/' | append: part.last %}
+              {% else %}
+                {% assign child_url = article.url | append: '#' | append: part.last %}
+              {% endif %}
+              {% assign child_title = part.first %}
+              {% include tool-link.html link=child_url title=child_title %}
+            {% endfor %}
+          {% endif %}
+        </section>
+        {% endfor %}
+        <p class="tm-empty" hidden>{% if es %}Sin coincidencias. Prueba otro término o elige una rama.{% else %}No matches. Try a different term or choose a branch.{% endif %}</p>
+        <div class="tm-pager" hidden>
+          <button type="button" aria-label="{% if es %}Anterior{% else %}Previous{% endif %}" data-step="-1">←</button>
+          <output aria-live="polite"></output>
+          <button type="button" aria-label="{% if es %}Siguiente{% else %}Next{% endif %}" data-step="1">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

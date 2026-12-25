@@ -14,6 +14,10 @@
 <link rel="stylesheet" href="/assets/css/caarea.css">
 <script src="/assets/js/caarea.js" defer></script>
 {% endif %}
+{% if page.layout == 'tool' or page.ref == 'tools' %}
+<link rel="stylesheet" href="/assets/css/tool-map.css">
+<script src="/assets/js/tool-map.js" defer></script>
+{% endif %}
 {% seo title=false %}
 {% feed_meta %}
 
@@ -26,7 +30,7 @@
 {%- endcomment -%}
 {%- if page.ref -%}
   {%- assign alternates = site.posts | where: "ref", page.ref -%}
-  {%- if page.layout == 'caarea-source' or page.layout == 'faramir-source' or page.ref == 'artifacts' -%}
+  {%- if page.layout == 'caarea-source' or page.layout == 'faramir-source' or page.ref == 'artifacts' or page.layout == 'tool' or page.ref == 'tools' -%}
     {%- assign alternates = site.pages | where: "ref", page.ref -%}
   {%- endif -%}
   {%- for alt in alternates -%}

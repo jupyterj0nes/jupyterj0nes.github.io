@@ -72,10 +72,12 @@ layout: default
       {%- if cat %}
       <nav class="crumbs" aria-label="breadcrumb">
         <a href="{{ '/' | append: lang | append: '/' | append: cat | append: '/' | relative_url }}">{{ t.nav[cat] | default: cat }}</a>
-        {%- if sec contains "masstin" %}
+        {%- if sec contains "masstin" or sec contains "lateral-" %}
         <span>›</span><a href="{{ '/' | append: lang | append: '/tools/masstin/' | relative_url }}">masstin</a>
-        {%- elsif sec == "caarea" or sec == "faramir" or sec == "allymacb" or sec == "etcdump" %}
-        <span>›</span><a href="{{ '/' | append: lang | append: '/tools/#' | append: sec | relative_url }}">{{ sec }}</a>
+        {%- elsif sec == 'execution' %}
+        <span>›</span><a href="/{{ lang }}/tools/caarea/">CAAREA</a>
+        {%- elsif site.data.tool_maps[sec] %}
+        <span>›</span><a href="/{{ lang }}/tools/{{ sec }}/">{{ site.data.tool_maps[sec].name }}</a>
         {%- endif %}
       </nav>
       {%- endif %}

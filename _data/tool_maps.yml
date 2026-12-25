@@ -1,0 +1,220 @@
+# A group can collect post sections, selected post refs, field notes, or deep links.
+masstin:
+  name: masstin
+  image: masstin.webp
+  video: /assets/video/tools/masstin.mp4
+  length: "1:29"
+  guide: tool-masstin
+  groups:
+    - id: read
+      icon: layers
+      es: Ingesta
+      en: Ingestion
+      sections: [masstin, masstin-read]
+    - id: viewer
+      icon: view
+      es: Visor
+      en: Viewer
+      sections: [masstin-viewer]
+    - id: hunt
+      icon: hunt
+      es: Hunting
+      en: Hunting
+      sections: [masstin-hunt]
+    - id: graph
+      icon: tree
+      es: Grafos
+      en: Graphs
+      sections: [masstin-graph]
+    - id: recover
+      icon: clock
+      es: Recuperación
+      en: Recovery
+      sections: [masstin-recover]
+    - id: sources
+      icon: folder
+      es: Artefactos
+      en: Artifacts
+      sections: [lateral-windows, lateral-linux, lateral-macos, lateral-feeds]
+    - id: ref
+      icon: book
+      es: Referencia
+      en: Reference
+      sections: [masstin-ref]
+
+caarea:
+  name: CAAREA
+  image: caarea.webp
+  video: /assets/video/caarea/case.mp4
+  length: "1:58"
+  guide: tool-caarea
+  groups:
+    - id: case
+      icon: folder
+      es: Del caso al árbol
+      en: Case to tree
+      refs: [tool-caarea, caarea-timeline, caarea-carving, caarea-process-tree]
+    - id: hunt
+      icon: hunt
+      es: Hunting
+      en: Hunting
+      refs: [caarea-hunting, caarea-process-rules, caarea-statistics]
+    - id: sources
+      icon: layers
+      es: Guías de ejecución
+      en: Execution guides
+      sections: [execution]
+    - id: windows
+      icon: windows
+      es: Fichas Windows
+      en: Windows notes
+      system: Windows
+    - id: linux
+      icon: terminal
+      es: Fichas Linux
+      en: Linux notes
+      system: Linux
+
+faramir:
+  name: Faramir
+  image: faramir.svg
+  video: /assets/video/tools/faramir.mp4
+  length: "1:29"
+  guide: tool-faramir
+  groups:
+    - id: start
+      icon: book
+      es: Primeros pasos
+      en: Getting started
+      refs: [tool-faramir, tool-faramir-window, tool-faramir-hunt-score, tool-faramir-techniques]
+    - id: cases
+      icon: folder
+      es: Casos prácticos
+      en: Case studies
+      refs: [tool-faramir-public-evidence, tool-faramir-iis, tool-faramir-linux-timeline]
+    - id: atlas
+      icon: tree
+      es: Atlas
+      en: Atlas
+      links:
+        - es: [Mapa interactivo de persistencia, tools/faramir-techniques/#atlas]
+          en: [Interactive persistence map, tools/faramir-techniques/#atlas]
+        - es: [Índice de fichas de persistencia, artifacts/#persistence]
+          en: [Persistence field note index, artifacts/#persistence]
+    - id: windows
+      icon: windows
+      es: Fichas Windows
+      en: Windows notes
+      system: Windows
+    - id: linux
+      icon: terminal
+      es: Fichas Linux
+      en: Linux notes
+      system: Linux
+
+allymacb:
+  name: allymacb
+  image: allymacb.svg
+  video: /assets/video/allymacb-hunt.mp4
+  length: "0:15"
+  guide: tool-allymacb
+  groups:
+    - id: timeline
+      icon: clock
+      es: Cronología
+      en: Timeline
+      refs: [tool-allymacb]
+      article: tool-allymacb
+      links:
+        - es: [Fuentes y formatos, lo-que-lee]
+          en: [Sources and formats, what-it-reads]
+        - es: [Procesar una imagen, una-ejecución-de-verdad]
+          en: [Process a disk image, a-real-run]
+        - es: [Qué significan M · A · C · B, qué-es-macb]
+          en: [Reading M · A · C · B, what-macb-is]
+        - es: [Salida y columnas del CSV, la-salida]
+          en: [Output and CSV columns, the-output]
+    - id: case
+      icon: folder
+      es: Caso de laboratorio
+      en: Lab case
+      article: tool-allymacb
+      links:
+        - es: [Resultados de la imagen, lo-que-encontró]
+          en: [Image findings, what-it-found]
+        - es: [Qué se creó en el mismo segundo, lo-que-se-creó-en-ese-segundo]
+          en: [Files created in the same second, what-was-created-in-that-second]
+        - es: [Por qué el hunting necesita historial, el-hunt-y-por-qué-necesita-pasado]
+          en: [Why the hunt needs history, the-hunt-and-why-it-needs-a-past]
+        - es: [Recuperar registros borrados, recuperar-lo-borrado]
+          en: [Recover deleted records, recovering-what-was-deleted]
+    - id: timestamps
+      icon: hunt
+      es: Fechas alteradas
+      en: Altered timestamps
+      refs: [tool-allymacb-rules]
+      article: tool-allymacb-rules
+      links:
+        - es: [Por qué se puede detectar, por-qué-se-puede-detectar]
+          en: [Why changes can be detected, why-it-can-be-detected]
+        - es: [Reglas de detección, las-reglas]
+          en: [Detection rules, the-rules]
+        - es: [Puntuación de cada regla, cuánto-vale-cada-una]
+          en: [Scoring each rule, what-each-is-worth]
+    - id: review
+      icon: layers
+      es: Validación
+      en: Validation
+      article: tool-allymacb-rules
+      links:
+        - es: [Evidencia del volumen, el-volumen-habla-antes]
+          en: [Volume evidence, the-volume-speaks-first]
+        - es: [Contraste en el laboratorio, en-el-caso-del-laboratorio]
+          en: [Checking the lab case, in-the-labs-case]
+        - es: [Límites de la interpretación, lo-que-no-puede-decir]
+          en: [Limits of interpretation, what-it-cannot-say]
+        - es: [Cómo detectar fechas falsas, tools/allymacb-filesystem-timeline/#cómo-detecta-las-fechas-falsas]
+          en: [Spotting forged dates, tools/allymacb-filesystem-timeline/#how-it-catches-forged-dates]
+
+etcdump:
+  name: etcdump
+  image: etcdump-card.svg
+  video: /assets/video/tools/etcdump-LANG.mp4
+  length: "0:15"
+  guide: tool-etcdump
+  groups:
+    - id: sources
+      icon: folder
+      es: Recogida
+      en: Collection
+      refs: [tool-etcdump]
+      article: tool-etcdump
+      links:
+        - es: [Carpetas y formatos de entrada, lo-que-lee]
+          en: [Input folders and formats, what-it-reads]
+        - es: [Ficheros de texto por área, el-texto]
+          en: [Text files by area, the-text]
+        - es: [Qué datos quedan fuera, los-secretos-se-quedan-fuera]
+          en: [What gets excluded, secrets-stay-out]
+    - id: rules
+      icon: hunt
+      es: Reglas y hallazgos
+      en: Rules and findings
+      article: tool-etcdump
+      links:
+        - es: [Cómo se evalúa la configuración, las-reglas]
+          en: [How settings are evaluated, the-rules]
+        - es: [Resultados de dos equipos Linux, lo-que-salió-sin-maquillar]
+          en: [Findings from two Linux hosts, what-came-out-unvarnished]
+    - id: timeline
+      icon: clock
+      es: Cronología
+      en: Timeline
+      article: tool-etcdump
+      links:
+        - es: [Configuración eliminada, lo-borrado]
+          en: [Deleted configuration, what-was-deleted]
+        - es: [El CSV de la cronología, la-timeline]
+          en: [Timeline CSV, the-timeline]
+        - es: [Límites del análisis, lo-que-no-hace]
+          en: [Limits of the analysis, what-it-does-not-do]

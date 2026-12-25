@@ -1,0 +1,63 @@
+# Short labels for the map. The original article titles remain searchable.
+tool-masstin: {es: "Guía de movimiento lateral", en: "Lateral movement guide"}
+tool-masstin-parse: {es: "Procesar evidencias con parse", en: "Read evidence with parse"}
+tool-masstin-triage-detection: {es: "Paquetes de triaje y sus fuentes", en: "Triage packages and sources"}
+tool-masstin-vss-recovery: {es: "Imágenes de disco y copias VSS", en: "Disk images and VSS snapshots"}
+tool-masstin-archived-evtx: {es: "Cómo leer EVTX archivados", en: "Reading archived EVTX files"}
+tool-masstin-custom-parsers: {es: "Lectores personalizados en YAML", en: "Custom YAML parsers"}
+tool-masstin-macos: {es: "macOS en Apple Silicon e Intel", en: "macOS on Apple Silicon and Intel"}
+tool-masstin-graph-hunt: {es: "Hunting estadístico sobre el grafo", en: "Statistical graph hunting"}
+tool-masstin-evtx-carving: {es: "Recuperación de EVTX borrados", en: "Recovering deleted EVTX records"}
+tool-masstin-hunt-report: {es: "Estados, puntuación e informe", en: "Status, scores and reports"}
+tool-masstin-hunt-seeds: {es: "Partir de indicios conocidos", en: "Starting from known evidence"}
+tool-masstin-viewer: {es: "Primeros pasos en el visor", en: "Getting started with the viewer"}
+tool-masstin-viewer-inspector-time: {es: "Inspector e intervalo de tiempo", en: "Inspector and time range"}
+tool-masstin-viewer-trees: {es: "Árboles de origen y destino", en: "Origin and destination trees"}
+tool-masstin-viewer-session-paths: {es: "Rutas por sesión", en: "Session paths"}
+tool-masstin-viewer-remote-desktop: {es: "Escritorio remoto y equipos sin GPU", en: "Remote desktops and hosts without GPUs"}
+tool-masstin-neo4j: {es: "Neo4j y consultas Cypher", en: "Neo4j and Cypher queries"}
+tool-masstin-memgraph: {es: "Grafos en memoria con Memgraph", en: "In-memory graphs with Memgraph"}
+tool-masstin-csv-format: {es: "CSV y tipos de evento", en: "CSV and event types"}
+tool-masstin-ual: {es: "UAL y acceso a servidores", en: "UAL and server access"}
+artifact-cortex-xdr: {es: "Eventos de Cortex XDR", en: "Cortex XDR events"}
+artifact-winlogbeat: {es: "Eventos de Winlogbeat", en: "Winlogbeat events"}
+artifact-linux-logs: {es: "Inicios de sesión en Linux", en: "Linux logins"}
+artifact-security-evtx: {es: "Eventos de Security.evtx", en: "Security.evtx events"}
+artifact-smb-events: {es: "Acceso por SMB", en: "SMB access"}
+artifact-terminal-services: {es: "Sesiones RDP y Terminal Services", en: "RDP and Terminal Services"}
+artifact-winrm-wmi-schtasks: {es: "WinRM, WMI y tareas programadas", en: "WinRM, WMI and scheduled tasks"}
+artifact-mountpoints2: {es: "MountPoints2 en el Registro", en: "MountPoints2 in the registry"}
+tool-allymacb: {es: "Cronología del sistema de ficheros", en: "File system timeline"}
+tool-allymacb-rules: {es: "Doce reglas de timestomping", en: "Twelve timestomping rules"}
+tool-etcdump: {es: "Guía de configuración de Linux", en: "Linux configuration guide"}
+tool-faramir: {es: "Guía de persistencia", en: "Persistence guide"}
+tool-faramir-window: {es: "La interfaz en 33 pasos", en: "The interface in 33 steps"}
+tool-faramir-hunt-score: {es: "Cómo se puntúa un hallazgo", en: "How findings are scored"}
+tool-faramir-techniques: {es: "Técnicas de Windows y Linux", en: "Windows and Linux techniques"}
+tool-faramir-public-evidence: {es: "Seis casos con imágenes públicas", en: "Six cases with public images"}
+tool-faramir-iis: {es: "IIS y el controlador eliminado", en: "IIS and the removed handler"}
+tool-faramir-linux-timeline: {es: "Cron y systemd en cuatro filas", en: "Cron and systemd in four rows"}
+linux-auditd-execve: {es: "auditd y argumentos de execve", en: "auditd and execve arguments"}
+linux-cron-systemd-persistence: {es: "Ejecución de cron y systemd", en: "Cron and systemd execution"}
+linux-journald-syslog-execution: {es: "El journal de systemd y syslog", en: "The systemd journal and syslog"}
+linux-logins-packages-web: {es: "Sesiones, paquetes y peticiones web", en: "Sessions, packages and web requests"}
+linux-process-accounting-pacct: {es: "Contabilidad de procesos con pacct", en: "Process accounting with pacct"}
+linux-shell-histories: {es: "Historiales de shell", en: "Shell histories"}
+windows-prefetch: {es: "Ejecuciones en Prefetch", en: "Runs recorded in Prefetch"}
+windows-4688-process-creation: {es: "Security 4688 y 4689", en: "Security 4688 and 4689"}
+windows-amcache: {es: "El inventario de Amcache", en: "Amcache inventory"}
+windows-bam-dam: {es: "BAM y DAM por usuario", en: "BAM and DAM by user"}
+windows-defender-execution-traces: {es: "Eventos de Microsoft Defender", en: "Microsoft Defender events"}
+windows-jump-lists-lnk: {es: "Jump Lists y accesos directos LNK", en: "Jump Lists and LNK shortcuts"}
+windows-mft-usnjrnl-executables: {es: "Ejecutables en MFT y USN", en: "Executables in MFT and USN"}
+windows-other-execution-events: {es: "AppLocker, BITS y otros eventos", en: "AppLocker, BITS and other events"}
+windows-pca-launch-dictionary: {es: "El diccionario de PCA en Windows 11", en: "PCA dictionary in Windows 11"}
+windows-powershell-execution-logs: {es: "Registros de PowerShell", en: "PowerShell logs"}
+windows-registry-user-traces: {es: "Rastros del Registro por usuario", en: "Registry traces by user"}
+windows-shimcache-appcompatcache: {es: "ShimCache y AppCompatCache", en: "ShimCache and AppCompatCache"}
+windows-srum: {es: "Uso de recursos en SRUM", en: "Resource usage in SRUM"}
+windows-sysmon-execution: {es: "Actividad de procesos en Sysmon", en: "Process activity in Sysmon"}
+windows-timeline-activitiescache: {es: "Windows Timeline y ActivitiesCache", en: "Windows Timeline and ActivitiesCache"}
+windows-userassist: {es: "UserAssist y el escritorio", en: "UserAssist and the desktop"}
+windows-wer-crash-reports: {es: "Informes de errores WER", en: "WER crash reports"}
+windows-wmi-execution: {es: "Suscripciones y actividad WMI", en: "WMI subscriptions and activity"}

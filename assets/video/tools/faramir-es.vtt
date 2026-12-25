@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.100 line:6%
+Arrastra la carpeta con la evidencia del caso.
+
+00:00:03.200 --> 00:00:06.000 line:6%
+Faramir reconoce cinco imágenes y un paquete de triaje.
+
+00:00:06.100 --> 00:00:09.300 line:6%
+Cada técnica se ilumina al leerla.
+
+00:00:09.400 --> 00:00:12.200 line:6%
+El carving recupera entradas borradas.
+
+00:00:12.300 --> 00:00:15.200 line:6%
+El análisis compara las entradas entre sí.
+
+00:00:15.300 --> 00:00:18.100 line:6%
+En esta demo se priorizan 33 de 6.662 filas.
+
+00:00:18.200 --> 00:00:21.300 line:6%
+La cronología permite reconstruir la secuencia.
+
+00:00:23.300 --> 00:00:27.000 line:6%
+Selecciona el corte, el carving y los equipos de referencia.
+
+00:00:27.200 --> 00:00:30.500 line:6%
+El panel muestra el progreso por técnica.
+
+00:00:33.000 --> 00:00:36.500 line:6%
+Faramir evalúa las filas del caso.
+
+00:00:36.600 --> 00:00:39.700 line:6%
+La vista general resume los hallazgos.
+
+00:00:42.000 --> 00:00:49.800 line:6%
+La cronología ordena los cambios de los dos equipos.
+
+00:00:50.000 --> 00:00:56.000 line:6%
+El periodo anterior al corte sirve de referencia.
+
+00:00:56.300 --> 00:01:00.000 line:6%
+Una línea une los equipos que comparten un hallazgo.
+
+00:01:00.200 --> 00:01:05.900 line:6%
+Revisa servicios, claves Run y entradas recuperadas.
+
+00:01:06.000 --> 00:01:09.000 line:6%
+Cada fila indica el motivo de la alerta.
+
+00:01:09.100 --> 00:01:12.000 line:6%
+El veredicto y la nota quedan asociados a esa fila.
+
+00:01:12.100 --> 00:01:15.200 line:6%
+Consulta el peso de las reglas y la prueba estadística.
+
+00:01:17.400 --> 00:01:21.000 line:6%
+Explain describe la técnica seleccionada.
+
+00:01:21.100 --> 00:01:26.100 line:6%
+Present convierte los hallazgos en diapositivas.
